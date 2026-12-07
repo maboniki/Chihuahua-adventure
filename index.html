@@ -3092,12 +3092,12 @@ async function royal(e){e.roy=1;showSB('王家の威厳','#ffd84a');note(G('ツ�
   if(!n)note('しかし何も起こらなかった…');else note('（5ターン）');bar();await sleep(300)}
 async function hornBreak(e){e.hornB=4;e.cq=null;showSB('ツノ破壊！','#ffd27a');sfx('iceCrack');burst(e.el,'#d8c0a0',40);quake();eBuff(e,'atk',.8,4);note(G('変種カブトムシのツノが折れた！ 4ターン攻撃力20%ダウン！'));bar();await sleep(500)}
 async function leviBurst(e){e.lch=0;e.stun=0;e.hst=2;e.el.style.filter='';showSB('エネルギー暴発！','#9ad8ff');sfx('energyX');await fxExplode(e.el);note(G('麻痺でチャージ中のエネルギーが暴発した！ チャージが解除され、リヴァイアサンは2ターン動けない！'));bar()}
-async function doomStart(e){await sleep(300);showSB('死の宣告','#c08aff');sfx('doomS');await fxDoom();p.doom=1;note(G('モータルエッジの「死の宣告」！ 毎ターン攻撃力が6.8%ずつ下がっていく… 10ターン以内に倒さないと命が尽きる！'));bar()}
+async function doomStart(e){await sleep(300);showSB('死の宣告','#c08aff');sfx('doomS');await fxDoom();p.doom=1;note(G('モータルエッジの「死の宣告」！ 毎ターン攻撃力が3.5%ずつ下がっていく… 10ターン以内に倒さないと命が尽きる！'));bar()}
 /* --- 被ダメージ処理（敵側） --- */
 function eMod17(t,d,phys,el){d=eMod0(t,d,phys,el);if(d<=0)return d;
   if(t.o.dr55)d=Math.max(1,Math.round(d*.45));
   if(t.bf&&t.bf.length){const ev=1-eM(t,'eva');if(ev>0&&rr()<ev){pop(t.el,'回避','#fff');note(t.n+'はひらりとかわした！');return 0}if(el==='thunder')d=Math.max(1,Math.round(d*eM(t,'trs')))}
-  if(p.doom>0)d=Math.max(1,Math.round(d*Math.max(0,1-.068*p.doom)));
+  if(p.doom>0)d=Math.max(1,Math.round(d*Math.max(0,1-.035*p.doom)));
   if(t.bar>0){const a=Math.min(t.bar,d);t.bar-=a;d-=a;pop(t.el,'障壁','#bfe8ff');note('氷の障壁がダメージを'+a+'吸収した！（残り'+t.bar+'）');if(t.bar<=0){t.bar=0;t.barT=0;t.el.style.filter='';burst(t.el,'#bfe8ff',40);sfx('iceCrack');note(G('氷の障壁が砕け散った！'))}}
   return d}
 async function preAct(e){if(await preAct0(e))return true;const el=e.el;
@@ -3147,7 +3147,7 @@ async function attack17(k){const s=SKP[k]||{};if(p.misT>0&&p.mis>0&&!s.self&&rr(
     if(e.o.tut&&!e.roy&&e.hp<e.mhp*.75)await royal(e)}}
 async function playFx217(k,T){if(k==='dark'){sfx('shDrain');await drainFx($('hero'),T);return}return playFx20(k,T)}
 async function foes17(){if(p.misT>0){p.misT--;if(!p.misT){p.mis=0;note('迷いが晴れた。')}}
-  if(p.doom>0){if(!ens.some(x=>x.hp>0&&x.o.revive))p.doom=0;else{p.doom++;if(p.doom>10){p.hp=0;bar();pop($('hero'),'死','#c08aff');await fxDoom();note('<b style="color:#c08aff">体から生命力が完全に失われた...</b>');await sleep(900);return lose()}note(G('死の宣告… 与えるダメージ-'+Math.min(100,Math.round(p.doom*68)/10)+'%（あと'+(11-p.doom)+'ターン）'))}}
+  if(p.doom>0){if(!ens.some(x=>x.hp>0&&x.o.revive))p.doom=0;else{p.doom++;if(p.doom>10){p.hp=0;bar();pop($('hero'),'死','#c08aff');await fxDoom();note('<b style="color:#c08aff">体から生命力が完全に失われた...</b>');await sleep(900);return lose()}note(G('死の宣告… 与えるダメージ-'+Math.min(100,Math.round(p.doom*35)/10)+'%（あと'+(11-p.doom)+'ターン）'))}}
   return foes0()}
 function fight27(f,boss){p.doom=0;p.mis=0;p.misT=0;if(typeof LOGH!=='undefined')LOGH.length=0;p.ab3=null;p.brb=0;return fight0(f,boss)}
 
@@ -5193,7 +5193,7 @@ try{spawn()}catch(e){}
 
 /* ===== v33（パッチ0.24） ===== */
 /* --- 必殺技の欄：もどるボタンが見切れないように --- */
-(()=>{const c=document.createElement('style');c.textContent='#cmd .ci.skU{height:27px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;margin-top:1px!important;margin-bottom:1px!important;background-size:auto 9px!important}#cmd .ci.skU .ub{line-height:27px}';document.head.append(c)})();
+(()=>{const c=document.createElement('style');c.textContent='#cmd .ci.skU{height:auto!important;min-height:0!important;padding:0!important;margin:0 0 3px!important;background:none!important}#cmd .ci.skU .ub{box-sizing:border-box;height:25px;padding:0 8px!important;line-height:21px;font-size:13px;white-space:nowrap}#cmd .ci.skU .ub::after{height:6px;background-size:auto 6px}#cmd .ci.skU.full .ub::after{height:100%}#cmd .ci.skU .ur{font-size:11px}';document.head.append(c)})();
 /* --- 宿屋：はじめて入ったときにファストトラベル解放、出入りの音とアニメーション --- */
 function innFx(inn){const c=$('cv');try{c.animate([{filter:'brightness(.15)',transform:inn?'scale(1.06)':'scale(.96)'},{filter:'brightness(1)',transform:'scale(1)'}],{duration:520,easing:'ease-out'})}catch(e){}sfx(inn?'bell':'whoosh');setTimeout(()=>sfx(inn?'wclap':'rustle'),160)}
 function enterInn(nx,ny){enterInn33(nx,ny);innFx(true);p.flags=p.flags||{};if(!p.flags.ftU){p.flags.ftU=1;save(1);setTimeout(()=>{qBanner('ファストトラベル解放！','宿屋のカウンターで話しかけると、行ったことのある宿屋やキャンプへ移動できます');say('ファストトラベルが解放された！ カウンターで話しかけると、行ったことのある宿屋へ移動できる。')},600)}}
