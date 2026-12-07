@@ -4240,7 +4240,7 @@ function sVH(s){const X=s.x*T,Y=s.y*T,W=s.w*T,H=s.h*T,v=s.v,RF=[['#e2b84e','#b88
 SPR.vh=[sVH,1.4];
 function drawBig(gx,gy,ph){drawBig21(gx,gy,ph);if(!STR||AREA(p.x,p.y)!=='out')return;STR.forEach(s=>{if(s.t!=='vh')return;if(s.x+s.w<gx-3||s.x>gx+VW+3||s.y+s.h<gy-2||s.y-3>gy+VH+2)return;sVH(s)})}
 /* 家にぶつかると一言 */
-function move(dx,dy){const c=MAP[p.y+dy]&&MAP[p.y+dy][p.x+dx];if(c==='ʋ'&&!busy&&!pLock){pLock=true;sfx('sel');say(VH_LINES[((p.x+dx)*7+(p.y+dy)*3)%VH_LINES.length]);return}return move22(dx,dy)}
+function move25(dx,dy){const c=MAP[p.y+dy]&&MAP[p.y+dy][p.x+dx];if(c==='ʋ'&&!busy&&!pLock){pLock=true;sfx('sel');say(VH_LINES[((p.x+dx)*7+(p.y+dy)*3)%VH_LINES.length]);return}return move22(dx,dy)}
 /* --- 木を大きく（当たり判定は根元の1マスだけ・後ろは通れる） --- */
 var TSC={T:2,J:2.1,'#':1.8,P:1.8,Y:1.75,y:1.75,D:1.6},TQ=[];
 function treeFlush(){if(!TQ||!TQ.length)return;const q=TQ;TQ=[];q.forEach(([s,x,y,w,h])=>cx.drawImage(s,x,y,w,h))}
@@ -4464,6 +4464,13 @@ function sSmith2(s){const X=s.x*T,Y=s.y*T,W=s.w*T,yb=Y+s.h*T,wy=Y-2,t=tnow(),pu=
   /* 金床と剣の樽 */
   const ax=X+W+4,ay=yb-6;cx.fillStyle='rgba(16,12,30,.3)';cx.beginPath();cx.ellipse(ax+8,ay+4,10,3,0,0,7);cx.fill();cx.fillStyle=OL;cx.fillRect(ax+2,ay-6,12,10);cx.fillRect(ax-2,ay-11,20,6);cx.fillStyle='#4a4a54';cx.fillRect(ax+3,ay-5,10,8);cx.fillStyle='#6a6a76';cx.fillRect(ax-1,ay-10,18,4);cx.fillStyle='#9a9aa8';cx.fillRect(ax-1,ay-10,18,1.4);
   cx.restore();dogNPC(X-26,Y+T,10,t,'smith')}
+
+/* ===== v26：宿屋はいつでも使える・宿屋で猛毒も治る ===== */
+function innCure(){const bad=(typeof pz!=='undefined'&&pz>0)||p.vp>0;pz=0;p.vp=0;p.pzH=0;p.burn=0;p.frz=0;p.pb=0;return bad}
+function enterInn(nx,ny){p.inn=INNS.findIndex(n=>n[0]===nx&&n[1]===ny);if(p.inn<0)p.inn=0;if(!p.vis.includes(p.inn))p.vis.push(p.inn);p.x=70;p.y=67;rx=70;ry=67;p.hp=p.mhp;p.mp=p.mmp;const c=innCure();allyRest();spawn();hud();say('宿屋に入った。HPとMPが全回復'+(c?'し、毒や猛毒も消えた！':'した！')+' 魔物も復活した。（左のカウンターが宿屋、右は防具店）');draw();save(1)}
+function innTalk(){p.hp=p.mhp;p.mp=p.mmp;const c=innCure();allyRest();hud();spawn();innUI();say('宿屋で休んだ。HPとMPが全回復'+(c?'し、毒や猛毒も消えた！':'した。')+' 魔物も復活した！');save(1)}
+/* 宿屋の中や入口はロックの対象外 */
+function move(dx,dy){if(inRoom(p.x,p.y)||inRoom(p.x+dx,p.y+dy)||MAP[p.y+dy]&&'HE'.includes(MAP[p.y+dy][p.x+dx]))return move18(dx,dy);return move25(dx,dy)}
 </script>
 </body>
 </html>
