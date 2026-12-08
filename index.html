@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>アドベンチャーオブチワワ</title>
+<meta name="claude:search" content="チワワが主人公のブラウザRPG。マップを歩いて魔物に触れるとターン制の戦闘になり、クエストをクリアして新しいエリアへ進む。ドット風のかわいい絵柄で、魔法や必殺技、仲間のミニキャラ、図鑑がある冒険ゲーム。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="チワワの冒険">
@@ -3941,7 +3942,7 @@ function objShadows(gx,gy){if(typeof SHX==='undefined'||!SHX||!SHBIG||AREA(p.x,p
   cx.save();cx.globalCompositeOperation='multiply';
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const c=MAP[y][x];if(!BLK.includes(c)||SHX.has(c))continue;if(!STRC)strCov();if(STRC.has(y*W0+x))continue;const X=x*T,Y=y*T;
     if(SHBIG.has(c)){const r=MAP[y][x+1],d=MAP[y+1]&&MAP[y+1][x];if(BLK.includes(r)&&!SHX.has(r)||SHBIG.has(d))continue;sh(X+22,Y+30,22,6,.2)}else sh(X+24,Y+29,14,4.5,.24)}
-  if(typeof STR!=='undefined'&&STR)STR.forEach(s=>{if(s.w<2||s.h<2||s.t==='jtree'||s.t==='vol'||s.t==='chu2')return;if(s.x+s.w<gx-4||s.x>gx+VW+4||s.y+s.h<gy-4||s.y>gy+VH+6)return;const X=s.x*T,Yb=(s.y+s.h)*T;
+  if(typeof STR!=='undefined'&&STR)STR.forEach(s=>{if(s.w<2||s.h<2||s.t==='jtree'||s.t==='vol'||s.t==='chu2'||s.t==='camp')return;if(s.x+s.w<gx-4||s.x>gx+VW+4||s.y+s.h<gy-4||s.y>gy+VH+6)return;const X=s.x*T,Yb=(s.y+s.h)*T;
     cx.fillStyle='rgba(18,14,30,.2)';cx.beginPath();cx.moveTo(X+10,Yb-6);cx.lineTo(X+s.w*T,Yb-6);cx.lineTo(X+s.w*T+18,Yb+10);cx.lineTo(X+22,Yb+10);cx.closePath();cx.fill();
     cx.beginPath();cx.moveTo(X+s.w*T-2,Yb-Math.min(s.h,3)*T);cx.lineTo(X+s.w*T+16,Yb-Math.min(s.h,3)*T+16);cx.lineTo(X+s.w*T+18,Yb+10);cx.lineTo(X+s.w*T-2,Yb-6);cx.closePath();cx.fill()});
   EN.forEach(e=>{if(!e.alive||AREA(e.x,e.y)!=='out')return;const ex=(e.rx??e.x)+(e.boss2||e.big?.5:0),ey=(e.ry??e.y)+(e.boss2||e.big?1:0);if(ex<gx-2||ex>gx+VW+2||ey<gy-2||ey>gy+VH+2)return;const b=e.boss2||e.big;sh(ex*T+16+8,ey*T+29,b?22:12,b?7:4,.26)});
@@ -4112,7 +4113,7 @@ function tileBody(x,y,X,Y,c,ph,PA,inI,inW,gx,gy){
     if(c==='^'){cx.fillStyle='#8fa9c0';cx.beginPath();cx.moveTo(X+16,Y+2);cx.lineTo(X+31,Y+30);cx.lineTo(X+1,Y+30);cx.closePath();cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.moveTo(X+16,Y+2);cx.lineTo(X+23,Y+15);cx.lineTo(X+16,Y+11);cx.lineTo(X+9,Y+15);cx.closePath();cx.fill()}
     if(c==='s'&&(x*5+y*7)%4===0){cx.fillStyle='rgba(120,170,210,.35)';cx.fillRect(X+6,Y+22,3,2);cx.fillRect(X+20,Y+9,3,2)}
     cx.shadowColor='transparent';if(c==='A'){const gc=MAP[y+2]?.[x];drawInn(cx,X,Y,ph,ZC[ZG[gc]]||(gc==='c'?'#4a4545':'#5cae64'))}drawRoom(cx,c,X,Y,x,y,ph);drawSea(cx,c,X,Y,x,y,ph);drawSea2(c,X,Y,x,y,ph);drawSea3(c,X,Y,x,y,ph);drawRuinTile(c,X,Y,x,y);if(c==='`')drawGlowGrass(X,Y,x,y,ph);
-    if(!inI&&c!=='A'&&inZone(x,y)){const pu=.5+.5*Math.sin(ph*.6);cx.fillStyle='rgba(255,238,140,'+(.10+.04*pu).toFixed(3)+')';cx.fillRect(X,Y,T,T);[[0,-1],[0,1],[-1,0],[1,0]].forEach(([a,b])=>{if(!inZone(x+a,y+b)){cx.fillStyle='rgba(255,236,120,'+(.5+.2*pu).toFixed(3)+')';cx.fillRect(X+(a>0?T-2:0),Y+(b>0?T-2:0),a?2:T,b?2:T)}})}
+    if(!inI&&c!=='A'&&inZone(x,y)&&!kZone(x,y)){const pu=.5+.5*Math.sin(ph*.6);cx.fillStyle='rgba(255,238,140,'+(.10+.04*pu).toFixed(3)+')';cx.fillRect(X,Y,T,T);[[0,-1],[0,1],[-1,0],[1,0]].forEach(([a,b])=>{if(!inZone(x+a,y+b)){cx.fillStyle='rgba(255,236,120,'+(.5+.2*pu).toFixed(3)+')';cx.fillRect(X+(a>0?T-2:0),Y+(b>0?T-2:0),a?2:T,b?2:T)}})}
     cx.font='24px sans-serif';
     const e=c==='C'?TI.C:c==='S'?TI.S:c==='H'?TI.H:c==='B'?TI.B:'';
     if(e){const im=img(e);if(im.complete&&im.naturalWidth){cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=3;cx.shadowOffsetY=1.5;cx.drawImage(im,X+1,Y-2,30,30);cx.shadowColor='transparent'}}
@@ -5482,7 +5483,7 @@ async function belAct(e,el,Hh,second){const r=Math.random(),P2=!!e.ph2;
   if((P2?q<.62:q<.55)&&!(p.shr>0)){note(G('ベルーガの甲高い咆哮！ チワワの被ダメージが15%上昇！'));await shriekFx(el);p.shr=3;bar();await sleep(300);return true}
   note(G('ベルーガが羽根でたたきつけた！'));await wingFx(el,Hh);await pDmg(e,.95,'羽根の一撃で','#ffffff');await sleep(300);return true}
 async function holyAct(e,el,Hh){if(!(e.o&&e.o.beluga))return holyAct35(e,el,Hh);
-  if(e.ph2&&e.dzC===2){e.dzC=0;try{el.getAnimations().forEach(a=>a.cancel())}catch(x){}showSB('断罪','#c060ff');note(G('ベルーガの「断罪」！ 全体攻撃！'));await dzFx(e);await eAoe(e,2.0,{fx:'nofx',el:'dark',col:'#c060ff'});await sleep(300)}
+  if(e.ph2&&e.dzC===2){e.dzC=0;try{el.getAnimations().forEach(a=>a.cancel())}catch(x){}showSB('断罪','#c060ff');note(G('ベルーガの「断罪」！ 全体攻撃！'));await dzFx(e);await eAoe(e,7.0,{fx:'nofx',el:'dark',col:'#c060ff'});await sleep(300)}
   else await belAct(e,el,Hh,false);
   if(e.ph2&&e.arms&&p.hp>0&&e.hp>0&&rr()<.3){await sleep(250);note(G('黒い腕がうごめく…！ ベルーガがもう一度行動する！'));try{el.animate([{transform:'none'},{transform:'scale(1.08)'},{transform:'none'}],{duration:400})}catch(x){}await sleep(400);await belAct(e,el,Hh,true)}
   return true}
@@ -6483,7 +6484,7 @@ function o3For43(c,x,y){if(!V42R)return o3For42(c,x,y);if(c==='J'&&!(AREA(x,y)!=
 
 /* --- マスの描画 --- */
 var SPQ=[],JGF=null;
-function tileDraw_(x,y,X,Y,c,ph,PA,inI,inW,gx,gy){if(!V42R)return tileDraw42(x,y,X,Y,c,ph,PA,inI,inW,gx,gy);
+function tileDraw_(x,y,X,Y,c,ph,PA,inI,inW,gx,gy){if(c==='Κ')c=kGround(x,y);if(!V42R)return tileDraw42(x,y,X,Y,c,ph,PA,inI,inW,gx,gy);
   if(c==='^'&&SNOWM.has(y*W0+x)){tileDraw42(x,y,X,Y,'s',ph,PA,inI,inW,gx,gy);const h=hsh(x*5+3,y*11+7),s=snowSpr(h%19===0?'man':'m'+(h%3));TQ.push([s,X+16-s._w/2+((h>>4)%5-2),Y+33-s._h,s._w,s._h]);return}
   const nb=NEWB[c];
   if(nb){if(c==='Ӂ'||c==='Ӄ'||c==='ӄ'){chuFloor(x,y,X,Y,c,ph);return}
@@ -6858,7 +6859,7 @@ V43R=true;
 (()=>{try{const bi=QL.findIndex(q=>q[1]==='ベルーガを倒す');if(bi<0)return;const st=bi+1,mp=(QS[Math.min(QS.length-1,st)]||[0,0,700])[2];const L=Math.max(QS.length,QL.length+1);for(let n=st;n<L;n++)QS[n]=[3000,700,Math.max(mp,700)];try{if(p&&qn()>=st)qStat(false)}catch(e){}}catch(e){console.error(e)}})();
 
 /* --- リーパードラゴン「カタストロフィー」：チワワの技をさらに上回る演出 --- */
-async function reaperCatasFx(e){const O=ovl(),g=O.g,W=O.W,H=O.H,[ex,ey]=O.at(e.el),Q=[O.at($('hero'))].concat(allyUp()?[O.at(AL.el)]:[]);
+async function reaperCatasFx44(e){const O=ovl(),g=O.g,W=O.W,H=O.H,[ex,ey]=O.at(e.el),Q=[O.at($('hero'))].concat(allyUp()?[O.at(AL.el)]:[]);
   const S=[];for(let i=0;i<520;i++)S.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.9+.3,c:['255,255,255','255,180,200','220,160,255','255,120,140'][i%4],tw:Math.random()*9});
   const neb=[];for(let i=0;i<9;i++)neb.push({x:Math.random()*W,y:Math.random()*H,r:140+Math.random()*260,c:['160,20,60','90,20,170','200,30,90','40,10,90'][i%4]});
   const space=(a)=>{g.fillStyle='#050003';g.fillRect(0,0,W,H);g.save();g.globalAlpha=a;for(const n of neb){const gr=g.createRadialGradient(n.x,n.y,1,n.x,n.y,n.r);gr.addColorStop(0,'rgba('+n.c+',.42)');gr.addColorStop(1,'rgba('+n.c+',0)');g.fillStyle=gr;g.fillRect(n.x-n.r,n.y-n.r,n.r*2,n.r*2)}g.restore()};
@@ -6901,6 +6902,73 @@ async function reaperCatasFx(e){const O=ovl(),g=O.g,W=O.W,H=O.H,[ex,ey]=O.at(e.e
       FR.forEach(f=>{g.save();const t=u*u;g.translate(f.x+f.w/2+f.vx*W*t*.6,f.y+f.h/2+f.vy*H*t*.6+t*H*.5);g.rotate(f.vr*t);g.globalAlpha=Math.max(0,1-u*1.1)*fade;g.beginPath();g.moveTo(-f.w/2+f.j[0],-f.h/2);g.lineTo(f.w/2,-f.h/2+f.j[1]);g.lineTo(f.w/2+f.j[2],f.h/2);g.lineTo(-f.w/2,f.h/2+f.j[3]);g.closePath();g.clip();g.drawImage(shot,f.x*dp,f.y*dp,f.w*dp,f.h*dp,-f.w/2,-f.h/2,f.w,f.h);g.strokeStyle='rgba(255,200,255,.9)';g.lineWidth=2;g.stroke();g.restore()})}
     if(k<.1){g.fillStyle='rgba(255,255,255,'+(1-k/.1)+')';g.fillRect(0,0,W,H)}});
   O.cv.remove();try{Q.length;burst($('hero'),'#c060ff',60);ring($('hero'),'#ff60c0');quake()}catch(x){}}
+
+/* ===== v45（0.32：敵の強化・三首蛇の鱗・マントルタートルの甲羅・大滝・キャンプ・カタストロフィー反転） ===== */
+/* --- 敵の強化 --- */
+(()=>{const F=n=>FOES.map((f,i)=>f&&f[0]===n?i:-1).filter(i=>i>=0),M=(n,h,a)=>F(n).forEach(i=>{if(h)FOES[i][2]=Math.round(FOES[i][2]*h);if(a)FOES[i][3]=Math.round(FOES[i][3]*a)});
+  M('光角の鹿',1.2);M('キノコ蟹',1.2);M('変種カブトムシ',1.3,1.25);M('審査官',1.5);M('グリフィン',1.4,1.11);M('スターゴーレム',1.1);M('ベルーガ',0,1.25);
+  M('麒麟',2.5,1.3);M('寄生された昆虫',1.6);M('大滝の三首蛇',2.2,1.2);M('バリオニクス',2)})();
+/* --- キャンプのマス：周りの地面と同じ見た目にする --- */
+var KGC={};
+/* キャンプのまわりには安全地帯の四角い枠を描かない */
+function kZone(x,y){return INNS.some(n=>MAP[n[1]]&&MAP[n[1]][n[0]]==='Κ'&&x>=n[0]-3&&x<=n[0]+3&&y>=n[1]-3&&y<=n[1]+2)}
+function kGround(x,y){const k=y*W0+x;if(KGC[k])return KGC[k];let best=null;
+  for(let r=1;r<=4&&!best;r++)for(let b=-r;b<=r&&!best;b++)for(let a=-r;a<=r;a++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const c=MAP[y+b]&&MAP[y+b][x+a];if(c&&c!=='Κ'&&!BLK.includes(c)){best=c;break}}
+  return KGC[k]=best||'.'}
+/* --- 大滝の三首蛇：3ターンに1回、鱗をまとう（1200ダメージを吸収） --- */
+/* --- マントルタートル：全ダメージ80%軽減。雷を当てると65%で3ターンの間この耐性がなくなる --- */
+const isTurt=t=>t&&!t.ally&&t.n==='マントルタートル',isHyd3=t=>t&&!t.ally&&t.n==='大滝の三首蛇';
+{const eT0=eTurn;eTurn=async function(e){
+  if(e&&e.hp>0&&isTurt(e)&&e.tbrk>0){e.tbrk--;if(!e.tbrk){note(G(e.n+'の甲羅が元の硬さに戻った！'));try{e.el.style.filter=''}catch(x){}}}
+  if(e&&e.hp>0&&p.hp>0&&isHyd3(e)){e.scT=(e.scT||0)+1;if(e.scT%3===0){showSB('鱗の守り','#7ad8ff');try{sfx2('iceWall','splash')}catch(x){}try{await FXA.buff(e.el,null,'#7ad8ff')}catch(x){}e.scl=1200;try{e.el.style.filter='drop-shadow(0 0 10px #7ad8ff)'}catch(x){}pop(e.el,'鱗 1200','#9ae4ff');note(G(e.n+'は鱗をまとった！ 1200ダメージまで吸収する'));bar();await sleep(350)}}
+  return eT0(e)}}
+{const em=eMod;eMod=function(t,d,phys,el){
+  d=em(t,d,phys,el);if(!t||d<=0)return d;
+  if(isTurt(t)){if(el==='thunder'&&!(t.tbrk>0)&&rr()<.65){t.tbrk=3;try{pop(t.el,'甲羅が割れた！','#fff27a');t.el.style.filter='brightness(1.15) drop-shadow(0 0 8px #fff27a)'}catch(x){}note(G('雷で'+t.n+'の甲羅にひびが入った！ 3ターンの間、ダメージ耐性がなくなる'))}}
+  if(isTurt(t)&&!(t.tbrk>0))d=Math.max(1,Math.round(d*.2));
+  if(isHyd3(t)&&t.scl>0){const a=Math.min(d,t.scl);t.scl-=a;d-=a;try{pop(t.el,'鱗が'+a+'吸収','#9ae4ff')}catch(x){}if(t.scl<=0){t.scl=0;try{t.el.style.filter=''}catch(x){}setTimeout(()=>{try{note(G(t.n+'の鱗がはがれ落ちた！'))}catch(x){}},0)}}
+  if(d>0&&p&&p.alB&&p.alB.t>0&&p.alB.e===ens&&!ALX)d=Math.max(1,Math.round(d*p.alB.m));
+  return d}}
+/* --- 仲間のミニキャラが味方にかけるバフ：敵ではなく味方（チワワと仲間）にかかり、メッセージも「味方の攻撃力が～%上がった」に --- */
+{const aS=allySpec;allySpec=async function(f){const P=p,n0=note,eb=eBuff,up=(k,m)=>(k==='atk'&&m>1)||(['dr','pdr','vul'].includes(k)&&m<1);let gave=0;
+  const fix=t=>typeof t!=='string'?t:t.replace(/敵(全体)?の(攻撃力|防御力)が?(\d+)[%％](アップ|上がった！?)/g,'味方の$2が$3%上がった！').replace(/敵(全体)?の(攻撃力|防御力)が上がった/g,'味方の$2が上がった');
+  note=t=>n0(fix(t));
+  eBuff=(e,k,m,t,label)=>{if(ALX&&e&&!e.ally&&ens.includes(e)&&up(k,m)){if(!gave){gave=1;AL.bf=AL.bf||[];const b=AL.bf.find(q=>q.k===k);if(b){b.m=Math.max(b.m||1,m);b.t=(t||3)+1}else AL.bf.push({k,m,t:(t||3)+1});
+      if(k==='atk'){P.alB={m,t:(t||3),e:ens};try{pop($('hero'),'攻撃↑','#ffb070');pop(AL.el,'攻撃↑','#ffb070')}catch(x){}}}
+      if(label)note(G(label));return}return eb(e,k,m,t,label)};
+  try{return await aS(f)}finally{note=n0;eBuff=eb}}}
+{const aA=allyAct;allyAct=async function(){if(p&&p.alB){if(p.alB.e!==ens)p.alB=null;else if(p.alB.t>0){p.alB.t--;if(!p.alB.t){p.alB=null;note('仲間のバフによる攻撃力アップが切れた。')}}}return aA()}}
+/* --- 大滝の三首蛇の「大滝」：上から大量の水が流れ落ちて押しつぶす --- */
+FXA.oTaki=async(a,b,col,o)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,Q=[O.at($('hero'))].concat(allyUp()?[O.at(AL.el)]:[]);
+  const SR=($('btl')||document.body).getBoundingClientRect(),cx0=Q.reduce((s,q)=>s+q[0],0)/Q.length,gy=Math.max(...Q.map(q=>q[1]))+46,L=Math.max(SR.left,Math.min(...Q.map(q=>q[0]))-170),R=Math.min(SR.right,Math.max(...Q.map(q=>q[0]))+170),TOP=Math.max(0,SR.top);
+  const ST=[];for(let i=0;i<150;i++)ST.push({x:L+Math.random()*(R-L),l:40+Math.random()*160,v:.8+Math.random()*.7,o:Math.random(),w:1+Math.random()*3});
+  const DR=[];for(let i=0;i<260;i++){const an=-Math.PI*(.08+Math.random()*.84);DR.push({x:L+Math.random()*(R-L),vx:Math.cos(an)*(2+Math.random()*9),vy:Math.sin(an)*(5+Math.random()*12),r:1.5+Math.random()*4.5,d:Math.random()*.15})}
+  const edge=(x,t)=>Math.sin(x*.035+t*9)*10+Math.sin(x*.11-t*13)*5;
+  const sheet=(top,bot,t,al)=>{const gr=g.createLinearGradient(0,top,0,bot);gr.addColorStop(0,'rgba(12,55,115,'+(.97*al)+')');gr.addColorStop(.55,'rgba(30,105,180,'+(.97*al)+')');gr.addColorStop(.9,'rgba(110,190,245,'+(.97*al)+')');gr.addColorStop(1,'rgba(200,240,255,'+al+')');g.fillStyle=gr;
+    g.beginPath();g.moveTo(L-30,top);g.lineTo(R+30,top);for(let x=R+30;x>=L-30;x-=12)g.lineTo(x,bot+edge(x,t));g.closePath();g.fill();
+    const sg=g.createLinearGradient(L-30,0,R+30,0);sg.addColorStop(0,'rgba(0,10,30,'+(.45*al)+')');sg.addColorStop(.12,'rgba(0,0,0,0)');sg.addColorStop(.88,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(0,10,30,'+(.45*al)+')');g.fillStyle=sg;g.fillRect(L-30,top,R-L+60,bot-top);
+    g.save();g.beginPath();g.rect(L-30,top,R-L+60,bot-top);g.clip();g.lineCap='round';for(const q of ST){const y=((q.o+t*q.v*2.2)%1)*(bot-top+200)+top-200;g.strokeStyle='rgba(225,245,255,'+(.5*al)+')';g.lineWidth=q.w*1.4;g.beginPath();g.moveTo(q.x,y);g.lineTo(q.x+edge(q.x,t)*.05,y+q.l);g.stroke()}g.restore();
+    for(let x=L-20;x<=R+20;x+=13){const r=10+((x*7|0)%12);g.fillStyle='rgba(240,250,255,'+(.85*al)+')';g.beginPath();g.arc(x,bot+edge(x,t)-2,r,0,7);g.fill()}};
+  /* 1：上空が暗くなり、水音が迫る */
+  g.save();g.beginPath();g.rect(SR.left,SR.top,SR.width,SR.height);g.clip();
+  await anim(320,k=>{g.clearRect(0,0,W,H);const gr=g.createLinearGradient(0,TOP,0,TOP+SR.height*.6);gr.addColorStop(0,'rgba(0,20,50,'+(.6*k)+')');gr.addColorStop(1,'rgba(0,20,50,0)');g.fillStyle=gr;g.fillRect(SR.left,TOP,SR.width,SR.height*.6);
+    for(let x=L;x<R;x+=9){g.fillStyle='rgba(180,230,255,'+(.7*k)+')';g.fillRect(x,TOP,3,10+Math.random()*40*k)}});
+  /* 2：大量の水が一気に流れ落ちる */
+  await anim(380,k=>{const e2=k*k,bot=TOP-60+(gy-TOP+60)*e2;g.clearRect(0,0,W,H);g.fillStyle='rgba(0,20,50,.6)';g.fillRect(SR.left,TOP,SR.width,SR.height*.3);sheet(TOP-20,bot,k*.38,1)});
+  /* 3：押しつぶす：衝撃と水しぶき */
+  try{sfx('splashBig');setTimeout(()=>sfx('splash2'),120);quake();setTimeout(()=>quake(),220)}catch(x){}
+  [$('hero')].concat(allyUp()?[AL.el]:[]).forEach(el=>{try{el.animate([{transform:'none'},{transform:'translateY(10px) scale(1.25,.5)',offset:.15},{transform:'translateY(8px) scale(1.2,.55)',offset:.6},{transform:'scale(.92,1.08)',offset:.82},{transform:'none'}],{duration:1150,composite:'add'})}catch(x){}});
+  await anim(1150,k=>{const t=.38+k*.9,al=k<.6?1:1-(k-.6)/.4;g.clearRect(0,0,W,H);sheet(TOP-20,gy,t,al);
+    /* 押しつぶす水の塊 */if(k<.55){const u=k/.55,hh=(1-u)*120+30;const fg=g.createLinearGradient(0,gy-hh,0,gy+30);fg.addColorStop(0,'rgba(230,248,255,'+(.95*(1-u*.5))+')');fg.addColorStop(1,'rgba(120,200,250,'+(.9*(1-u*.5))+')');g.fillStyle=fg;g.beginPath();g.moveTo(L-40,gy+30);for(let x=L-40;x<=R+40;x+=10)g.lineTo(x,gy-hh+Math.sin(x*.06+t*14)*12);g.lineTo(R+40,gy+30);g.closePath();g.fill()}
+    /* たまった水と波 */const pg=g.createLinearGradient(0,gy-40,0,gy+60);pg.addColorStop(0,'rgba(120,200,255,'+(.8*al)+')');pg.addColorStop(1,'rgba(30,90,160,'+(.75*al)+')');g.fillStyle=pg;g.beginPath();g.moveTo(L-80-k*120,gy+60);for(let x=L-80-k*120;x<=R+80+k*120;x+=10)g.lineTo(x,gy-18-Math.abs(Math.sin(x*.05+t*8))*14*(1-k));g.lineTo(R+80+k*120,gy+60);g.closePath();g.fill();
+    for(const q of DR){const u=Math.max(0,k-q.d);if(u<=0)continue;const tt=u*40,x=q.x+q.vx*tt,y=gy-10+q.vy*tt+.5*.9*tt*tt;if(y>gy+20)continue;g.fillStyle='rgba(225,245,255,'+(.9*al)+')';g.beginPath();g.arc(x,y,q.r,0,7);g.fill()}
+    if(k<.18){g.fillStyle='rgba(235,250,255,'+(.7*(1-k/.18))+')';g.fillRect(0,0,W,H)}
+    /* 水けむり */const mg=g.createRadialGradient(cx0,gy,10,cx0,gy,(R-L)*.8);mg.addColorStop(0,'rgba(230,248,255,'+(.5*al*Math.min(1,k*3))+')');mg.addColorStop(1,'rgba(230,248,255,0)');g.fillStyle=mg;g.fillRect(0,0,W,H)});
+  g.restore();O.cv.remove();try{Q.length;burst($('hero'),'#7fd8ff',24);ring($('hero'),'#cfefff')}catch(x){}};
+{const s0=SPEC['大滝の三首蛇'];SPEC['大滝の三首蛇']=async e=>{if(e.ally)return s0(e);return useSk([[.16,async()=>{sfx2('splashBig','mfall');await eAoe(e,.95,{name:'大滝',fx:'oTaki',el:'water',col:'#7ad8ff'})}],[.2,async()=>{sfx2('chomp','bite');await eHit(e,1.2,{name:'三段攻撃',fx:'bite',hits:3})}]])}}
+/* --- リーパードラゴンの「カタストロフィー」を左右反転 --- */
+async function reaperCatasFx(e){const o0=ovl;ovl=function(){ovl=o0;const O=o0(),a=O.at;O.cv.style.transform='scaleX(-1)';O.at=el=>{const[x,y]=a(el);return[O.W-x,y]};return O};
+  try{return await reaperCatasFx44(e)}finally{ovl=o0}}
 </script>
 </body>
 </html>
