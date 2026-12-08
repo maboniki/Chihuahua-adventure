@@ -6978,6 +6978,13 @@ async function reaperCatasFx(e){const o0=ovl;ovl=function(){ovl=o0;const O=o0(),
   BAIT.forEach(b=>{const d=fitm(b[1]+'　所持'+(B[b[0]]||0)+'<br><small style="opacity:.75">レア魚 '+Math.round(b[3]*100)+'%・シーサーペント '+Math.round(b[4]*100)+'%</small>',undefined,btn(b[2]+'G',()=>{if(p.gold<b[2])return;p.gold-=b[2];B[b[0]]=(B[b[0]]||0)+1;if(!p.baitSel)p.baitSel=b[0];sfx('sel');hud();save(1);rodShop()},p.gold<b[2]));L.insertBefore(d,last)})}catch(e){console.warn('rodShop bait',e)}}}
 /* 漁師の犬は話すだけ（餌は釣具屋へ） */
 function sealChat(x,y){say('漁師の犬「'+SEAL_TALK[(x*7+y*3+Math.floor(Date.now()/4000))%SEAL_TALK.length]+'　エサなら釣具屋で買えるワン！」')}
+
+/* ===== v47（0.33b：釣りのあとに勝手に動く不具合） ===== */
+/* 釣りを始めたとき・釣りあげたときに移動入力を消し、キーやスティックを一度はなすまでは移動しない */
+var FREL=0;
+{const f0=fish;fish=function(x,y){inpReset();FREL=1;const r=f0(x,y);setTimeout(()=>{inpReset();FREL=1},1150);return r}}
+{const m0=move;move=function(dx,dy){if(FREL)return;return m0(dx,dy)}}
+setInterval(()=>{if(FREL&&!dir&&!ho.length&&!jd)FREL=0},50);
 </script>
 </body>
 </html>
