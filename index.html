@@ -2265,7 +2265,7 @@ function fish(x,y){pLock=true;if(!p.rod){say('泡がぷくぷく出ている…�
       if(p.hp<=0){p.gold=Math.floor(p.gold*.8);p.hp=p.mhp;p.mp=p.mmp;const n=INNS[p.inn||0];p.x=n[0];p.y=n[1]+1;rx=p.x;ry=p.y;msg.push('力つきた… 宿屋で目をさました。所持金が2割減った。')}}
     else{p.fcaught[f[0]]=(p.fcaught[f[0]]||0)+1;p.fish[f[0]]=(p.fish[f[0]]||0)+1;p.exp+=f[5];p.gold+=f[4];sfx('win');msg.unshift((f[6]?'★レア！ ':'')+f[1]+'を釣りあげた！ '+f[4]+'G を手に入れた。');msg.push(...lvField())}
     moveBub(x,y);say(msg.join(' '));hud();save(1);ach.flush()},1100)}
-function baitSec(L){const h=document.createElement('p');h.textContent='釣りの餌（漁師の村の犬から買える）';h.style.cssText='margin:8px 0 2px;color:#ffe9a0';L.append(h);const B=baits();
+function baitSec(L){const h=document.createElement('p');h.textContent='釣りの餌（漁師の村の釣具屋で買える）';h.style.cssText='margin:8px 0 2px;color:#ffe9a0';L.append(h);const B=baits();
   const r=document.createElement('div');r.className='it';r.innerHTML='<span>使う餌：'+(p.baitSel&&B[p.baitSel]>0?BAIT.find(b=>b[0]===p.baitSel)[1]:'なし')+'</span>';const bx=document.createElement('span');bx.style.cssText='display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end';
   bx.append(btn('なし',()=>{p.baitSel=null;save(1);bagUI()}));BAIT.forEach(b=>bx.append(btn(b[1]+'×'+(B[b[0]]||0),()=>{p.baitSel=b[0];save(1);bagUI()},!(B[b[0]]>0))));r.append(bx);L.append(r)}
 function sealChat(x,y){busy=true;$('bph').textContent='漁師の犬';const L=$('bplist'),B=baits();L.innerHTML='<p>「'+SEAL_TALK[(x*7+y*3+Math.floor(Date.now()/4000))%SEAL_TALK.length]+'」</p><p style="font-size:13px;color:#8fb0c0">「エサもあるワン。いいエサほどレアな魚がかかるワン！」</p>';
@@ -3999,7 +3999,7 @@ function bagUI(){busy=true;$('bph').textContent='バックパック';const L=$('
   if((p.pearl||0)>0){nm++;card(mg,{img:bIco('pearl',MICO.pearl),nm:'真珠',n:p.pearl,desc:'10個で「真珠の時計」を作れる（昼と夜を切り替えられる）',acts:p.watch?[]:[['真珠の時計を作る（10個）',()=>{if((p.pearl||0)<10)return;p.pearl-=10;p.watch=1;sfx('win');save(1);bagUI();say('真珠の時計を作った！ バックパックから使うと昼と夜を切り替えられる。')},(p.pearl||0)<10]]})}
   if(!nm){const e=document.createElement('p');e.className='invE';e.textContent='なし';mg.append(e)}
   /* 餌 */
-  const bg=grid('釣りの餌（漁師の村の犬から買える）');const BB=baits();let nb=0;
+  const bg=grid('釣りの餌（漁師の村の釣具屋で買える）');const BB=baits();let nb=0;
   BAIT.forEach((b,i)=>{const n=BB[b[0]]||0;if(n<=0)return;nb++;const on=p.baitSel===b[0];card(bg,{img:baitIco(i),nm:b[1],n,eq:on,desc:'レア魚 '+Math.round(b[3]*100)+'%・シーサーペント '+Math.round(b[4]*100)+'%'+(on?'（使用中）':''),acts:[[on?'使うのをやめる':'この餌を使う',()=>{p.baitSel=on?null:b[0];save(1);bagUI()}]]})});
   if(!nb){const e=document.createElement('p');e.className='invE';e.textContent='なし';bg.append(e)}
   /* 道具 */
@@ -6969,6 +6969,15 @@ FXA.oTaki=async(a,b,col,o)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,Q=[O.at($('hero'))]
 /* --- リーパードラゴンの「カタストロフィー」を左右反転 --- */
 async function reaperCatasFx(e){const o0=ovl;ovl=function(){ovl=o0;const O=o0(),a=O.at;O.cv.style.transform='scaleX(-1)';O.at=el=>{const[x,y]=a(el);return[O.W-x,y]};return O};
   try{return await reaperCatasFx44(e)}finally{ovl=o0}}
+
+/* ===== v46（0.33：釣りの餌を釣具屋で買えるように） ===== */
+{const r0=rodShop0;rodShop0=function(){r0();try{const L=$('bplist'),B=baits(),last=L.lastElementChild;
+  const h=document.createElement('p');h.style.cssText='margin:10px 0 2px;color:#ffe9a0';h.textContent='釣りの餌';
+  const t=document.createElement('p');t.style.cssText='font-size:13px;color:#8fb0c0;margin:0 0 4px';t.textContent='「いいエサほどレアな魚がかかるワン！ 最高級餌ならシーサーペントも寄ってくるワン」';
+  L.insertBefore(h,last);L.insertBefore(t,last);
+  BAIT.forEach(b=>{const d=fitm(b[1]+'　所持'+(B[b[0]]||0)+'<br><small style="opacity:.75">レア魚 '+Math.round(b[3]*100)+'%・シーサーペント '+Math.round(b[4]*100)+'%</small>',undefined,btn(b[2]+'G',()=>{if(p.gold<b[2])return;p.gold-=b[2];B[b[0]]=(B[b[0]]||0)+1;if(!p.baitSel)p.baitSel=b[0];sfx('sel');hud();save(1);rodShop()},p.gold<b[2]));L.insertBefore(d,last)})}catch(e){console.warn('rodShop bait',e)}}}
+/* 漁師の犬は話すだけ（餌は釣具屋へ） */
+function sealChat(x,y){say('漁師の犬「'+SEAL_TALK[(x*7+y*3+Math.floor(Date.now()/4000))%SEAL_TALK.length]+'　エサなら釣具屋で買えるワン！」')}
 </script>
 </body>
 </html>
