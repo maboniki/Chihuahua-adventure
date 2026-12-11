@@ -11966,14 +11966,14 @@ Object.assign(ZX,{'ꀘ':'kg','ꀙ':'kg','ꀚ':'kg','ꀛ':'kg'});try{V90CH+='ꀙ�
 ZI.kg={n:'王国への草原',t:Math.max(1,((ZI.r&&ZI.r.t)||7)-1),c:'#9fe08a'};ZN.kg='王国への草原';
 Object.assign(FOODS,{apple:{n:'リンゴ',heal:.2,gheal:.35,gn:'焼きリンゴ',gbuf:['hpatk',.03]},veg:{n:'採れたて野菜',heal:.12,gheal:.45,gn:'野菜スープ',gbuf:['def',8]},egg:{n:'産みたてたまご',heal:.15,gheal:.4,gn:'ふわふわオムレツ',gbuf:['mag',.06]}});
 try{Object.assign(FDESC,{apple:'集落の果樹園でとれたリンゴ。焼くと最大HPと攻撃力が少し上がる。',veg:'集落の畑でとれた野菜。スープにすると防御力が上がる。',egg:'集落のニワトリが産んだたまご。焼くと魔法ダメージが上がる。'})}catch(e){}
-var V92HAM=[],V92ROAD=[];
+var V92HAM=[],V92ROAD=[],V92WASR=new Set();
 (()=>{try{const X0=241,Y0=140,X1=290,Y1=195;let sd=5501;const r=()=>(sd=sd*16807%2147483647)/2147483647;
   /* 海辺と道のあいだの山をけずる */for(let y=140;y<=204;y++)if(MAP[y][241]==='^')setT(241,y,'ꀀ');
   /* 草原の草木（草原エリアのように） */const CL=[];for(let i=0;i<16;i++)CL.push([X0+3+r()*(X1-X0-6),Y0+3+r()*(Y1-Y0-6),1.4+r()*2.2]);const TG=[];for(let i=0;i<14;i++)TG.push([X0+r()*(X1-X0),Y0+r()*(Y1-Y0),1.5+r()*2.5]);
   for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const c=MAP[y][x];if(!'ꀀꀁꀂꀃ'.includes(c))continue;let t='ꀀ';const e=Math.min(y-Y0,X1-x);
     if(e<=0||(e<=1&&r()<.6))t='ꀂ';else if(CL.some(([a,b,rr])=>Math.hypot(x-a,y-b)<rr&&r()<.62))t='ꀂ';else if(r()<.025)t='ꀂ';else if(TG.some(([a,b,rr])=>Math.hypot(x-a,y-b)<rr&&r()<.75))t='ꀘ';else if(r()<.05)t='ꀃ';setT(x,y,t)}
   /* なめらかな道（ベジェ曲線） */const bez=(P,t)=>{const u=1-t;return[u*u*u*P[0][0]+3*u*u*t*P[1][0]+3*u*t*t*P[2][0]+t*t*t*P[3][0],u*u*u*P[0][1]+3*u*u*t*P[1][1]+3*u*t*t*P[2][1]+t*t*t*P[3][1]]};
-  const lay=(P,wd)=>{const L={wd,pts:[]};V92ROAD.push(L);for(let k=0;k<=400;k++){const[px,py]=bez(P,k/400);if(k%4===0)L.pts.push([px,py]);for(let y=Math.floor(py-wd-1);y<=py+wd+1;y++)for(let x=Math.floor(px-wd-1);x<=px+wd+1;x++){const dx=Math.max(Math.abs(x+.5-px)-.5,0),dy=Math.max(Math.abs(y+.5-py)-.5,0);if(Math.hypot(dx,dy)<wd-.05&&MAP[y]&&'ꀀꀂꀃꀘ'.includes(MAP[y][x]))setT(x,y,'ꀁ')}}};
+  const lay=(P,wd)=>{const L={wd,pts:[]};V92ROAD.push(L);for(let k=0;k<=400;k++){const[px,py]=bez(P,k/400);if(k%4===0)L.pts.push([px,py]);for(let y=Math.floor(py-wd-1);y<=py+wd+1;y++)for(let x=Math.floor(px-wd-1);x<=px+wd+1;x++){const dx=Math.max(Math.abs(x+.5-px)-.5,0),dy=Math.max(Math.abs(y+.5-py)-.5,0);if(Math.hypot(dx,dy)<wd-.05&&MAP[y]&&'ꀀꀂꀃꀘr'.includes(MAP[y][x])){if(MAP[y][x]==='r')V92WASR.add(y*W0+x);setT(x,y,'ꀁ')}}}};
   lay([[238.5,147.5],[257,146],[266,166],[266,197]],1.75);
   /* 集落 */const HD=[{k:'apple',nm:'リンゴの集落',x:244,y:167,npc:'リンゴ農家のおばあさん',bi:4,acc:'apron',task:'リンゴの収穫',items:[['apple',3]],line:'リンゴの木がたわわに実ってね。収穫を手伝ってくれないかい？'},
     {k:'veg',nm:'はたけの集落',x:273,y:150,npc:'畑のおじいさん',bi:9,acc:'band',task:'畑の草むしり',items:[['veg',3]],line:'雑草がのびて困っとるんじゃ。草むしりを手伝ってくれんかのう。'},
@@ -12024,7 +12024,7 @@ function v92RoadTile(x,y,X,Y){v88Tile(x,y,X,Y,'ꀀ');if(!V92PAT||V92PAT._c!==cx)
     const path=()=>{cx.beginPath();near.forEach(([a,b],i)=>i?cx.lineTo(a*T,b*T):cx.moveTo(a*T,b*T))};
     path();cx.strokeStyle='rgba(120,96,60,.55)';cx.lineWidth=L.wd*2*T+5;cx.stroke();path();cx.strokeStyle=V92PAT;cx.lineWidth=L.wd*2*T;cx.stroke();path();cx.strokeStyle='rgba(255,250,230,.08)';cx.lineWidth=L.wd*2*T*.5;cx.stroke()}
   cx.restore()}
-{const td0=tileDraw_;tileDraw_=function(x,y,X,Y,c){if(c==='ꀁ'&&x>=241&&x<=291&&y>=140&&y<=196){try{v92RoadTile(x,y,X,Y)}catch(e){if(!window.__v92r){window.__v92r=1;console.warn('v92 road',e)}}return}if(c==='ꀘ'||c==='ꀙ'||c==='ꀚ'||c==='ꀛ'||(c==='ꀓ'&&!V90AT[y*W0+x])){try{v88Tile(x,y,X,Y,'ꀀ');
+{const td0=tileDraw_;tileDraw_=function(x,y,X,Y,c){if(c==='ꀁ'&&x>=236&&x<=291&&y>=108&&y<=196){try{v92RoadTile(x,y,X,Y)}catch(e){if(!window.__v92r){window.__v92r=1;console.warn('v92 road',e)}}return}if(c==='ꀘ'||c==='ꀙ'||c==='ꀚ'||c==='ꀛ'||(c==='ꀓ'&&!V90AT[y*W0+x])){try{v88Tile(x,y,X,Y,'ꀀ');
       if(c==='ꀘ'){const h=Math.abs(hsh(x,y)|0),t=performance.now()/1000;for(let i=0;i<9;i++){const bx=X+3+((h>>(i%5))%26)+i%3,by=Y+30-(i%2)*4,sw=Math.sin(t*1.5+x*.7+i)*1.6;cx.strokeStyle=i%3?'#3e8a34':'#62b04a';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(bx,by);cx.quadraticCurveTo(bx+sw*.5,by-8,bx+sw,by-15-(i%4)*2);cx.stroke()}}
       else if(c==='ꀙ'){const H=V92HAM.find(h=>x>=h.x&&x<h.x+h.W&&y>=h.y&&y<h.y+h.H);cx.drawImage(v92Crop(V92CROP[H?H.k:'apple']||'cab',(x+y)%3),X,Y,T+.5,T+.5)}
       else if(c==='ꀚ'){const s=v92Apple(Math.abs(hsh(x,y)|0)%3);TQ.push([s,X+16-s._w/2,Y+31-s._h+4,s._w,s._h])}
@@ -12043,7 +12043,7 @@ function v92Help(hi){const h=V92HAM[hi];if(!h)return;p.v92help=p.v92help||{};con
 /* ---------- 草原の魔物（火山より少し弱い） ---------- */
 const V92POOL=[0,1,2,4,5,6,22,23],V92VOL=[8,9,16,17,30,31];
 function v92PutKg(){EN=EN.filter(e=>e.z!=='kg');const ok=(x,y)=>{const c=MAP[y]&&MAP[y][x];return(c==='ꀀ'||c==='ꀘ'||c==='ꀃ')&&!V92HAM.some(h=>x>=h.x-4&&x<=h.x+h.W+3&&y>=h.y-4&&y<=h.y+h.H+3)&&Math.hypot(x-265,y-194)>6&&!EN.some(e=>e.x===x&&e.y===y)};
-    let n=30,t=0;while(n>0&&t++<6000){const x=242+((Math.random()*48)|0),y=141+((Math.random()*54)|0);if(!ok(x,y))continue;EN.push({x,y,i:V92POOL[(Math.random()*V92POOL.length)|0],alive:true,cd:0,z:'kg'});n--}}
+    let n=36,t=0;while(n>0&&t++<6000){const x=238+((Math.random()*53)|0),y=112+((Math.random()*83)|0);if(!ok(x,y))continue;EN.push({x,y,i:V92POOL[(Math.random()*V92POOL.length)|0],alive:true,cd:0,z:'kg'});n--}}
 {const s0=spawn;spawn=function(){const r=s0.apply(this,arguments);try{v92PutKg()}catch(e){console.warn('v92 spawn',e)}return r}}
 {const m0=mkE;mkE=function(f,z,boss){const e=m0.apply(this,arguments);try{if(z==='kg'&&!boss&&!e.v87){let H=0,A=0,X=0,G=0,n=0;V92VOL.forEach(i=>{if(!FOES[i])return;const v=m0(FOES[i],'r',false);H+=v.mhp;A+=v.atk;X+=v.exp||0;G+=v.g||0;n++});if(n){const B=V92POOL.map(i=>FOES[i][2]).reduce((a,b)=>a+b,0)/V92POOL.length,k=Math.sqrt(f[2]/B),j=.85+Math.random()*.08;
     e.hp=e.mhp=Math.max(1,Math.round(H/n*j*Math.min(1,Math.max(.78,k))));e.atk=Math.max(1,Math.round(A/n*j*Math.min(1,Math.max(.85,Math.sqrt(k)))));e.exp=Math.round(X/n*.85);e.g=Math.round(G/n*.85)}}}catch(x){}return e}}
@@ -12070,8 +12070,48 @@ function v88Fnt(){const s=v88Fount(),X=V92F.cx*T-s._w/2,Yb=(V92F.cy+V92F.ry)*T+1
   fall(cyp-92,19,32,10);fall(cyp-52,39,48,16);
   /* 頂上の噴き上げ */for(let i=0;i<14;i++){const u=(t*.9+i/14)%1,a=i/14*Math.PI*2,h=Math.sin(u*Math.PI)*18;cx.fillStyle='rgba(220,240,255,'+(.85*(1-u)).toFixed(2)+')';cx.beginPath();cx.arc(cxp+Math.cos(a)*u*12,cyp-128-h+u*14,1.4,0,7);cx.fill()}}
 /* 道のマスの下の地面は草の色に（道は曲線で上に描く） */
-{const c0=v71Col;v71Col=function(fx,fy){const x=Math.floor(fx),y=Math.floor(fy),c=MAP[y]&&MAP[y][x];if((c==='ꀁ'||c==='ꀘ'||c==='ꀙ'||c==='ꀚ'||c==='ꀛ'||(c==='ꀓ'&&!V90AT[y*W0+x])||c==='ꀗ')&&x>=241&&x<=291&&y>=140&&y<=196){const n=v71n(fx*.16,fy*.16)*.6+v71n(fx*.5+9,fy*.5)*.4;return[82+(128-82)*n,150+(190-150)*n,70+(96-70)*n]}return c0.apply(this,arguments)}}
+{const c0=v71Col;v71Col=function(fx,fy){const x=Math.floor(fx),y=Math.floor(fy),c=MAP[y]&&MAP[y][x];if((c==='ꀁ'||c==='ꀘ'||c==='ꀙ'||c==='ꀚ'||c==='ꀛ'||(c==='ꀓ'&&!V90AT[y*W0+x])||c==='ꀗ')&&x>=236&&x<=291&&y>=108&&y<=196){const n=v71n(fx*.16,fy*.16)*.6+v71n(fx*.5+9,fy*.5)*.4;return[82+(128-82)*n,150+(190-150)*n,70+(96-70)*n]}return c0.apply(this,arguments)}}
 try{V71CH.clear()}catch(e){}
+
+/* ===================== 0.59：火山と草原をつなげる・境界をなめらかに・ドット感のある曲線の道 ===================== */
+(()=>{try{let sd=7717;const r=()=>(sd=sd*16807%2147483647)/2147483647;const nz=(a,f)=>Math.sin(a*f*1.7+1.3)*.6+Math.sin(a*f*3.1+4.1)*.3+Math.sin(a*f*6.3+2.2)*.15;
+  const isG=c=>c==='ꀀ'||c==='ꀂ'||c==='ꀃ'||c==='ꀘ';const veg=()=>{const q=r();return q<.05?'ꀂ':q<.1?'ꀘ':q<.14?'ꀃ':'ꀀ'};
+  /* 1) 山のかたまり（x241〜290, y118〜140）を、左上は火山・右下は草原に */
+  for(let x=241;x<=290;x++){const yb=141-(x-241)*27/49+nz(x,.18)*2.4;for(let y=114;y<=141;y++){const c=MAP[y][x];if(c==='ꀁ'||c==='ꀗ'||c==='ꀓ')continue;if(!(c==='^'||c==='r'||(y>=140&&isG(c))))continue;
+      if(y<yb)setT(x,y,'r');else if(c==='^'||c==='r'||y>=140)setT(x,y,veg())}}
+  /* 木のかたまり・背の高い草（ひろがった草原にも） */for(let i=0;i<7;i++){const cx0=252+r()*36,cy0=118+r()*22,rr=1.4+r()*1.8;for(let y=Math.floor(cy0-rr);y<=cy0+rr;y++)for(let x=Math.floor(cx0-rr);x<=cx0+rr;x++){if(Math.hypot(x-cx0,y-cy0)<rr&&MAP[y]&&isG(MAP[y][x])&&r()<.65)setT(x,y,i%2?'ꀂ':'ꀘ')}}
+  /* 2) 西の境界（火山・海辺とのまっすぐな線）を波うたせる */
+  for(let y=141;y<=166;y++){const bx=241+nz(y,.8)*3.8;for(let x=235;x<=247;x++){const c=MAP[y][x];if(c==='ꀁ')continue;const w=y<=153?'r':'h';if(x<bx&&isG(c))setT(x,y,w);else if(x>=bx&&(c==='r'||c==='h')&&!(y>153&&x<241))setT(x,y,veg())}}
+  STRC=null;ZRX=null;try{MMC=null}catch(e){}try{V71CH.clear()}catch(e){}try{gbRecalc()}catch(e){}try{HQGC=null;HQG4=null}catch(e){}
+}catch(e){console.warn('v93 terrain',e)}})();
+/* ---------- 境界のなじませ ---------- */
+var V93D=new Map();
+(()=>{try{const kg=c=>zn(c)==='kg';for(let y=106;y<=172;y++)for(let x=230;x<=296;x++){const c=MAP[y]&&MAP[y][x];if(!c)continue;const K=kg(c);if(!K&&c!=='r'&&c!=='h')continue;let best=9,kind=null;
+    for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){const q=MAP[y+b]&&MAP[y+b][x+a];if(!q)continue;const d=Math.hypot(a,b);if(d>=best)continue;if(K?(q==='r'||q==='h'):kg(q)){best=d;kind=q}}
+    if(best<3.2)V93D.set(y*W0+x,{d:best,k:kind})}}catch(e){console.warn('v93 dist',e)}})();
+{const c0=v71Col;v71Col=function(fx,fy){const v=c0.apply(this,arguments);try{const x=Math.floor(fx),y=Math.floor(fy),q=V93D.get(y*W0+x);if(q&&q.k&&(q.k==='r'||q.k==='h')){const t=Math.max(0,(3.2-q.d)/3.2)*.62,to=q.k==='r'?[120,102,88]:[226,206,150];return[v[0]+(to[0]-v[0])*t,v[1]+(to[1]-v[1])*t,v[2]+(to[2]-v[2])*t]}}catch(e){}return v}}
+try{V71CH.clear()}catch(e){}
+{const td0=tileDraw_;tileDraw_=function(x,y,X,Y,c){const r0=td0.apply(this,arguments);try{const q=V93D.get(y*W0+x);if(q&&q.d<2.6){const h=Math.abs(hsh(x*3,y*5)|0);
+    if(c==='r'||c==='h'){/* 草原側からしみ出す緑 */const al=(2.6-q.d)/2.6;if(!HQ){cx.fillStyle='rgba(104,168,82,'+(.3*al).toFixed(2)+')';cx.fillRect(X,Y,T,T)}
+      if(al>.3){for(let i=0;i<Math.round(al*6);i++){const bx=X+3+((h>>i)%26),by=Y+28-((h>>(i+3))%10);cx.strokeStyle=i%2?'#4a9a3a':'#6ab84a';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(bx,by);cx.lineTo(bx+((i%3)-1)*1.5,by-6-(i%3)*2);cx.stroke()}}}
+    else if(zn(c)==='kg'&&q.k==='r'&&c!=='ꀁ'){/* 火山側の灰と小石 */const al=(2.6-q.d)/2.6;for(let i=0;i<Math.round(al*7);i++){const px=X+2+((h>>i)%28),py=Y+2+((h>>(i+5))%28);cx.fillStyle=i%2?'rgba(70,58,52,.55)':'rgba(120,100,90,.5)';cx.beginPath();cx.ellipse(px,py,1.6+(i%3),1.1+(i%2),0,0,7);cx.fill()}}}}catch(e){}return r0}}
+/* ---------- ドット感のある曲線の道（4pxごとの段で描く） ---------- */
+var V93RC=new Map();
+function v93RoadCv(x,y){const k=y*W0+x;let c=V93RC.get(k);if(c)return c;const N=8,S=T/N,K=2;c=document.createElement('canvas');c.width=T*K;c.height=T*K;const g=c.getContext('2d');g.scale(K,K);g.imageSmoothingEnabled=false;
+  const cob=v88Cob();const pat=g.createPattern(cob,'repeat');try{pat.setTransform(new DOMMatrix().translate(-(x*T%64),-(y*T%64)).scale(.5))}catch(e){}
+  const segD=(px,py,L)=>{let m=1e9;for(let i=1;i<L.pts.length;i++){const[a,b]=L.pts[i-1],[c2,d]=L.pts[i];if(Math.abs(a-px)>L.wd+3&&Math.abs(c2-px)>L.wd+3)continue;const vx=c2-a,vy=d-b,l2=vx*vx+vy*vy||1;let t=((px-a)*vx+(py-b)*vy)/l2;t=Math.max(0,Math.min(1,t));const ex=a+vx*t-px,ey=b+vy*t-py;m=Math.min(m,Math.hypot(ex,ey))}return m};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const px=x+(i+.5)/N,py=y+(j+.5)/N;let st=0;for(const L of V92ROAD){const d=segD(px,py,L);if(d<=L.wd-.16){st=2;break}if(d<=L.wd+.02)st=Math.max(st,1)}
+    if(st===2){g.fillStyle=pat;g.fillRect(i*S,j*S,S,S)}else if(st===1){g.fillStyle=(i+j)%2?'#8a7254':'#9a8262';g.fillRect(i*S,j*S,S,S)}}
+  /* 段の影 */g.globalCompositeOperation='source-atop';for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(((i*7+j*3+x+y)%5)===0){g.fillStyle='rgba(255,250,230,.12)';g.fillRect(i*S,j*S,S,S)}}g.globalCompositeOperation='source-over';
+  V93RC.set(k,c);return c}
+function v92RoadTile(x,y,X,Y){v88Tile(x,y,X,Y,'ꀀ');const s=v93RoadCv(x,y);const sm=cx.imageSmoothingEnabled;cx.imageSmoothingEnabled=false;cx.drawImage(s,X,Y,T+.4,T+.4);cx.imageSmoothingEnabled=sm}
+
+/* 高画質の地面：火山・海辺の境目を草の色へなめらかに */
+{const b=hqBuildGC;hqBuildGC=function(){b();try{const g=HQGC.getContext('2d'),id=g.getImageData(0,0,W0,H0),d=id.data;V93D.forEach((q,k)=>{const c=MAP[(k/W0)|0][k%W0];if(c!=='r'&&c!=='h')return;const t=Math.max(0,(3.2-q.d)/3.2)*.7,G=[104,166,84];d[k*4]+=(G[0]-d[k*4])*t;d[k*4+1]+=(G[1]-d[k*4+1])*t;d[k*4+2]+=(G[2]-d[k*4+2])*t});g.putImageData(id,0,0)}catch(e){console.warn('v93 hq',e)}}}
+try{HQGC=null;HQG4=null}catch(e){}
+
+/* 火山の上を通る道は、火山の地面の上に道を描く */
+{const td0=tileDraw_;tileDraw_=function(x,y,X,Y,c){if(c==='ꀁ'&&V92WASR.has(y*W0+x)){const a=[...arguments];a[4]='r';const r=td0.apply(this,a);try{const s=v93RoadCv(x,y);const sm=cx.imageSmoothingEnabled;cx.imageSmoothingEnabled=false;cx.drawImage(s,X,Y,T+.4,T+.4);cx.imageSmoothingEnabled=sm}catch(e){}return r}return td0.apply(this,arguments)}}
 </script>
 </body>
 </html>
