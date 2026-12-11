@@ -9493,11 +9493,7 @@ var V73RAF=0;
 function v73Loop(){if(V73RAF)return;const st=()=>{const L=document.querySelectorAll('.v73w');if(!L.length){V73RAF=0;return}const t=performance.now()/1000;L.forEach(w=>{try{v73Draw(w,t)}catch(e){}});V73RAF=requestAnimationFrame(st)};V73RAF=requestAnimationFrame(st)}
 const v73n=(a)=>Math.sin(a)*.5+Math.sin(a*2.3+1.7)*.3+Math.sin(a*5.1+.4)*.2;
 function v73Flames(g,t,col,cx,cy,rx,ry,amp,n,al){g.globalCompositeOperation='lighter';
-  const gl=g.createRadialGradient(cx,cy,ry*.2,cx,cy,ry*1.25);gl.addColorStop(0,v73rgba(col,.30*al));gl.addColorStop(.7,v73rgba(col,.12*al));gl.addColorStop(1,v73rgba(col,0));g.fillStyle=gl;g.beginPath();g.ellipse(cx,cy,rx*1.35,ry*1.25,0,0,7);g.fill();
-  for(let L=0;L<2;L++){for(let k=0;k<n;k++){const a=Math.PI*(1.04+k/(n-1)*.92),bx=cx+Math.cos(a)*rx*(L?.82:1),by=cy+Math.sin(a)*ry*(L?.86:1)+ry*.08,nx=Math.cos(a)*.55,ny=Math.sin(a)-.75,nl=Math.hypot(nx,ny),
-      len=amp*(.55+.45*(v73n(t*7.5+k*1.93+L*3)+1)/2)*(L?.7:1)*(1-.35*Math.abs(Math.cos(a))),tx=bx+nx/nl*len+Math.sin(t*9+k)*3,ty=by+ny/nl*len,wd=(L?9:12)*(1-.3*Math.abs(Math.cos(a)));
-      const gr=g.createLinearGradient(bx,by,tx,ty);gr.addColorStop(0,v73rgba(col,(L?.55:.35)*al));gr.addColorStop(.6,v73rgba([255,255,230],(L?.35:.18)*al));gr.addColorStop(1,v73rgba(col,0));g.fillStyle=gr;
-      g.beginPath();g.moveTo(bx-wd*Math.sin(a)*.6-wd*.5,by);g.quadraticCurveTo(bx+(tx-bx)*.45-wd*.4,by+(ty-by)*.45,tx,ty);g.quadraticCurveTo(bx+(tx-bx)*.45+wd*.4,by+(ty-by)*.45,bx+wd*.5,by+wd*.2);g.closePath();g.fill()}}
+  const gl=g.createRadialGradient(cx,cy,ry*.2,cx,cy,ry*1.25);gl.addColorStop(0,v73rgba(col,.38*al));gl.addColorStop(.7,v73rgba(col,.16*al));gl.addColorStop(1,v73rgba(col,0));g.fillStyle=gl;g.beginPath();g.ellipse(cx,cy,rx*1.35,ry*1.25,0,0,7);g.fill();
   for(let k=0;k<14;k++){const u=(t*.9+k*.137)%1,x=cx+(((k*73)%100)/100-.5)*rx*2.1+Math.sin(t*3+k)*4,y=cy+ry*1.05-u*ry*2.6;g.fillStyle=v73rgba([255,255,220],(1-u)*.9*al);g.fillRect(x-1.2,y-1.2,2.4,2.4)}
   g.globalCompositeOperation='source-over'}
 function v73Eye(g,t,col,x,y,al){g.globalCompositeOperation='lighter';const pu=.8+.2*Math.sin(t*13);
@@ -9508,7 +9504,7 @@ function v73Draw(w,t){const el=w.parentElement;if(!el)return;const bk=w._bk,fr=w
   const f=el.dataset.v73f==='s',yel=el.dataset.v73y==='1',eye=el.dataset.v73e==='1';
   const gb=bk.getContext('2d');gb.setTransform(1,0,0,1,0,0);gb.clearRect(0,0,bk.width,bk.height);
   if(f||yel){gb.setTransform(k,0,0,k,140*k,260*k);const o=V73P[w._pk],bw=Math.min(78,o.w*.42),bh=Math.min(105,Math.abs(o.y)*.55);
-    v73Flames(gb,t,[255,214,60],0,-bh*.95,bw*1.08,bh*1.04,yel?48:40,14,1)}
+    v73Flames(gb,t,yel?[255,214,60]:[90,180,255],0,-bh*.95,bw*1.08,bh*(1.04+.03*Math.sin(t*3)),0,0,1)}
   const gf=fr.getContext('2d');gf.setTransform(1,0,0,1,0,0);gf.clearRect(0,0,fr.width,fr.height);
   if(eye){const o=V73P[w._pk];if(o.eye){gf.setTransform(k,0,0,k,140*k,260*k);v73Eye(gf,t,f?V73C.s:V73C.g,o.eye[0],o.eye[1],1)}}}
 
@@ -9613,7 +9609,7 @@ async function v73Trans(el,nm){if(!v73Is(el))return;const ch=el.dataset.v73e==='
     if(((k*30)|0)%6===0)try{quake()}catch(e){}});
   el.dataset.v73f='s';el.dataset.v73y='0';v73Pose(el,ch?'chg':'idle');if(ch)el.dataset.v73e='1';try{sfx('stomp');quake();setTimeout(quake,140)}catch(e){}
   await anim(420,k=>{g.clearRect(0,0,W,H);g.fillStyle=v73rgba([255,250,220],1-k);g.fillRect(0,0,W,H)});O.cv.remove();
-  note(G(nm+'は道着を脱ぎ捨て、黄金のオーラをまとった！（攻撃力1.2倍・受けるダメージ-10%）'));bar();await sleep(500)}
+  note(G(nm+'は道着を脱ぎ捨て、青いオーラをまとった！（攻撃力1.2倍・受けるダメージ-10%）'));bar();await sleep(500)}
 /* 敵の師匠：HPが半分を下回ったら */
 {const t0=eTurn;eTurn=async function(e){try{if(v69IsS(e)&&!e.ally&&e.hp>0&&!e.v73s&&!e.v69gone&&e.hp<e.mhp/2&&e.el){e.v73s=1;e.atk=Math.round(e.atk*1.2);await v73Trans(e.el,e.n)}}catch(x){console.warn('v73 trans',x)}return t0.apply(this,arguments)}}
 {const em=eMod;eMod=function(t,d,phys,el){d=em.apply(this,arguments);if(d>0&&t&&t.v73s&&v69IsS(t))d=Math.max(1,Math.round(d*.9));return d}}
@@ -9626,7 +9622,6 @@ async function v73Trans(el,nm){if(!v73Is(el))return;const ch=el.dataset.v73e==='
 function v73FieldDraw(x,y,sz){const F=V73I.field;if(!(F.complete&&F.naturalWidth))return false;const t=performance.now()/1000,cxp=x+sz/2,by=y+sz,h=92,w=h*V73P.field.w/V73P.field.h,X=cxp-w/2,Y=by-h+3,C=[110,190,255];
   cx.save();cx.shadowColor='transparent';cx.globalCompositeOperation='lighter';const pu=.75+.25*Math.sin(t*2.2);
   const gl=cx.createRadialGradient(cxp,by-h*.45,6,cxp,by-h*.45,h*.85);gl.addColorStop(0,v73rgba(C,.28*pu));gl.addColorStop(.6,v73rgba(C,.12*pu));gl.addColorStop(1,v73rgba(C,0));cx.fillStyle=gl;cx.beginPath();cx.ellipse(cxp,by-h*.45,w*.9,h*.85,0,0,7);cx.fill();
-  for(let k=0;k<12;k++){const a=Math.PI*(1.06+k/11*.88),bx=cxp+Math.cos(a)*w*.5,bb=by-h*.42+Math.sin(a)*h*.55,L=10+8*(v73n(t*5+k*1.7)+1)/2;cx.strokeStyle=v73rgba(C,.35);cx.lineWidth=5;cx.lineCap='round';cx.beginPath();cx.moveTo(bx,bb);cx.quadraticCurveTo(bx+Math.cos(a)*L*.5,bb-L*.6,bx+Math.cos(a)*L*.4+Math.sin(t*4+k)*2,bb-L*1.3);cx.stroke()}
   for(let k=0;k<10;k++){const q=(t*.5+k*.1)%1,px=cxp+(((k*41)%100)/100-.5)*w*1.1,py=by-6-q*h*1.1;cx.fillStyle=v73rgba([200,235,255],(1-q)*.9);cx.fillRect(px-1,py-1,2,2)}
   cx.globalCompositeOperation='source-over';cx.drawImage(F,X,Y,w,h);cx.restore();return true}
 {const w0=eWalkDraw;eWalkDraw=function(e0,im,x,y,sz){if(e0&&e0.i===IX69.shiba){try{if(v73FieldDraw(x,y,sz))return}catch(x2){}}return w0.apply(this,arguments)}}
@@ -9654,6 +9649,69 @@ function v73Talk(e){busy=true;try{inpReset()}catch(x){}const d=document.createEl
   (async()=>{await v73Type(tx,'...来たか。本当に私とやるつもりなのかい？',52);if(done)return;const by=btn('はい',yes),bn=btn('いいえ',no);bt.append(by,bn);setTimeout(()=>{try{by.focus()}catch(x){}},30)})()}
 var meetV73=meet;
 meet=function(){try{if(!busy&&!V73TALK&&p&&Array.isArray(EN)){const e=EN.find(e=>e.alive&&e.i===IX69.shiba&&cells(e).some(([a,b])=>a===p.x&&b===p.y));if(e&&!e._v73ok){v73Talk(e);return}}}catch(x){console.warn('v73 meet',x)}return meetV73.apply(this,arguments)};
+/* ---------- 0.49b ミニキャラの麒麟：いななき（大回復）は味方（チワワと麒麟）を回復する ---------- */
+{const k0=SPEC['麒麟'];SPEC['麒麟']=async function(e){if(!(e&&e.ally))return k0.apply(this,arguments);
+  return useSk([[.1,async()=>{sfx2('holy2','heal2');showSB('大回復','#fff6a0');try{await FXA.heal(e.el,null,'#fff6a0')}catch(x){}
+    const P=Object.getPrototypeOf(p)&&Object.getPrototypeOf(p)!==Object.prototype?Object.getPrototypeOf(p):p,H=$('hero');
+    const h1=Math.round(P.mhp*.1),a1=Math.min(P.mhp-Math.max(0,P.hp),h1);if(P.hp>0){P.hp=Math.min(P.mhp,P.hp+h1);pop(H,'+'+h1,'#9be15d')}
+    if(AL&&AL.A&&AL.A.hp>0){const S=allyStat(AL.A),h2=Math.round(S.mhp*.1);AL.A.hp=Math.min(S.mhp,AL.A.hp+h2);e.hp=AL.A.hp;pop(AL.el,'+'+h2,'#9be15d')}
+    note(G('麒麟がいなないた！ 光の粒が味方の傷をいやす（チワワと麒麟の最大HPの10%回復）'));bar();await sleep(300)}],
+   [.16,async()=>{sfx2('shine','beam');await eHit(e,1.25,{name:'光の槍',fx:'light',el:'holy',col:'#fff6a0',hits:2})}]])}}
+/* ===================== 0.50 ===================== */
+/* ---------- 道場の入り口のまわりに敵を入れない・出さない ---------- */
+function v75Safe(x,y){try{if(DJ_DOOR&&Math.max(Math.abs(x-DJ_DOOR[0]),Math.abs(y-DJ_DOOR[1]))<=4)return true;if(DI_IN&&Math.max(Math.abs(x-DI_IN[0]),Math.abs(y-DI_IN[1]))<=3)return true}catch(e){}return false}
+{const s0=safeNear;safeNear=function(x,y,r){if(v75Safe(x,y))return true;return s0.apply(this,arguments)}}
+function v75Clear(){if(!Array.isArray(EN))return;for(const e of EN){if(!e||!e.alive||(e.z!=='dj'&&e.z!=='di'))continue;if(!cells(e).some(([x,y])=>v75Safe(x,y)))continue;
+  const R=e.z==='dj'?DJ:DI;for(let t=0;t<400;t++){const x=rnd(R[0]+2,R[2]-2),y=rnd(R[1]+2,R[3]-2),c=MAP[y]&&MAP[y][x];if(!c||zn(c)!==e.z||BLK.includes(c)||safeNear(x,y)||inZone(x,y)||EN.some(o=>o!==e&&o.alive&&o.x===x&&o.y===y))continue;e.x=x;e.y=y;e.rx=x;e.ry=y;break}}}
+setInterval(()=>{try{if(!busy)v75Clear()}catch(e){}},400);try{v75Clear()}catch(e){}
+
+/* ---------- 必殺技「発頸」：師匠を倒すと必ず覚える ---------- */
+SKP.hakkei={cat:'ult',n:'発頸',ult:1,mpf:60};
+try{MGDESC.hakkei='一瞬で間合いを詰め、掌から気を撃ち込む。敵1体に攻撃力の120%の物理ダメージ。当たった敵を画面の外まで吹き飛ばし、1ターン行動できなくする（吹き飛ばす確率：ボス30%・エリート60%・それ以外85%）。超撃の柴犬師匠から教わる。'}catch(e){}
+try{SKSFX.hakkei='whoosh'}catch(e){}
+function v75BlowP(t){const o=t.o||{},cl=typeof ECL!=='undefined'?ECL[t.i]:'';if(t.boss||o.ab||cl==='b')return .3;if(o.elite||t.elite||o.dw||cl==='e')return .6;return .85}
+async function v75HakFx(H,t){const B=t.el.getBoundingClientRect(),A=H.getBoundingClientRect(),sc=(H.getBoundingClientRect().width/(H.offsetWidth||1))||1,gx=((B.right-B.width*.15)-(A.left+A.width*.2))/sc;try{sfx('whoosh')}catch(e){}
+  const an=H.animate([{translate:'0 0'},{translate:(-14)+'px 0',offset:.2},{translate:gx+'px -6px',offset:.45},{translate:gx+'px 0',offset:.85},{translate:'0 0'}],{duration:1400,easing:'ease-in-out'});
+  const O=ovl(),g=O.g,C=[150,215,255];await sleep(560);const R2=t.el.getBoundingClientRect(),x=R2.left+R2.width*.62,y=R2.top+R2.height*.5;
+  await anim(220,k=>{g.clearRect(0,0,O.W,O.H);g.fillStyle='rgba(0,8,20,'+(.5*k).toFixed(2)+')';g.fillRect(0,0,O.W,O.H);g.globalCompositeOperation='lighter';const gl=g.createRadialGradient(x,y,1,x,y,18+k*44);gl.addColorStop(0,'rgba(255,255,255,.95)');gl.addColorStop(.4,'rgba(150,215,255,.8)');gl.addColorStop(1,'rgba(150,215,255,0)');g.fillStyle=gl;g.beginPath();g.arc(x,y,70,0,7);g.fill();g.globalCompositeOperation='source-over'});
+  try{sfx('v69palm');quake();setTimeout(quake,140)}catch(e){}
+  await anim(460,k=>{g.clearRect(0,0,O.W,O.H);g.fillStyle='rgba(225,245,255,'+(k<.15?.7*(1-k/.15):0).toFixed(2)+')';g.fillRect(0,0,O.W,O.H);g.globalCompositeOperation='lighter';
+    for(let j=0;j<4;j++){const u=Math.min(1,k*1.5-j*.12);if(u<=0)continue;g.strokeStyle=j%2?'rgba(255,255,255,'+(1-u).toFixed(2)+')':'rgba(150,215,255,'+(1-u).toFixed(2)+')';g.lineWidth=12*(1-u)+1;g.beginPath();g.ellipse(x-u*150,y,16+u*40,36+u*110,0,0,7);g.stroke()}
+    try{v73Burst(g,x,y,k,C,70,14)}catch(e){}g.globalCompositeOperation='source-over'});O.cv.remove();try{await an.finished}catch(e){}}
+async function castHakkei(){const s=SKP.hakkei,H=$('hero');const t=(typeof en!=='undefined'&&en&&en.hp>0&&ens.includes(en))?en:(ens[tg]&&ens[tg].hp>0?ens[tg]:alive()[0]);if(!t)return;LASTK='hakkei';showSB(s.n,'#bfe8ff');note(G('チワワの「'+s.n+'」！'));
+  await v75HakFx(H,t);
+  if(Math.random()>(heavy()?.5:1)*(p.blind>0?.9:1)){pop(t.el,'miss','#d0d8e0');note('攻撃は外れた！');await sleep(400);return}
+  let d=Math.round((atk()+rnd(0,4))*1.2);if(p.pw>0)d=Math.round(d*1.1);d=Math.round(d*(1+R('atk')+R('phys'))*(1+R('ult')));const cr=Math.random()<critP(.1,true);if(cr)d=Math.round(d*(1.6+R('critm')));
+  if(t.dr>0)d=Math.round(d*.85);if(t.vu>0)d=Math.round(d*1.15);if(p.dd>0)d=Math.round(d*.85);d=Math.round(d/dfm(t));let tag='';try{const r=elMul(t,s,'hakkei');d=Math.round(d*r[0]);tag=r[1]||''}catch(e){}if(t.o&&t.o.earth)d=Math.max(1,Math.round(d*.3));d=eMod(t,Math.max(1,d),true);
+  if(t.kin>0){d=Math.round(d*1.27);t.kin=0;note(G('金創！ ダメージ1.27倍！'))}
+  t.hp-=d;hit(t.el);pop(t.el,(cr?'会心 ':'')+'-'+d,cr?'#f4c542':'#bfe8ff');note((cr?'会心の一撃！ ':'')+t.n+'に'+d+'のダメージ！'+tag);bar();await sleep(350);
+  try{hydraChk(t)}catch(x){}
+  if(t.hp<=0){await kill(t)}else if(!t.v69gone&&Math.random()<v75BlowP(t)){t.v69gone=1;try{await v69Blow(t.el,-1)}catch(e){}note(G(t.n+'は画面の外まで吹き飛ばされた！ 1ターン行動できない！'))}
+  else note(t.n+'は踏みとどまった！');
+  try{await checkSummon()}catch(x){}await sleep(200)}
+{const a0=attack;attack=async function(k){if(k==='hakkei')return castHakkei();return a0.apply(this,arguments)}}
+/* 師匠を倒したら必ず覚える */
+{const d0=drop;drop=function(e){const r=d0.apply(this,arguments);try{if(e&&v69IsS(e)&&!e.ally&&!p.mg.includes('hakkei'))learnK('hakkei','超撃の柴犬師匠から、必殺技「発頸」を教わった！')}catch(x){console.warn('v75 drop',x)}return r}}
+
+/* ---------- ハイドロブラスト：5倍の太さの水で敵全体を撃つ ---------- */
+SKP.hydro.all=1;
+try{if(MGDESC.hydro)MGDESC.hydro=MGDESC.hydro.replace(/敵1体|単体/g,'敵全体')}catch(e){}
+{const l0=lrnP;lrnP=function(k){if(k==='hydro')return .5;return l0.apply(this,arguments)}}
+async function v75Hydro(H,Fs){const[x1,y1]=ctr(H);sfx('chargeS');
+  FF(.62,(g,k)=>{const r=10+k*60;for(let i=0;i<24;i++){const a=i*.27+k*9,d=(1-k)*90+10,px=x1+Math.cos(a)*d,py=y1+Math.sin(a)*d;g.fillStyle='rgba(150,220,255,'+(.4+k*.6)+')';g.beginPath();g.arc(px,py,2.6+k*2,0,7);g.fill()}
+    const gr=g.createRadialGradient(x1,y1,1,x1,y1,r);gr.addColorStop(0,'rgba(240,252,255,'+(.5+k*.5)+')');gr.addColorStop(.45,'rgba(80,180,255,'+(.4+k*.5)+')');gr.addColorStop(1,'rgba(40,120,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x1,y1,r,0,7);g.fill()});
+  try{H.animate([{filter:'none'},{filter:'brightness(1.5) drop-shadow(0 0 18px #5ac8ff)'}],{duration:600})}catch(e){}
+  await sleep(600);sfx('splashBig');setTimeout(()=>{try{sfx('splashBig')}catch(e){}},160);
+  const P=Fs.map(F=>{const[x2,y2]=ctr(F),ang=Math.atan2(y2-y1,x2-x1);return{F,x2,y2,ang,nx:-Math.sin(ang),ny:Math.cos(ang)}});
+  const AF=.8/Math.sqrt(Fs.length);FF(1,(g,k)=>{const al=(k<.7?1:(1-k)/.3)*AF,u=Math.min(1,k*4),w=(k<.7?1:(1-k)/.3)*220+20;g.save();g.lineCap='round';
+    P.forEach(({x2,y2,ang,nx,ny})=>{const ex=x1+(x2-x1)*u,ey=y1+(y2-y1)*u;
+      for(let j=0;j<4;j++){g.strokeStyle=['rgba(120,200,255,'+(.2*al)+')','rgba(160,225,255,'+(.24*al)+')','rgba(200,240,255,'+(.26*al)+')','rgba(255,255,255,'+(.6*al)+')'][j];g.lineWidth=w*[1,.78,.5,.12][j];g.beginPath();g.moveTo(x1,y1);for(let s2=1;s2<=16;s2++){const t=s2/16,wob=Math.sin(t*24+k*70)*4;g.lineTo(L2(x1,ex,t)+nx*wob,L2(y1,ey,t)+ny*wob)}g.stroke()}
+      [[-.4,.5],[-.15,.35],[.12,.35],[.34,.45]].forEach(([o,a2])=>{g.strokeStyle='rgba(255,255,255,'+(a2*al)+')';g.lineWidth=2.2;g.beginPath();for(let s2=0;s2<=24;s2++){const t=s2/24,ww=Math.sin(t*36-k*90+o*20)*4;const xx=L2(x1,ex,t)+nx*(w*o+ww),yy=L2(y1,ey,t)+ny*(w*o+ww);s2?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()});
+      for(let i=0;i<26;i++){const t=((i*.11+k*3)%1)*u,o=Math.sin(i*7.3)*w*.4;g.strokeStyle='rgba(255,255,255,'+(.6*al)+')';g.lineWidth=1.2;g.beginPath();g.arc(L2(x1,x2,t)+nx*o,L2(y1,y2,t)+ny*o,2+(i%4),0,7);g.stroke()}
+      for(let i=0;i<30;i++){g.fillStyle='rgba(235,250,255,'+(.8*(1-k))+')';g.beginPath();g.arc(ex+(Math.random()-.5)*w*1.2,ey+(Math.random()-.5)*w*1.2,2+Math.random()*3,0,7);g.fill()}});
+    g.restore()});
+  setTimeout(()=>{Fs.forEach(F=>{burst(F,'#d8f4ff',60);ring(F,'#cfefff');setTimeout(()=>ring(F,'#7fd8ff'),120)});quake();setTimeout(quake,160)},260)}
+{const f0=playFx2;playFx2=async function(k,T){if(k==='hydro'&&T&&T.length){const H=$('hero');try{lunge(H,-20,-10)}catch(e){}await v75Hydro(H,T.map(t=>t.el));await sleep(1000);return}return f0.apply(this,arguments)}}
 </script>
 </body>
 </html>
