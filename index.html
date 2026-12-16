@@ -585,8 +585,8 @@ const SKP={slash:{cat:'phys',n:'スラッシュ',mp:0},bite:{cat:'phys',n:'噛�
 const alive=()=>ens.filter(e=>e.hp>0);
 const SLOTN=['の首輪','の靴下','のヘルメット'],SLOTM=[1,.6,.8],TN=['革','鉄','銀','金','ダイヤ','ヴェノム','溶岩'];
 AR.push({n:'溶岩',d:24,p:0,lava:1});
-const itT=v=>(v/100|0)%10+((v/1000|0)>=5?10:0),itS=v=>(v/1000|0)%5;
-const dv=v=>itT(v)===8?1:Math.round((AR[itT(v)].d+(v%100)*2.8)*SLOTM[itS(v)]),dn=v=>TN[itT(v)]+SLOTN[itS(v)]+(v%100?'＋'+v%100:''),hasT=t=>p.eq.some(v=>v>=0&&itT(v)===t);
+const itT=v=>(v/100|0)%10+Math.floor((v/1000|0)/5)*10,itS=v=>(v/1000|0)%5;
+const dv=v=>itT(v)===8?1:Math.round((AR[itT(v)].d+(v%100)*2.8)*SLOTM[itS(v)]),dn=v=>(TN[itT(v)]+SLOTN[itS(v)]).replace('のあるの','のある')+(v%100?'＋'+v%100:''),hasT=t=>p.eq.some(v=>v>=0&&itT(v)===t);
 function dfn(){let s=0;for(const v of p.eq)if(v>=0)s+=dv(v);return Math.round(s*(p.ib>0?1.2:1))}
 function learnLv(){const k=LVM[p.lv];if(k&&!p.mg.includes(k)){p.mg.push(k);note(G('必殺技「'+SKP[k].n+'」を覚えた！'))}}
 function lvLearn(){for(const l in LVM)if(p.lv>=+l&&!p.mg.includes(LVM[l]))p.mg.push(LVM[l])}
@@ -14932,9 +14932,9 @@ var V109={src:[],frag:[],statue:null,chief:null};
     try{if(Array.isArray(EN))EN.forEach(e=>{if(e.alive&&G(e.x,e.y)==='ꃈ')e.alive=false})}catch(e){}}
   /* ---------- 龍の涙（巨大な湖）の右下：石化した龍 ---------- */
   {const L=D.lake,land=c=>c&&'ꅀꅁꃋ'.includes(c);let best=null,bd=1e9;
-    for(let y=L.cy+8;y<=L.cy+L.ry+12;y++)for(let x=L.cx+6;x<=L.cx+L.rx+14;x++){let good=true;for(let b=0;b<3&&good;b++)for(let a=0;a<7&&good;a++){const c=G(x+a,y+b);if(!land(c)||((x+a-L.cx)/(L.rx+1))**2+((y+b-L.cy)/(L.ry+1))**2<1)good=false}if(!good)continue;const d=Math.hypot(x+3-(L.cx+L.rx*.78),(y+1-(L.cy+L.ry*.78))*1.2);if(d<bd){bd=d;best=[x,y]}}
-    if(best){V109.statue={x:best[0],y:best[1],w:7,h:3};D.pillars=D.pillars||new Set();for(let b=1;b<3;b++)for(let a=0;a<7;a++)D.pillars.add((best[1]+b)*W0+best[0]+a);for(let a=1;a<6;a++)D.pillars.add(best[1]*W0+best[0]+a);
-      V90ACT[(best[1]+3)*W0+best[0]+3]=()=>say('石になった巨大な龍の像。湖をにらみつけたまま、長い長い時を過ごしてきたようだ……');
+    for(let y=L.cy+8;y<=L.cy+L.ry+14;y++)for(let x=L.cx+4;x<=L.cx+L.rx+16;x++){let good=true;for(let b=0;b<4&&good;b++)for(let a=0;a<11&&good;a++){const c=G(x+a,y+b);if(!land(c)||((x+a-L.cx)/(L.rx+1))**2+((y+b-L.cy)/(L.ry+1))**2<1)good=false}if(!good)continue;const d=Math.hypot(x+5-(L.cx+L.rx*.78),(y+2-(L.cy+L.ry*.78))*1.2);if(d<bd){bd=d;best=[x,y]}}
+    if(best){V109.statue={x:best[0],y:best[1],w:11,h:4};D.pillars=D.pillars||new Set();for(let b=2;b<4;b++)for(let a=0;a<11;a++)D.pillars.add((best[1]+b)*W0+best[0]+a);for(let a=1;a<9;a++)D.pillars.add((best[1]+1)*W0+best[0]+a);
+      V90ACT[(best[1]+4)*W0+best[0]+5]=()=>say('石になった巨大な龍の像。湖をにらみつけたまま、長い長い時を過ごしてきたようだ……');
       try{if(Array.isArray(EN))EN.forEach(e=>{if(e.alive&&D.pillars.has(e.y*W0+e.x))e.alive=false})}catch(e){}}}
   /* ---------- 草原の町：村長の犬 ---------- */
   {const TC=D.dome;let best=null;for(let r=7;r<14&&!best;r++)for(let a=0;a<24&&!best;a++){const an=a/24*6.283+.4,x=Math.round(TC.cx+Math.cos(an)*r),y=Math.round(TC.cy+Math.sin(an)*r*.8);const c=G(x,y);if(c!=='ꅌ')continue;if(V90ACT[y*W0+x])continue;if((D.npc||[]).some(n=>Math.abs(n.x-x)<3&&Math.abs(n.y-y)<3))continue;let free=0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([u,v])=>{const q=G(x+u,y+v);if(q&&!BLK.includes(q))free++});if(free<4)continue;best=[x,y]}
@@ -14960,7 +14960,7 @@ function v109Chief(){const q=qn();p.flags=p.flags||{};
   busy=true;v101Talk('村長の犬',['最近草原からモンスターがやってきて困っておるんじゃ。どうか少しだけ退治してくれんかのぉ...'],()=>{busy=true;v101Ask('村長の頼みを引き受けますか？',()=>{busy=false;p.flags.v109q61=1;save(1);v101Talk('村長の犬',['おお、ありがたい！ 草原の魔物を、それぞれ2体ずつ退治しておくれ。']);try{qHud()}catch(e){}},()=>{busy=false;v101Talk('村長の犬',['そうか……気が向いたら、また声をかけておくれ。'])})})}
 
 /* ---------- 地図の上のもの：源泉の湯けむり・石化した龍・未知のカケラ・割れたドーム ---------- */
-function v109Statue(){const W=7*T+40,H=3*T+150;return v69Spr('v109dragon',W,H,2,g=>{const by=H-6;let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;
+function v109Statue(){const W=7*T+40,H=3*T+150;return v69Spr('v109dragon2',W*1.5,H*1.5,2,g=>{g.translate(W*1.5,0);g.scale(-1.5,1.5);const by=H-6;let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;
   g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(W/2,by-10,W/2-10,18,0,0,7);g.fill();
   const st=(x0,y0,x1,y1,c)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);c.forEach((q,i)=>gr.addColorStop(i/(c.length-1),q));return gr};
   /* 台座の岩 */g.fillStyle=st(0,by-40,0,by,['#8a8c86','#5e605c']);g.beginPath();g.moveTo(12,by-8);g.lineTo(26,by-38);g.lineTo(W-40,by-42);g.lineTo(W-12,by-10);g.closePath();g.fill();g.strokeStyle='#2c2e2c';g.lineWidth=2;g.stroke();
@@ -15305,8 +15305,8 @@ SPEC['ヒガンテ・ラゴ']=async e=>{if(e.ally)return false;const r=rr();
   if(e.hp<=e.mhp*.3&&rr()<.2){showSB('ウルトラインへール','#7ac8ff');note('<b style="color:#7ac8ff">'+e.n+'の必殺技「ウルトラインへール」！！</b>');note(G(e.n+'は湖の底深くへ潜った……！'));await FXA.v109dive(e.el);e.v109dive=1;bar();return true}
   if(r<.2){await eAoe(e,1.1,{name:'タイダルテール',fx:'v109tail',col:'#7ac8ff'});note('4回ヒット！');return true}
   if(r<.4){await eHit(e,1.3,{name:'ギガタックル',fx:'v109tackle',col:'#7ac8ff'});return true}
-  if(r<.55){await eAoe(e,1.15,{name:'ハイドロノヴァ',fx:'v109nova',el:'water',col:'#7ac8ff'});return true}
-  if(r<.7){await eAoe(e,1.4,{name:'グランドサクション',fx:'v109suck',col:'#9ad8ff'});return true}return false};
+  if(r<.55){await eAoe(e,1.725,{name:'ハイドロノヴァ',fx:'v109nova',el:'water',col:'#7ac8ff'});return true}
+  if(r<.7){await eAoe(e,2.1,{name:'グランドサクション',fx:'v109suck',col:'#9ad8ff'});return true}return false};
 SPEC['硫化イモリ']=async e=>{if(rr()<.2){await eAoe(e,1.2,{name:'毒ガス噴射',fx:'v109gas',col:'#e8e040'});if(!e.ally&&p.hp>0)stPoison(3);return true}return false};
 SPEC['超毒性スズメバチ']=async e=>{const r=rr();if(r<.15){const o=await eHit(e,1.3,{name:'致死の毒針',fx:'v109sting',col:'#b060ff'});if(v109OkHit(o))v109Deadly();return true}if(r<.35){const o=await eHit(e,1.2,{name:'噛みつき',fx:'bite2',col:'#e8e040'});if(v109OkHit(o))stPoison(3);return true}return false};
 SPEC['メルト・フラップ']=async e=>{const r=rr();if(r<.2){await eAoe(e,1.2,{name:'アシッドアタック',fx:'v109acid',col:'#e8f040'});if(!e.ally&&p.hp>0&&rr()<.4)v109Acid(4);return true}
@@ -15408,7 +15408,7 @@ function v109BoatOff(){try{document.querySelectorAll('.v109water,.v109boat').for
 /* ---------- 釣り人の犬：主のエサ（2000G） ／ 雨の日に主が食いつく ---------- */
 (()=>{try{const f=(V102D.fishers||[])[0];if(!f)return;const k=f[1]*W0+f[0],old=V90ACT[k];V90ACT[k]=()=>{if(busy)return;busy=true;const n=p.v109bait||0;v101Talk('釣り人の犬',['龍の涙には「主」がいるって話だ。雨の日にだけ、特製の「主のエサ」に食いつくらしい。','主のエサ、1つ2000Gで売ってやろうか？（いま '+n+'個 持っている）'],()=>{busy=true;v101Ask('主のエサを2000Gで買いますか？<br><small>所持金 '+p.gold+'G</small>',()=>{busy=false;if(p.gold<2000){say('お金が足りない……');return}p.gold-=2000;p.v109bait=(p.v109bait||0)+1;try{sfx('win')}catch(e){}try{telop('主のエサ',1)}catch(e){}hud();save(1);say('「主のエサ」を買った！（'+p.v109bait+'個） 雨の日に龍の涙で釣りをすると、自動で使う。')},()=>{busy=false;if(old)old()})})}}catch(e){console.warn(e)}})();
 const v109Rain=()=>{try{return lakeLevel()==='high'}catch(e){return false}};
-{const f0=fish;fish=function(x,y){try{const c=MAP[y]&&MAP[y][x];if(p.rod&&V102D.ok&&y>=V102D.y0&&Math.hypot(x-V102D.lake.cx,(y-V102D.lake.cy)*1.2)<V102D.lake.rx+6&&(p.v109bait||0)>0){if(!v109Rain()){if(!V109.rainHint){V109.rainHint=1;setTimeout(()=>say('（主のエサは雨の日にしか効かないようだ……）'),1300)}}else{p.v109bait--;save(1);if(Math.random()<.2){pLock=true;busy=true;say('主のエサをつけて釣り糸を垂らした…… ！？ 水面が大きく盛り上がる！');v109LagoCome(x,y);return}else setTimeout(()=>{try{say('主のエサを使ったが、主は食いつかなかった……（のこり'+p.v109bait+'個）')}catch(e){}},1300)}}}catch(e){console.warn(e)}return f0.apply(this,arguments)}}
+{const f0=fish;fish=function(x,y){try{const c=MAP[y]&&MAP[y][x];if(p.rod&&V102D.ok&&y>=V102D.y0&&Math.hypot(x-V102D.lake.cx,(y-V102D.lake.cy)*1.2)<V102D.lake.rx+6&&(p.v109bait||0)>0&&!p.v112boff){if(!v109Rain()){if(!V109.rainHint){V109.rainHint=1;setTimeout(()=>say('（主のエサは雨の日にしか効かないようだ……）'),1300)}}else{p.v109bait--;save(1);if(Math.random()<.2){pLock=true;busy=true;say('主のエサをつけて釣り糸を垂らした…… ！？ 水面が大きく盛り上がる！');v109LagoCome(x,y);return}else setTimeout(()=>{try{say('主のエサを使ったが、主は食いつかなかった……（のこり'+p.v109bait+'個）')}catch(e){}},1300)}}}catch(e){console.warn(e)}return f0.apply(this,arguments)}}
 function v109LagoCome(x,y){try{sfx('v109water')}catch(e){}const o=document.createElement('canvas'),C=$('cv'),R=C.getBoundingClientRect();o.width=R.width;o.height=R.height;o.style.cssText='position:fixed;left:'+R.left+'px;top:'+R.top+'px;width:'+R.width+'px;height:'+R.height+'px;z-index:9000;pointer-events:none';document.body.append(o);const g=o.getContext('2d'),W=o.width,H=o.height,cxp=W*((x-rx+VW/2)/VW),cyp=H*((y-ry+VH/2)/VH),t0=performance.now();
   const st=()=>{const k=(performance.now()-t0)/3600;g.clearRect(0,0,W,H);const sc=W/VW/32;
     /* とても大きな魚の影：ぐるぐる回りながら近づく */const an=k*7,rad=(1-Math.min(1,k*1.2))*W*.32+20,fx=cxp+Math.cos(an)*rad,fy=cyp+Math.sin(an)*rad*.55;g.save();g.translate(fx,fy);g.rotate(an+Math.PI/2);g.fillStyle='rgba(5,15,30,'+Math.min(.62,k*1.6).toFixed(2)+')';const L=150*sc*(1+k*.6);g.beginPath();g.ellipse(0,0,L,L*.36,0,0,7);g.fill();g.beginPath();g.moveTo(-L*.9,0);g.lineTo(-L*1.5,-L*.4);g.lineTo(-L*1.4,0);g.lineTo(-L*1.5,L*.4);g.closePath();g.fill();g.beginPath();g.ellipse(L*.2,-L*.36,L*.28,L*.1,0,0,7);g.ellipse(L*.2,L*.36,L*.28,L*.1,0,0,7);g.fill();g.restore();
@@ -15583,11 +15583,11 @@ try{FOES.forEach((f,i)=>{if(!f)return;if(f[0]==='死神'&&EZ[i]==='um'){T65[i]=[
 /* ---------- ミニキャラ：ボスでも警告を出さない・溜め技はすぐ撃つ（威力は弱く） ---------- */
 {const a0=allySpec;allySpec=async function(f){const w0=showWarn;showWarn=()=>{};let r;try{r=await a0.apply(this,arguments)}finally{showWarn=w0}
   try{const st=AL&&AL.st;if(st&&allyUp()&&alive().length){
-    if(st.lch){delete AL.st.lch;await a0(async px=>{px.lch=0;try{px.el.style.filter=''}catch(x){}showSB('蒼白の業炎','#a0e0ff');note(G(px.n+'の「蒼白の業炎」！'));try{sfx('pale')}catch(x){}await eHit(px,1.92*.55,{fx:'breath',el:'fire',col:'#a0e0ff',hits:10});return true})}
-    if(st.cq){const q=st.cq;delete AL.st.cq;await a0(async px=>{px.cq=null;try{px.el.style.filter=''}catch(x){}await eHit(px,q.mul*.65,{name:q.n,fx:q.fx,col:q.col});return true})}
-    if(st.chg2){delete AL.st.chg2;await a0(async px=>{px.chg2=0;await eHit(px,1.7*.65,{name:'溜め切り',fx:'claw',col:'#ff7a2a'});return true})}
+    if(st.lch){delete AL.st.lch;await a0(async px=>{px.lch=0;try{px.el.style.filter=''}catch(x){}showSB('蒼白の業炎','#a0e0ff');note(G(px.n+'の「蒼白の業炎」！'));try{sfx('pale')}catch(x){}await eHit(px,v112BM(1.92*.55),{fx:'breath',el:'fire',col:'#a0e0ff',hits:10});return true})}
+    if(st.cq){const q=st.cq;delete AL.st.cq;await a0(async px=>{px.cq=null;try{px.el.style.filter=''}catch(x){}await eHit(px,v112BM(q.mul*.65),{name:q.n,fx:q.fx,col:q.col});return true})}
+    if(st.chg2){delete AL.st.chg2;await a0(async px=>{px.chg2=0;await eHit(px,v112BM(1.7*.65),{name:'溜め切り',fx:'claw',col:'#ff7a2a'});return true})}
     if(st.dzC){delete AL.st.dzC}
-    if(st.v109cr){delete AL.st.v109cr;await a0(async px=>{px.v109cr=0;await eAoe(px,3.33*.45,{name:'Cosmic Ray',fx:'v109cosmic',el:'unknown',col:'#9ad0ff'});return true})}
+    if(st.v109cr){delete AL.st.v109cr;await a0(async px=>{px.v109cr=0;await eAoe(px,v112BM(3.33*.45),{name:'Cosmic Ray',fx:'v109cosmic',el:'unknown',col:'#9ad0ff'});return true})}
     ['v106pre','v106mj','v109dive','v109skip'].forEach(k=>{delete AL.st[k]})}}catch(e){console.warn('ally charge',e)}return r}}
 
 /* ---------- 新しい状態 ---------- */
@@ -15962,6 +15962,207 @@ setInterval(()=>{try{if(!p||!Array.isArray(EN))return;[['fen','yi','v111fd'],['p
 {const k0=kill;kill=async function(e){const r=await k0.apply(this,arguments);try{if(e&&!e.ally&&e.hp<=0){if(e.n==='フェンリル')p.v111fd=v90Day();if(e.n==='アトロフィープロテア')p.v111pd=v90Day();}}catch(x){}return r}}
 /* 投げた本人が倒れたら不発弾は消える */
 {const k0=kill;kill=async function(e){const r=await k0.apply(this,arguments);try{if(e&&e.v111bm>0){e.v111bm=0;v111BombOff();note('不発弾は不発に終わった。')}}catch(x){}return r}}
+
+/* ===================== 0.72（パッチノート0.50）：マップ・キャンプ・宿屋・釣り・バッグ・クエスト表示 ===================== */
+var V112={camps:[]};
+(()=>{try{const D=V102D;if(!D.ok)return;const S=(x,y,c)=>{if(MAP[y]&&MAP[y][x]!==undefined)setT(x,y,c)},G=(x,y)=>MAP[y]&&MAP[y][x];
+  /* ---------- 温泉街の右にはみ出した石だたみ → 大草原 ---------- */
+  for(let y=D.y0+50;y<=D.y0+120;y++)for(let x=206;x<=W0-1;x++)if(G(x,y)==='ꃉ')S(x,y,'ꃃ');
+  /* ---------- キャンプ（宿屋あつかい・テント） ---------- */
+  const inn=(key,nm,x,y,z)=>{const fp='ꃨ';for(let b=0;b<3;b++)for(let a=0;a<5;a++)S(x+a,y+b,fp);const B={x,y,w:5,h:3,st:'tent2',lab:'宿屋',v112nm:nm,seed:D.B.length*37+11};S(x+2,y+2,'ꃫ');B.door=[x+2,y+2];D.B.push(B);const i=INNS.length;INNS.push([x+2,y+2]);NAMES[i]=nm;D.inns[key]=i;try{V63FTO.push(i);V63FTZ[i]=z}catch(e){}try{v90InnExt(i)}catch(e){}const tx=x+6,ty=y+2;if(G(tx,ty)&&!BLK.includes(G(tx,ty))){S(tx,ty,'ꀑ');V88TOT[i]=[tx,ty]}V112.camps.push({i,x,y,nm});return i};
+  const busyAt=(x,y)=>V90ACT[y*W0+x]||(D.pillars&&D.pillars.has(y*W0+x))||(D.npc||[]).some(n=>n.x===x&&n.y===y)||D.B.some(B=>x>=B.x-1&&x<B.x+B.w+1&&y>=B.y-1&&y<B.y+B.h+1);
+  const spot=(cx,cy,cs,z,R0)=>{let best=null,bd=1e9;for(let y=cy-R0;y<=cy+R0;y++)for(let x=cx-R0;x<=cx+R0;x++){let ok=true;for(let b=-1;b<=4&&ok;b++)for(let a=-1;a<=7&&ok;a++){const c=G(x+a,y+b);if(!c||!cs.includes(c)||zn(c)!==z||busyAt(x+a,y+b))ok=false}if(!ok)continue;const d=Math.hypot(x+2-cx,y+1-cy);if(d<bd){bd=d;best=[x,y]}}return best};
+  /* 龍の涙（巨大な湖）の左上の岸 */{const L=D.lake;const s=spot(L.cx-L.rx-6,L.cy-6,'ꅀꅁ','yl',14);if(s)inn('v112lake','龍の涙のキャンプ',s[0],s[1],'yl')}
+  /* 隕石の跡地：調査隊のキャンプの右 */{const C=D.camp.filter(B=>B.st==='tent2'||B.lab==='調査隊'||B.lab==='');const mx=C.length?Math.max(...C.filter(B=>B.y>D.y0+100&&B.y<D.y0+200).map(B=>B.x+B.w)):D.crater.cx+12,my=C.length?C[0].y:D.crater.cy+8;const s=spot(mx+4,my,'ꅕꅞꃌꃍ','ym',10);if(s)inn('v112met','隕石の跡地のキャンプ',s[0],s[1],'ym')}
+  /* ---------- 龍の涙の釣りスポット（泡）を増やす ---------- */
+  {const L=D.lake;let n=0;for(let t=0;t<3000&&n<12;t++){const a=Math.random()*6.283,r=n<7?.8+Math.random()*.17:.35+Math.random()*.4,x=Math.round(L.cx+Math.cos(a)*L.rx*r),y=Math.round(L.cy+Math.sin(a)*L.ry*r);if(G(x,y)!=='ꃊ')continue;let near=false;for(let b=-2;b<=2;b++)for(let a2=-2;a2<=2;a2++)if(G(x+a2,y+b)==='ꄇ')near=true;if(near)continue;if(n<7){let land=false;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([u,v])=>{const c=G(x+u,y+v);if(c&&c!=='ꃊ'&&c!=='ꄇ'&&!BLK.includes(c))land=true});if(!land)continue}S(x,y,'ꄇ');n++}}
+  /* ---------- 草原の町の宿屋：見た目を変える ---------- */
+  {const n=INNS[D.inns.vil];const B=n&&D.B.find(B=>B.lab==='宿屋'&&B.door&&B.door[0]===n[0]&&B.door[1]===n[1]);if(B)B.st='v112inn'}
+  /* キャンプ・石像に重なる木をどける */{const near=(x,y)=>V112.camps.some(c=>x>=c.x-2&&x<=c.x+7&&y>=c.y-3&&y<=c.y+6)||(V109.statue&&x>=V109.statue.x-1&&x<=V109.statue.x+V109.statue.w&&y>=V109.statue.y-3&&y<=V109.statue.y+V109.statue.h);Object.keys(D).forEach(k=>{if(!/tree|swamp|acacia|palm|bush/i.test(k)||!Array.isArray(D[k]))return;D[k]=D[k].filter(q=>{if(!Array.isArray(q)||!near(q[0],q[1]))return true;const c=G(q[0],q[1]);if(c&&BLK.includes(c)){const z=zn(c);S(q[0],q[1],z==='ym'?'ꅕ':'ꅀ')}return false})})}
+  try{v106GroundBuild()}catch(e){}try{V71CH.clear()}catch(e){}HQGC=null;HQG4=null;STRC=null;V102.ML=null;
+  try{if(Array.isArray(EN))EN.forEach(e=>{if(e.alive&&V112.camps.some(c=>Math.abs(e.x-c.x-2)<5&&Math.abs(e.y-c.y-1)<4))e.alive=false})}catch(e){}
+}catch(e){console.warn('v112 map',e)}})();
+/* テントの名前・草原の町の宿屋の絵 */
+{const b0=v102Bld;v102Bld=function(B){try{if(B&&B.v112nm)return V107S.tent(B.w,B.v112nm);if(B&&B.st==='v112inn')return v112Inn(B)}catch(e){console.warn(e)}return b0.apply(this,arguments)}}
+function v112Inn(B){const W=B.w*T,H=B.h*T+96;return v69Spr('v112inn'+B.w+'x'+B.h,W,H,2,g=>{const by=H-2,top=by-B.h*T+6,mid=top+(by-top)*.42;
+  try{v105Shd(g,W,by,B.h*T)}catch(e){}
+  /* 石の土台と石だたみ */g.fillStyle='#9a8a76';g.fillRect(2,by-10,W-4,10);g.fillStyle='#b8a88e';for(let x=4;x<W-4;x+=10)g.fillRect(x,by-9,8,3);
+  /* 1階：レンガ */const bw=g.createLinearGradient(0,mid,0,by-10);bw.addColorStop(0,'#c86a48');bw.addColorStop(1,'#a04e34');g.fillStyle=bw;g.fillRect(4,mid,W-8,by-10-mid);g.strokeStyle='rgba(70,24,12,.35)';g.lineWidth=.7;for(let y=mid+5,r=0;y<by-10;y+=5,r++){g.beginPath();g.moveTo(4,y);g.lineTo(W-4,y);g.stroke();for(let x=4+(r%2)*6;x<W-4;x+=12){g.beginPath();g.moveTo(x,y-5);g.lineTo(x,y);g.stroke()}}
+  /* 2階：木組みの白壁 */g.fillStyle='#f6eedc';g.fillRect(6,top+20,W-12,mid-top-20);g.strokeStyle='#6a3e22';g.lineWidth=3;g.strokeRect(6,top+20,W-12,mid-top-20);g.beginPath();for(let x=6+(W-12)/4;x<W-8;x+=(W-12)/4){g.moveTo(x,top+20);g.lineTo(x,mid)}g.moveTo(6,top+20);g.lineTo(6+(W-12)/4,mid);g.moveTo(W-6,top+20);g.lineTo(W-6-(W-12)/4,mid);g.stroke();
+  /* 大きな赤い屋根と煙突 */g.fillStyle='#7a4a36';g.fillRect(W*.74,top-26,12,26);g.fillStyle='#5a3424';g.fillRect(W*.74-2,top-28,16,5);
+  const rf=g.createLinearGradient(0,top-22,0,top+24);rf.addColorStop(0,'#e0503a');rf.addColorStop(1,'#a82c1e');g.fillStyle=rf;g.beginPath();g.moveTo(-4,top+24);g.lineTo(W*.5,top-24);g.lineTo(W+4,top+24);g.closePath();g.fill();g.strokeStyle='#6a1a10';g.lineWidth=2;g.stroke();g.strokeStyle='rgba(90,20,10,.45)';g.lineWidth=1;for(let i=1;i<6;i++){const y=top-24+i*8;const hw=(y-(top-24))/48*(W/2+4);g.beginPath();g.moveTo(W*.5-hw,y);g.lineTo(W*.5+hw,y);g.stroke()}
+  /* 屋根の上の看板「INN」 */g.fillStyle='#3a2414';g.fillRect(W*.5-30,top-48,60,22);g.fillStyle='#ffd36a';g.fillRect(W*.5-27,top-45,54,16);g.fillStyle='#6a2a10';g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('INN',W*.5,top-36);g.strokeStyle='#3a2414';g.lineWidth=2;g.beginPath();g.moveTo(W*.5-22,top-26);g.lineTo(W*.5-22,top-14);g.moveTo(W*.5+22,top-26);g.lineTo(W*.5+22,top-14);g.stroke();
+  /* 2階の窓と花の箱 */const win=(x,y)=>{g.fillStyle='#3a2a20';g.fillRect(x-1,y-1,16,14);const s=g.createLinearGradient(x,y,x,y+12);s.addColorStop(0,'#ffe9a8');s.addColorStop(1,'#f0b860');g.fillStyle=s;g.fillRect(x,y,14,12);g.fillStyle='#3a2a20';g.fillRect(x+6,y,2,12);g.fillStyle='#5a3a1a';g.fillRect(x-2,y+12,18,4);['#ff6a8a','#ffd040','#ff8ad0'].forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc(x+2+i*5,y+12,2.4,0,7);g.fill()})};win(14,top+28);win(W-30,top+28);
+  /* 入口（まん中）：アーチの扉と2つのランタン */const dx=W*.5;g.fillStyle='#4a2a16';g.beginPath();g.moveTo(dx-11,by-10);g.lineTo(dx-11,by-36);g.arc(dx,by-36,11,Math.PI,0);g.lineTo(dx+11,by-10);g.closePath();g.fill();g.fillStyle='#8a5430';g.beginPath();g.moveTo(dx-8,by-10);g.lineTo(dx-8,by-35);g.arc(dx,by-35,8,Math.PI,0);g.lineTo(dx+8,by-10);g.closePath();g.fill();g.fillStyle='#ffd36a';g.beginPath();g.arc(dx+5,by-22,1.6,0,7);g.fill();
+  [dx-20,dx+20].forEach(x=>{g.strokeStyle='#2a1a10';g.lineWidth=1.4;g.beginPath();g.moveTo(x,by-44);g.lineTo(x,by-40);g.stroke();const lg=g.createRadialGradient(x,by-35,1,x,by-35,12);lg.addColorStop(0,'rgba(255,220,120,.9)');lg.addColorStop(1,'rgba(255,200,80,0)');g.fillStyle=lg;g.beginPath();g.arc(x,by-35,12,0,7);g.fill();g.fillStyle='#ffcf5a';g.fillRect(x-3,by-40,6,9);g.strokeStyle='#2a1a10';g.strokeRect(x-3,by-40,6,9)});
+  /* つり看板（ベッドの絵） */const sx=W*.5+30,sy=mid+4;g.strokeStyle='#2a1a10';g.lineWidth=2;g.beginPath();g.moveTo(sx-6,sy);g.lineTo(sx+14,sy);g.stroke();g.fillStyle='#f6e6c0';g.fillRect(sx-2,sy+3,16,13);g.strokeRect(sx-2,sy+3,16,13);g.fillStyle='#4a6ac8';g.fillRect(sx,sy+10,12,3);g.fillStyle='#fff';g.fillRect(sx+1,sy+8,4,3);g.fillStyle='#2a1a10';g.fillRect(sx,sy+8,1.5,6);g.fillRect(sx+11,sy+10,1.5,4);
+  /* 1階の窓 */win(10,mid+12);win(W-26,mid+12);
+  /* のれん風の「宿屋」の字 */g.fillStyle='rgba(30,40,90,.92)';g.fillRect(dx-22,mid+2,44,12);g.fillStyle='#fff';g.font='bold 10px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('宿 屋',dx,mid+8)})}
+
+/* ---------- 主のエサ：まとめて買える・バッグで使う/使わないを切り替え ---------- */
+(()=>{try{const f=(V102D.fishers||[])[0];if(!f)return;const k=f[1]*W0+f[0],old=V90ACT[k];V90ACT[k]=()=>{if(busy)return;busy=true;const n=p.v109bait||0;v101Talk('釣り人の犬',['龍の涙には「主」がいるって話だ。雨の日にだけ、特製の「主のエサ」に食いつくらしい。','主のエサ、1つ2000Gで売ってやろうか？（いま '+n+'個 持っている）'],()=>v112BaitShop())}}catch(e){console.warn(e)}})();
+function v112BaitShop(){busy=true;$('bph').textContent='釣り人の犬（主のエサ）';const L=$('bplist');L.innerHTML='';const t=document.createElement('div');t.className='it';t.innerHTML='<span>主のエサ 1個 2000G<br><small style="opacity:.75">いま '+(p.v109bait||0)+'個 持っている・所持金 '+p.gold.toLocaleString()+'G</small></span>';L.append(t);
+  [1,3,5,10].forEach(n=>{const c=n*2000,d=document.createElement('div');d.className='it';d.innerHTML='<span>'+n+'個</span>';d.append(btn(c.toLocaleString()+'Gで買う',()=>{if(p.gold<c)return;p.gold-=c;p.v109bait=(p.v109bait||0)+n;try{sfx('coin')}catch(e){}try{telop('主のエサ',n)}catch(e){}hud();save(1);v112BaitShop();say('「主のエサ」を'+n+'個買った！（'+p.v109bait+'個） 雨の日に龍の涙で釣りをすると使う。（バッグで使う/使わないを切り替えられる）')},p.gold<c));L.append(d)});
+  const b=btn('もどる',()=>{$('bp').classList.remove('on');busy=false;try{inpReset();draw()}catch(e){}});b.style.cssText='width:100%;margin-top:8px';L.append(b);$('bp').classList.add('on')}
+{const b0=bagUI;bagUI=function(){const r=b0.apply(this,arguments);try{if((p.v109bait||0)>0){const L=$('bplist'),gs=[...L.querySelectorAll('.bagG')],tg=gs.find(g=>{const h=g.previousElementSibling;return h&&/道具・特殊装備/.test(h.textContent)});const det=L.querySelector('.bdet');if(tg&&det){tg.querySelectorAll('.invE').forEach(e=>e.remove());const on=!p.v112boff,d=document.createElement('div');d.className='ii'+(on?' eq':'');d.innerHTML='<img src="'+v112BaitIco()+'" alt="主のエサ" draggable="false"><i class="cnt">×'+p.v109bait+'</i>'+(on?'<i class="e">E</i>':'')+'<b class="bnm">主のエサ</b>';
+    d.onclick=()=>{[...L.querySelectorAll('.bagG .ii')].forEach(q=>q.classList.remove('sel'));d.classList.add('sel');det.innerHTML='<img src="'+v112BaitIco()+'" alt=""><div><b>主のエサ ×'+p.v109bait+'</b><br><small>雨の日に龍の涙で釣りをすると使う。'+(on?'（使う設定）':'（使わない設定）')+'</small><div class="bact"></div></div>';det.querySelector('.bact').append(btn(on?'使わない':'使う',()=>{p.v112boff=on?1:0;save(1);bagUI()}));try{sfx('sel')}catch(e){}};d.dataset.v112t=1;tg.prepend(d)}}
+  v112Quick()}catch(e){console.warn(e)}return r}}
+function v112BaitIco(){return V112.bico||(V112.bico=(()=>{const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');g.fillStyle='#7a4a2a';g.beginPath();g.ellipse(32,40,20,14,0,0,7);g.fill();g.fillStyle='#c07a40';g.beginPath();g.ellipse(32,36,18,11,0,0,7);g.fill();for(let i=0;i<6;i++){g.fillStyle=i%2?'#ff6a8a':'#e83a5a';g.beginPath();g.arc(20+i*5,32+Math.sin(i)*3,4,0,7);g.fill()}g.fillStyle='#fff6a0';g.beginPath();g.moveTo(32,8);g.lineTo(36,18);g.lineTo(46,18);g.lineTo(38,24);g.lineTo(41,34);g.lineTo(32,28);g.lineTo(23,34);g.lineTo(26,24);g.lineTo(18,18);g.lineTo(28,18);g.closePath();g.fill();return c.toDataURL()})())}
+/* ---------- バッグ：道具・餌はワンクリックで切り替え ---------- */
+function v112Quick(){try{const L=$('bplist'),det=L.querySelector('.bdet');if(!det)return;[...L.querySelectorAll('.bagG')].forEach(g=>{const h=g.previousElementSibling;if(!h||!/道具・特殊装備|釣りの餌/.test(h.textContent))return;[...g.querySelectorAll('.ii')].forEach(d=>{const nm=(d.querySelector('.bnm')||{}).textContent||'';if(nm==='釣竿'||d.querySelector('.v112q'))return;const b=document.createElement('button');b.className='v112q';b.textContent=d.classList.contains('eq')?'はずす':'使う';if(nm==='真珠の時計')b.textContent='使う';b.style.cssText='position:absolute;left:2px;right:2px;bottom:2px;font-size:10px;padding:2px 0;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:rgba(40,90,160,.88);color:#fff;z-index:3';d.style.position='relative';
+    b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();try{d.onclick()}catch(x){}const a=det.querySelector('.bact button');if(a&&!a.disabled)a.click()};d.append(b)})})}catch(e){}}
+/* ---------- インベントリ：装備をワンクリックで切り替え ---------- */
+{const i0=invUI;invUI=function(){const r=i0.apply(this,arguments);try{const L=$('bplist'),grid=L.querySelector('.invG');if(!grid||!p)return r;const items=[];
+  if(INVT==='w'){const c={};p.bag.forEach(v=>c[v]=(c[v]||0)+1);Object.keys(c).map(Number).sort((a,b)=>wa(b)-wa(a)).forEach(v=>items.push({kind:'w',v,img:icoW(v),nm:wn(v),eq:p.w===v}))}
+  else if(INVT==='a'){const c={};p.abag.forEach(v=>c[v]=(c[v]||0)+1);Object.keys(c).map(Number).sort((a,b)=>itS(a)-itS(b)||dv(b)-dv(a)).forEach(v=>items.push({kind:'a',v,img:icoA(v),nm:dn(v),eq:p.eq[itS(v)]===v}))}
+  else rings().forEach(r2=>items.push({kind:'r',v:r2.id,r:r2,img:icoR(r2),nm:ringName(r2),eq:p.ring===r2.id}));
+  const cards=[...grid.querySelectorAll('.ii')];if(cards.length!==items.length)return r;cards.forEach((d,i)=>{const it=items[i],b=document.createElement('button');b.className='v112q';b.textContent=it.eq?'はずす':'装備';b.style.cssText='position:absolute;left:2px;right:2px;bottom:2px;font-size:10px;padding:2px 0;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:'+(it.eq?'rgba(120,60,60,.9)':'rgba(40,90,160,.9)')+';color:#fff;z-index:3';d.style.position='relative';b.onpointerdown=e=>e.stopPropagation();b.onpointerup=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();try{it.eq?unequip(it):equipIt(it)}catch(x){console.warn(x)}};d.append(b)});
+  const h=[...L.querySelectorAll('.invE')].find(e=>/ドラッグ/.test(e.textContent));if(h)h.textContent='アイコンの「装備」ボタンでそのまま装備・はずす。右の装備欄へドラッグでも装備できます。タップで詳細。'}catch(e){console.warn(e)}return r}}
+
+/* ---------- サイド・サブクエスト：メインクエストの下に表示／クエストブックで追跡を選ぶ ---------- */
+function v112XQ(){const L=[];try{(typeof SQ!=='undefined'?SQ:[]).forEach(q=>{const S=v86S()[q.id];if(!S||S.st!=='on')return;let a=0,b=0,txt='';try{const P=v86Prog(q);P.forEach(r=>{a+=Math.min(r[1],r[2]);b+=r[2]});txt=P.length===1?'':P.map(r=>r[0]+' '+Math.min(r[1],r[2])+'/'+r[2]).join('、')}catch(e){}L.push({id:'g:'+q.id,kind:'サブ',name:q.n,desc:q.d,a,b,txt,done:b>0&&a>=b,where:'ギルドで報告'})})}catch(e){}
+  try{(V110.sq||V110SQ).forEach(q=>{const S=v110SqSt(q);if(!S||S.done)return;const[a,b]=v110SqProg(q);L.push({id:'s:'+q.id,kind:'サイド',name:q.ttl,desc:q.ask,a,b,txt:'',done:a>=b,where:q.nm+'に報告'})})}catch(e){}
+  try{const es=p.v109es||0;if(es===1||es===2){const n=[0,1,2,3,4,5].filter(i=>(p.v109fg||0)&(1<<i)).length;L.push({id:'es',kind:'サブ',name:'地球外生命体',desc:'ダイアド大陸に散らばった「未知のカケラ」を6つ集めて、隕石の跡地の黒いドームへ。',a:Math.min(6,n),b:6,txt:n>=6?'黒いドームへ行こう':'未知のカケラ',done:false,where:''})}}catch(e){}
+  return L}
+function v112Trk(){const L=v112XQ();if(!L.length)return[null,L];return[L.find(q=>q.id===p.v112trk)||L[0],L]}
+{const q0=qHud;qHud=function(){const r=q0.apply(this,arguments);try{const h=$('qhud');if(!h||!p)return r;let d=h.querySelector('.v112sub');const[q,L]=v112Trk();if(!q){if(d)d.remove();return r}if(!d){d=document.createElement('div');d.className='v112sub';d.style.cssText='margin-top:4px;padding-top:3px;border-top:1px solid rgba(255,255,255,.25);font-size:12px;color:#bfe0ff'}
+  d.innerHTML='<b style="color:'+(q.kind==='サイド'?'#7ab8ff':'#9affc0')+'">'+q.kind+'クエスト「'+q.name+'」</b>'+(q.b>1?'（'+q.a+' / '+q.b+'）':'')+(q.txt?'<br><small>'+q.txt+'</small>':'')+(q.done?' <b style="color:#ffd040">達成！'+(q.where?q.where:'')+'</b>':'')+(L.length>1?'<br><small style="opacity:.7">ほか'+(L.length-1)+'件（クエストブックで切り替え）</small>':'');if(d.parentElement!==h)h.append(d)}catch(e){}return r}}
+{const b0=qbookUI;qbookUI=function(){const r=b0.apply(this,arguments);try{const L=$('bplist'),[t,XQ]=v112Trk();if(!XQ.length)return r;const box=document.createElement('div');const h=document.createElement('p');h.textContent='受けているサイド・サブクエスト（'+XQ.length+'件）';h.style.cssText='margin:10px 0 4px;color:#ffe9a0';box.append(h);
+  XQ.forEach(q=>{const d=document.createElement('div');d.className='qbk'+(t&&t.id===q.id?' cur':'');d.innerHTML='<div class="qt">'+q.kind+'クエスト「'+q.name+'」'+(t&&t.id===q.id?' <small style="color:#9affc0">（追跡中）</small>':'')+'</div><div class="qd">'+(q.desc||'')+'</div><div class="qn">'+(q.b>0?'すすみぐあい '+q.a+' / '+q.b:'')+(q.txt?'<br>'+q.txt:'')+(q.done?'<br><b style="color:#ffd040">達成！'+(q.where||'')+'</b>':'')+'</div>';const bt=btn(t&&t.id===q.id?'追跡中':'このクエストを追跡する',()=>{p.v112trk=q.id;save(1);try{qHud()}catch(e){}qbookUI()},t&&t.id===q.id);bt.style.cssText='margin-top:4px';d.append(bt);box.append(d)});
+  const cur=L.querySelector('.qbk.cur')||L.firstChild;if(cur&&cur.nextSibling)L.insertBefore(box,cur.nextSibling);else L.append(box)}catch(e){console.warn(e)}return r}}
+
+/* ===================== 0.72（パッチノート0.50）：戦闘・効果音・進捗と称号・新しい武器と防具 ===================== */
+
+/* ---------- ひっかく効果音（動物や爪の敵）とスラッシュ（剣などの刃物の敵） ---------- */
+var V112CUR=null;
+const V112BLADE=['モータルエッジ','サクレッドナイト（大剣）','死神','デュラハン','ガイコツ','ホウロウノタビビト','彷徨い人','背教者','狂信者','ゴブリン','ゴブリンロード','ゴブリンの手下','オーク','ツタンカーメン','黒鬼','タールスケルトン','審査官','アイアンメイデン','シャドウゴーレム','テッコツ','瓦礫の怪物','インダストリーの成れの果て','トロッコミミック','Earth Seeker01','Earth Seeker origin','ゴーレム','黒曜石のゴーレム','スターゴーレム','サルファーゴーレム','超撃の柴犬師匠','パンチンググローブをはめたガイコツ','鬼火girl','アトロフィープロテア','スモッグタンク'];
+function v112Scratch(t){try{for(let i=0;i<3;i++){const o=i*.075;N_(t+o,.085,{t:'bandpass',f:2600+i*300,f2:6200,v:.55,a:.002,q:2.2});N_(t+o+.01,.06,{t:'highpass',f:5200,v:.22,a:.001})}T_(1800,t,.05,{w:'sawtooth',f2:900,v:.03,lp:3000,a:.001})}catch(e){}}
+const v112IsScr=()=>{const c=V112CUR;if(!c)return false;return!V112BLADE.includes(c.n)};
+SFXV.v112scratch=[t=>v112Scratch(t)];
+{const s0=SFXV.slash,s1=SFXV.slashe;SFXV.slash=[t=>{if(v112IsScr())return v112Scratch(t);s0[0](t)}];SFXV.slashe=[t=>{if(v112IsScr())return v112Scratch(t);s1[0](t)}]}
+/* 爪の攻撃の演出（claw）は、敵が動物ならひっかく音 */
+{const t0=eTurn;eTurn=async function(e){const sv=V112CUR;V112CUR=e&&!e.ally?e:sv;try{return await t0.apply(this,arguments)}finally{V112CUR=sv}}}
+
+/* ---------- ボスのミニキャラ（仲間）：大技の威力は攻撃力の140%（師匠はのぞく） ---------- */
+function v112BossAlly(){try{if(!AL||!AL.A)return false;const i=AL.A.i,f=FOES[i];if(!f)return false;if(f[6]&&f[6].shiba)return false;return ECL[i]==='b'}catch(e){return false}}
+function v112BM(m){return v112BossAlly()?1.4:m}
+{const a0=allySpec;allySpec=async function(f){const sv=V112CUR;try{V112CUR={n:AL&&AL.F?AL.F[0]:''}}catch(e){}try{if(typeof f!=='function'||!v112BossAlly())return await a0.apply(this,arguments);
+  const f2=async px=>{const h=eHit,a=eAoe;eHit=(e,m,o)=>h(e,e===px&&m>1.4?1.4:m,o);eAoe=(e,m,o)=>a(e,e===px&&m>1.4?1.4:m,o);try{return await f(px)}finally{eHit=h;eAoe=a}};return await a0.call(this,f2)}finally{V112CUR=sv}}}
+/* ---------- リヴァイアサンなど仲間の「薙ぎ払い」：敵のほうへ ---------- */
+{const f0=FXA.tail;FXA.tail=async function(a,b,c,o){try{if(typeof AL!=='undefined'&&AL&&a===AL.el&&o&&o.all){const T=alive().filter(e=>!e.ally).map(e=>e.el);if(T.length){try{v109Lunge(a,T[0],520)}catch(x){}try{sfx('whoosh')}catch(x){}const P=T.map(ctr);FF(.5,(g,k)=>{const al=1-k;P.forEach(([x,y])=>{g.strokeStyle='rgba(255,255,255,'+al.toFixed(2)+')';g.lineWidth=8*al+1;g.beginPath();g.arc(x-40,y,60,-Math.PI*.2-k*1.2,Math.PI*.3-k*1.2);g.stroke()})});await sleep(280);T.forEach(t=>burst(t,c||'#ffe9a0',12));quake();return}}}catch(e){}return f0.apply(this,arguments)}}
+
+/* ---------- 防具の種類の番号（20番以降も使えるように） ---------- */
+function v112AV(ty,s){return(Math.floor(ty/10)*5+s)*1000+(ty%10)*100}
+const V112SL=TN.length;TN.push('滑り気のある');AR.push({n:'滑り気のある',d:23,p:0});
+const V112BK=TN.length;TN.push('獣王');AR.push({n:'獣王',d:10.5,p:0});
+const V112GM=TN.length;TN.push('宝石');AR.push({n:'宝石',d:21,p:0});
+const V112AT=TN.length;TN.push('衰弱');AR.push({n:'衰弱',d:20,p:0});
+try{ARMFX[V112SL]='攻撃を受けたとき、30%の確率で受けるダメージを25%減らす';ARMFX[V112BK]='1部位ごとに攻撃力1.02倍／3部位そろえるとさらに1.02倍（獣王セット）';ARMFX[V112GM]='つけると会心率1.3倍／3部位そろえると会心率1.8倍（宝石セット）';ARMFX[V112AT]='3部位そろえると、毎ターンHPを500失うが攻撃力1.45倍（衰弱セット）'}catch(e){}
+const v112N=t=>{try{return p.eq.filter(v=>v>=0&&itT(v)===t).length}catch(e){return 0}};
+{const a0=armSVG;armSVG=function(sl,ty){const pal={[V112SL]:['#c8f0e0','#3a8a7a'],[V112BK]:['#ffe08a','#a8661a'],[V112GM]:['#ffd0f8','#8a3ac8'],[V112AT]:['#c8c0a0','#5a4a2a']}[ty];if(!pal)return a0.apply(this,arguments);const sv=EPAL.diamond;EPAL.diamond=pal;try{return a0(sl,4)}finally{EPAL.diamond=sv}}}
+/* 攻撃力・会心率 */
+{const r0=R;R=function(k){let v=r0.apply(this,arguments);try{if(k==='atk'&&p&&p.eq){const b=v112N(V112BK);if(b)v+=Math.pow(1.02,b+(b>=3?1:0))-1;if(v112N(V112AT)>=3)v+=.45}}catch(e){}return v}}
+{const u0=RU;RU=function(k){let v=u0.apply(this,arguments);try{if(k==='trav'&&p&&p.eq){const n=v112N(V112GM);if(n)v=(v||1)*(n>=3?1.8:1.3)}}catch(e){}return v}}
+/* 滑り気のある首輪：30%で被ダメージ-25% */
+{const d0=dmrX;dmrX=function(e,el,ign){let v=d0.apply(this,arguments);try{if(p&&p.eq&&v112N(V112SL)&&Math.random()<.3){v*=.75;setTimeout(()=>{try{pop($('hero'),'ぬるっ','#9af0d0')}catch(x){}},60)}}catch(x){}return v}}
+/* 衰弱セット：毎ターンHP-500 */
+{const f0=foes;foes=async function(){try{if(p.hp>0&&v112N(V112AT)>=3&&alive().some(e=>!e.ally)){const d=500;p.hp-=d;try{pop($('hero'),'-'+d,'#8a7a5a')}catch(x){}note(G('衰弱の装備に体力を吸われた…… '+d+'のダメージ'));bar();if(p.hp<=0){await sleep(300);return lose()}}}catch(x){}return f0.apply(this,arguments)}}
+
+/* ---------- 新しい武器：フォトンレーザー（銃）・S-16スピア（槍） ---------- */
+WTN.gun='銃';
+const V112W={};
+[['photon','フォトンレーザー',355,'gun','相手の被ダメージ軽減効果を無視する／通常攻撃「ショット」・武器スキル「レーザー」（50%で減衰）'],['s16','S-16スピア',350,'spear','攻撃時60%で毒']].forEach(([k,n,a,t,d])=>{V112W[k]=WP.length;WPAL[WP.length]=k==='photon'?'diamond':'twin';WP.push(Object.assign({n,a,t,v112:k,v112d:d,v110:1},k==='s16'?{poison:1}:{}))});
+{const gl="<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fff' stop-opacity='.8'/><stop offset='.35' stop-color='A'/><stop offset='1' stop-color='B'/></linearGradient></defs>";
+ ICO['w'+V112W.photon]=svgU(gl.replace('A','#d8f4ff').replace('B','#3a5a8a')+"<g transform='rotate(-20 32 32)'><rect x='8' y='24' width='42' height='12' rx='3' fill='url(#g)' stroke='#1a2a4a' stroke-width='1.6'/><rect x='48' y='27' width='10' height='6' rx='1.5' fill='#7af0ff' stroke='#1a5a7a'/><rect x='16' y='34' width='9' height='16' rx='2' fill='#3a4a6a' stroke='#1a2a4a' stroke-width='1.4'/><rect x='26' y='34' width='6' height='6' rx='1' fill='none' stroke='#1a2a4a' stroke-width='1.4'/><rect x='12' y='27' width='30' height='3' fill='#7af0ff' opacity='.85'/><circle cx='58' cy='30' r='4' fill='#bff8ff' opacity='.8'/></g>");
+ ICO['w'+V112W.s16]=svgU(gl.replace('A','#f8f0a0').replace('B','#8a7a10')+"<g transform='rotate(45 32 32)'><rect x='29.5' y='14' width='5' height='48' rx='2' fill='#5a5a60' stroke='#2a2a30' stroke-width='1.2'/><path d='M32 -2 L39 12 L32 18 L25 12Z' fill='url(#g)' stroke='#6a5a08' stroke-width='1.6'/><rect x='27' y='18' width='10' height='5' rx='1' fill='#e8d040' stroke='#6a5a08'/><text x='32' y='42' font-size='6' text-anchor='middle' fill='#f8f0a0' font-family='sans-serif' transform='rotate(-90 32 40)'>S-16</text><circle cx='32' cy='16' r='2' fill='#a0ff60'/></g>")}
+{const w0=wInfo;wInfo=function(v){const L=w0.apply(this,arguments);try{const w=WP[v/100|0];if(w&&w.v112d){for(let i=L.length-1;i>=0;i--)if(/攻撃時50%で毒/.test(L[i]))L.splice(i,1);L.push(w.v112d)}}catch(e){}return L}}
+const v112Wk=()=>{try{const w=p.w>=0&&WP[p.w/100|0];return w&&w.v112||null}catch(e){return null}};
+/* 銃：通常攻撃は「ショット」、武器スキルは「レーザー」 */
+try{Object.defineProperty(SKP.slash,'n',{get(){try{return wtype()==='gun'?'ショット':'スラッシュ'}catch(e){return'スラッシュ'}},configurable:true})}catch(e){}
+Object.assign(SKP,{v112laser:{cat:'phys',n:'レーザー',mp:0,wt:'gun',pm2:1.15}});PHYS.push('v112laser');
+try{MGDESC.v112laser='銃の武器スキル。光線で敵1体をつらぬく。攻撃力の1.15倍の物理ダメージ。50%の確率で減衰（属性攻撃のダメージ-20%・3ターン）にする。';MGDESC.slash=MGDESC.slash||''}catch(e){}
+try{const s0=skIcon;skIcon=function(k){try{if(k==='v112laser'||(k==='slash'&&wtype()==='gun'))return SVGI.bow||SVGI.slash}catch(e){}return s0.apply(this,arguments)}}catch(e){}
+SFXV.v112shot=[t=>{N_(t,.05,{t:'highpass',f:2500,v:.6,a:.001});T_(900,t,.12,{w:'square',f2:220,v:.08,lp:4000,a:.001});T_(2400,t+.005,.08,{w:'sine',f2:600,v:.06,a:.001})}];
+SFXV.v112laser=[t=>{T_(1600,t,.5,{w:'sawtooth',f2:400,v:.06,lp:5000,a:.01});T_(3200,t,.45,{w:'sine',f2:900,v:.05,a:.01});N_(t,.4,{t:'bandpass',f:4000,f2:1500,v:.25,a:.02,q:3})}];
+async function v112ShotFx(H,T,laser){const O=ovl(),g=O.g,[hx,hy]=O.at(H);try{sfx(laser?'v112laser':'v112shot')}catch(e){}try{lunge(H,-30,0)}catch(e){}
+  const P=T.map(t=>O.at(t.el));
+  if(!laser){for(let n=0;n<2;n++){await anim(160,k=>{g.clearRect(0,0,O.W,O.H);P.forEach(([x,y])=>{const bx=hx+(x-hx)*k,by=hy-10+(y-hy+10)*k;g.strokeStyle='rgba(140,240,255,.95)';g.lineWidth=4;g.beginPath();g.moveTo(bx,by);g.lineTo(bx+(hx-x)*.08,by+(hy-y)*.08);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(bx,by,3,0,7);g.fill()});g.fillStyle='rgba(200,250,255,'+(1-k).toFixed(2)+')';g.beginPath();g.arc(hx-26,hy-10,10*(1-k)+3,0,7);g.fill()});P.forEach(([x,y])=>{try{burst(T[0].el,'#8af0ff',8)}catch(e){}})}}
+  else{await anim(260,k=>{g.clearRect(0,0,O.W,O.H);g.fillStyle='rgba(150,240,255,'+(.8*k).toFixed(2)+')';g.beginPath();g.arc(hx-26,hy-10,6+k*12,0,7);g.fill()});
+    await anim(520,k=>{g.clearRect(0,0,O.W,O.H);const w=14*Math.sin(Math.min(1,k*1.6)*Math.PI*.5)*(k>.75?(1-k)*4:1);P.forEach(([x,y])=>{const an=Math.atan2(y-(hy-10),x-(hx-26)),L=Math.hypot(x-(hx-26),y-(hy-10))+40;g.save();g.translate(hx-26,hy-10);g.rotate(an);const G2=g.createLinearGradient(0,-w,0,w);G2.addColorStop(0,'rgba(80,200,255,0)');G2.addColorStop(.35,'rgba(140,240,255,.9)');G2.addColorStop(.5,'#ffffff');G2.addColorStop(.65,'rgba(140,240,255,.9)');G2.addColorStop(1,'rgba(80,200,255,0)');g.fillStyle=G2;g.fillRect(0,-w,L*Math.min(1,k*4),w*2);g.restore();if(k>.25){g.fillStyle='rgba(220,255,255,'+(1-k).toFixed(2)+')';g.beginPath();g.arc(x,y,10+k*26,0,7);g.fill()}})});T.forEach(t=>{try{burst(t.el,'#8af0ff',16)}catch(e){}})}
+  O.cv.remove()}
+{const f0=playFx2;playFx2=async function(k,T){try{if(T&&T.length&&wtype()==='gun'&&(k==='slash'||k==='v112laser')){await v112ShotFx($('hero'),T,k==='v112laser');return}}catch(e){}return f0.apply(this,arguments)}}
+/* フォトンレーザー：被ダメージ軽減を無視／レーザーで減衰 */
+var V112GUN=0;
+{const x0=exec;exec=async function(k){const on=v112Wk()==='photon'&&(k==='slash'||k==='v112laser'||(SKP[k]&&SKP[k].cat==='phys'));let sv=[];if(on){V112GUN=1;try{sv=ens.map(t=>[t,t.dr,t.o]);ens.forEach(t=>{t.dr=0;if(t.o&&t.o.earth)t.o=Object.assign({},t.o,{earth:0})})}catch(e){}}
+  const hp0=new Map((ens||[]).map(t=>[t,t.hp]));try{return await x0.apply(this,arguments)}finally{if(on){V112GUN=0;sv.forEach(([t,dr,o])=>{t.o=o;if(t.hp>0)t.dr=dr})}
+    try{if(k==='v112laser'){(ens||[]).forEach(t=>{if(!t.ally&&t.hp>0&&t.hp<(hp0.get(t)||0)&&Math.random()<.5){t.v112dec=3;try{pop(t.el,'減衰','#c080ff')}catch(x){}note(G(t.n+'を減衰状態にした！（属性攻撃-20%・3ターン）'))}})}}catch(e){}}}}
+{const em=eMod;eMod=function(t,d,phys,el){let r=em.apply(this,arguments);try{if(V112GUN&&t&&!t.ally&&d>0&&r<d)r=d;
+  if(phys&&t&&!t.ally&&r>0&&v112Wk()==='s16'&&!(t.ps>0)&&Math.random()<.2){setTimeout(()=>{try{if(t.hp>0&&!(t.ps>0)){t.ps=3;t.pd=0;pop(t.el,'毒','#b070ff');note(t.n+'に毒がまわった！')}}catch(x){}},50)}}catch(x){}return r}}
+{const h0=eHit;eHit=function(e,mul,o){try{if(e&&e.v112dec>0&&o&&o.el)mul*=.8}catch(x){}return h0.call(this,e,mul,o)}}
+{const a0=eAoe;eAoe=function(e,mul,o){try{if(e&&e.v112dec>0&&o&&o.el)mul*=.8}catch(x){}return a0.call(this,e,mul,o)}}
+{const t0=eTurn;eTurn=async function(e){try{if(e&&e.v112dec>0){e.v112dec--;if(!e.v112dec)note(e.n+'の減衰がとけた。')}}catch(x){}return t0.apply(this,arguments)}}
+
+/* ---------- ドロップ ---------- */
+function v112GetW(k){const i=V112W[k];if(i===undefined)return;p.bag.push(i*100);try{sfx('royal')}catch(e){}try{v81Pop(icoW(i*100),WP[i].n,'攻撃力 '+WP[i].a+'　'+WTN[WP[i].t])}catch(e){}note('<b style="color:#ffe070">「'+WP[i].n+'」を手に入れた！</b>');save(1)}
+function v112GetA(ty,slots){const have=s=>p.abag.some(v=>itT(v)===ty&&itS(v)===s);const L=slots.filter(s=>!have(s));const s=(L.length?L:slots)[Math.floor(Math.random()*(L.length?L:slots).length)];const v=v112AV(ty,s);p.abag.push(v);try{sfx('royal')}catch(e){}try{v81Pop(icoA(v),dn(v),'防御力 '+dv(v))}catch(e){}note('<b style="color:#ffe070">「'+dn(v)+'」を手に入れた！</b>');save(1)}
+{const k0=kill;kill=async function(e){const r=await k0.apply(this,arguments);try{if(e&&!e.ally&&e.hp<=0&&!e._v112d){e._v112d=1;const R2=Math.random;
+  if(e.n==='ヒガンテ・ラゴ'&&R2()<.2)v112GetA(V112SL,[0]);
+  if(/^Earth Seeker/.test(e.n)&&R2()<.3)v112GetW('photon');
+  if(e.n==='百獣の王'&&R2()<.2)v112GetA(V112BK,[0,1,2]);
+  if(e.n==='ヘカトンケイル'&&R2()<.2)v112GetA(V112GM,[0,1,2]);
+  if(e.n==='アトロフィープロテア'&&R2()<.25)v112GetA(V112AT,[0,1,2]);
+  if(e.n==='硫黄バジリスク'&&R2()<.2)v112GetW('s16')}}catch(x){console.warn(x)}return r}}
+
+/* ---------- 進捗・称号 ---------- */
+const v112ZoneK=z=>{const s=new Set();FOES.forEach((f,i)=>{if(f&&EZ[i]===z&&ECL[i]!=='b')s.add(f[0])});return[...s]};
+const v112ES=()=>kc('Earth Seeker origin')+kc('Earth Seeker01');
+const v112F=k=>!!(p.flags||{})[k];
+ACH.push(
+ ['v112a1','p','第二の大陸！',1500,'ダイアド大港に到着する',()=>v112F('v112port')],
+ ['v112a2','p','大草原の街',2000,'大草原のモンスターをすべて倒す',()=>{const L=v112ZoneK('yg');return L.length>0&&allK(L)}],
+ ['v112a3','p','反抗期',2000,'反抗的な石ころを倒す',()=>kc('反抗的な石ころ')>0],
+ ['v112a4','p','あたかいねぇ',1000,'温泉街に到着して、温泉に入る',()=>v112F('v112onsen')],
+ ['v112a5','p','ペリカンに噛まれても動じない',2000,'カピバラと柑橘カピバラを倒す',()=>allK(['カピバラ','柑橘カピバラ'])],
+ ['v112a6','p','カピドン',3000,'カピバラ親分を倒す',()=>kc('カピバラ親分')>0],
+ ['v112a7','p','湖のデカいヌシ',3000,'ヒガンテ・ラゴを倒す',()=>kc('ヒガンテ・ラゴ')>0],
+ ['v112a8','p','被食者系生物',2000,'バッファローとシマウマを倒す',()=>allK(['バッファロー','シマウマ'])],
+ ['v112a9','p','捕食者とプレデター',3000,'ライオンと百獣の王を倒す',()=>allK(['ライオン','百獣の王'])],
+ ['v112a10','p','EarthSeeker',4500,'Earth Seekerを倒す',()=>v112ES()>0],
+ ['v112a11','p','溶けるぅう',2000,'硫黄の沸き立つ温泉でダメージを受ける',()=>v112F('v112sul')],
+ ['v112a12','p','それは聞いてない',3000,'ソディウムの爆発で倒される',()=>v112F('v112sod')],
+ ['v112a13','p','毒アレルギー',1000,'死毒状態にされる',()=>v112F('v112dp')],
+ ['v112a14','p','監禁系植物',2000,'メルト・フラップを倒す',()=>kc('メルト・フラップ')>0],
+ ['v112a15','p','有名な台',2000,'硫黄バジリスクを倒す',()=>kc('硫黄バジリスク')>0],
+ ['v112a16','p','雪だるま！',2000,'雪だるまを倒す',()=>kc('雪だるま')>0],
+ ['v112a17','p','静かにして！',2000,'ユウティラヌスを倒す',()=>kc('ユウティラヌス')>0],
+ ['v112a18','p','最強の狼',5000,'フェンリルを倒す',()=>kc('フェンリル')>0],
+ ['v112a19','p','エンペラー',2000,'皇帝ペンギンを倒す',()=>kc('皇帝ペンギン')>0],
+ ['v112a20','p','二酸化ケイ素',2000,'クリスタルスライムを倒す',()=>kc('クリスタルスライム')>0],
+ ['v112a21','p','たくさんおてて',5000,'ヘカトンケイルを倒す',()=>kc('ヘカトンケイル')>0],
+ ['v112a22','p','持続可能な社会へ',2000,'原油スライムとタールスケルトンを倒す',()=>allK(['原油スライム','タールスケルトン'])],
+ ['v112a23','p','鉄の山',2000,'瓦礫の怪物とテッコツを倒す',()=>allK(['瓦礫の怪物','テッコツ'])],
+ ['v112a24','p','めっちゃ臭い',3000,'スモッグタンクを倒す',()=>kc('スモッグタンク')>0],
+ ['v112a25','p','工業の終点',5000,'アトロフィープロテアを倒す',()=>kc('アトロフィープロテア')>0],
+ ['v112t1','t','新たなヌシ',0,'ヒガンテ・ラゴを15回倒す',()=>kc('ヒガンテ・ラゴ')>=15],
+ ['v112t2','t','アツアツで食べれない',0,'アブノーマルチキンを5回倒す',()=>kc('アブノーマルチキン')>=5],
+ ['v112t3','t','100万勝ち',0,'硫黄バジリスクを15回倒す',()=>kc('硫黄バジリスク')>=15],
+ ['v112t4','t','万獣の王',0,'百獣の王を15回倒す',()=>kc('百獣の王')>=15],
+ ['v112t5','t','侵略者',0,'Earth Seekerを5回倒す',()=>v112ES()>=5],
+ ['v112t6','t','カピバラ組長',0,'カピバラ親分を15回倒す',()=>kc('カピバラ親分')>=15],
+ ['v112t7','t','ヨトゥンヘイム',0,'フェンリルを15回倒す',()=>kc('フェンリル')>=15],
+ ['v112t8','t','千手観音',0,'ヘカトンケイルを15回倒す',()=>kc('ヘカトンケイル')>=15],
+ ['v112t9','t','ウィザーローズ',0,'アトロフィープロテアを15回倒す',()=>kc('アトロフィープロテア')>=15],
+ ['v112t10','t','採掘人',0,'すべての鉱物を手に入れる',()=>{try{const O=v103Ore(),S=p.v103seen||[];return V103ORE.filter(q=>q[3]!=='f').every(q=>(O[q[0]]||0)>0||S.includes(q[0]))}catch(e){return false}}],
+ ['v112t11','t','氷結の竜',0,'白氷竜を倒す',()=>kc('白氷竜')>0]);
+/* 進捗のきっかけ（フラグ） */
+const v112Flag=k=>{p.flags=p.flags||{};if(p.flags[k])return;p.flags[k]=1;try{ach.chk()}catch(e){}};
+setInterval(()=>{try{if(!p||!V102D.ok)return;const c=MAP[p.y]&&MAP[p.y][p.x],z=c?zn(c):'';
+  if(p.y>=V102D.y0)v112Flag('v112port');
+  if(AREA(p.x,p.y)==='out'&&c==='ꄖ')v112Flag('v112onsen');
+  if(AREA(p.x,p.y)==='out'&&c==='ꅋ')v112Flag('v112sul');
+  if(p.v109dp>0)v112Flag('v112dp')}catch(e){}},900);
+{const s0=v109SodBoom;v109SodBoom=async function(){const r=await s0.apply(this,arguments);try{if(p.hp<=0)v112Flag('v112sod')}catch(e){}return r}}
+try{ach.chk()}catch(e){}
 
 </script>
 </body>
