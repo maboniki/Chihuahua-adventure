@@ -17225,15 +17225,18 @@ v109Space=(()=>{const s0=v109Space;return function(mode){if(!mode)return s0.appl
 {const g0=FXA.v109gather;FXA.v109gather=async function(a){const e=(ens||[]).find(q=>q.el===a)||(AL&&AL.el===a?AL:null);if(e)e.v117chg=1;try{return await g0.apply(this,arguments)}finally{if(e)e.v117chg=0}}}
 FXA.v109cosmic=async(a,b)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,Bx=v117ImgBox(a),ax=Bx.x+Bx.w*.5,ay=Bx.y+Bx.h*.36,isA=AL&&AL.el===a,dir=isA?-1:1,e=(ens||[]).find(q=>q.el===a);
   if(e)e.v117chg=1;try{sfx('v109suck')}catch(x){}
-  await anim(900,k=>{g.clearRect(0,0,W,H);const a2=.5+.5*Math.sin(k*40);const R=Bx.w*(.08+.12*k);const gr=g.createRadialGradient(ax,ay,0,ax,ay,R*3);gr.addColorStop(0,'rgba(255,235,255,'+(.9*a2+.1).toFixed(2)+')');gr.addColorStop(.3,'rgba(200,90,255,'+(.7*a2+.2).toFixed(2)+')');gr.addColorStop(1,'rgba(120,40,255,0)');g.fillStyle=gr;g.beginPath();g.arc(ax,ay,R*3,0,7);g.fill();
+  await anim(700,k=>{g.clearRect(0,0,W,H);const a2=.5+.5*Math.sin(k*40);const R=Bx.w*(.08+.12*k);const gr=g.createRadialGradient(ax,ay,0,ax,ay,R*3);gr.addColorStop(0,'rgba(255,235,255,'+(.9*a2+.1).toFixed(2)+')');gr.addColorStop(.3,'rgba(200,90,255,'+(.7*a2+.2).toFixed(2)+')');gr.addColorStop(1,'rgba(120,40,255,0)');g.fillStyle=gr;g.beginPath();g.arc(ax,ay,R*3,0,7);g.fill();
     for(let i=0;i<30;i++){const u=1-((k*1.6+i/30)%1),an=i*2.39;g.fillStyle='rgba(220,180,255,'+(1-u).toFixed(2)+')';g.beginPath();g.arc(ax+Math.cos(an)*u*Bx.w*1.2,ay+Math.sin(an)*u*Bx.w*.8,2,0,7);g.fill()}});
   if(e)e.v117chg=0;try{sfx('v109beam')}catch(x){}let sh=0;const t0=performance.now();const end=dir>0?W+40:-40,L=Math.abs(end-ax);
-  await anim(2600,k=>{g.clearRect(0,0,W,H);const s=(performance.now()-t0)/1000,pw=Math.min(1,k*5)*(k>.85?(1-k)/.15:1),purple=s>1.5,c1=purple?'190,90,255':'90,160,255';g.save();g.globalCompositeOperation='lighter';
+  const TG=isA?(ens||[]).filter(q=>!q.ally&&q.hp>0).map(q=>q.el):[$('hero')].concat(allyUp()?[AL.el]:[]);let hits=0,lastH=0;
+  await anim(4000,k=>{g.clearRect(0,0,W,H);const s=(performance.now()-t0)/1000,pw=Math.min(1,k*8)*(k>.92?(1-k)/.08:1),purple=s>2.4,c1=purple?'190,90,255':'90,160,255';g.save();g.globalCompositeOperation='lighter';
     const N=48;for(let q=0;q<N;q++){const u0=q/N,u1=(q+1)/N,x0=ax+dir*u0*L,x1=ax+dir*u1*L,hw=(10+u1*L*.16)*(purple?1.2:1)*(1+Math.sin(s*30+q*.3)*.06)*pw;const lg=g.createLinearGradient(0,ay-hw,0,ay+hw);lg.addColorStop(0,'rgba('+c1+',0)');lg.addColorStop(.25,'rgba('+c1+',.7)');lg.addColorStop(.5,'rgba(255,255,255,.98)');lg.addColorStop(.75,'rgba('+c1+',.7)');lg.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=lg;g.fillRect(Math.min(x0,x1),ay-hw,Math.abs(x1-x0)+1,hw*2)}
     for(let i=0;i<34;i++){const u=Math.random(),x=ax+dir*u*L,sp=(10+u*L*.16);g.fillStyle='rgba(255,255,255,'+(.6*pw*Math.random()).toFixed(2)+')';g.fillRect(x,ay+(Math.random()-.5)*sp*2,dir*(20+u*50),2)}
     const cg=g.createRadialGradient(ax,ay,0,ax,ay,Bx.w*.3);cg.addColorStop(0,'rgba(255,255,255,'+pw.toFixed(2)+')');cg.addColorStop(.4,'rgba('+c1+','+(.8*pw).toFixed(2)+')');cg.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=cg;g.beginPath();g.arc(ax,ay,Bx.w*.3,0,7);g.fill();g.restore();
-    g.fillStyle='rgba('+c1+','+((.12+.08*Math.sin(s*20))*pw).toFixed(2)+')';g.fillRect(0,0,W,H);if(performance.now()-sh>200){sh=performance.now();try{v109Shake(6,140)}catch(x){}}});
-  await anim(400,k=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,'+(.6*(1-k)).toFixed(2)+')';g.fillRect(0,0,W,H)});O.cv.remove()};
+    g.fillStyle='rgba('+c1+','+((.12+.08*Math.sin(s*20))*pw).toFixed(2)+')';g.fillRect(0,0,W,H);if(performance.now()-sh>200){sh=performance.now();try{v109Shake(6,140)}catch(x){}}
+    const want=Math.min(200,Math.floor(Math.max(0,(k-.04)/.9)*200));if(want>hits){hits=want;if(performance.now()-lastH>60){lastH=performance.now();try{sfx('chip')}catch(x){}}TG.forEach((t,i)=>{try{const[tx,ty]=O.at(t);for(let j=0;j<3;j++){g.fillStyle='rgba(255,255,255,.95)';g.fillRect(tx+(Math.random()-.5)*60,ty+(Math.random()-.5)*60,4,4)}}catch(x){}})}
+    TG.forEach((t,i)=>{try{const[tx,ty]=O.at(t);g.font='bold 22px sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(30,0,60,.9)';g.fillStyle=hits>=200?'#ffe680':'#ffffff';g.strokeText(hits+' HIT',tx,ty-50);g.fillText(hits+' HIT',tx,ty-50)}catch(x){}})});
+  await anim(300,k=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,'+(.6*(1-k)).toFixed(2)+')';g.fillRect(0,0,W,H)});O.cv.remove()};
 
 /* ---------- 絶対温泉領域：背景を柑橘の浮かぶ大浴場に ---------- */
 let V117BATH=null,V117BG=null;
@@ -17358,7 +17361,10 @@ function v117TunnelBlk(x,y){try{const D=V102D;if(!D||!D.stairs)return false;cons
 v117RS=function(col){return'<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-0.12em;margin:0 .5px;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 4px rgba(0,0,0,.8))"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="'+col+'" stroke="#ff2a2a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/></svg>'};
 
 /* ---------- Cosmic Ray：撃ったあと（ミニキャラが撃ったときも）背景を元に戻す ---------- */
-{const c0=FXA.v109cosmic;FXA.v109cosmic=async function(){try{v114SpaceOn()}catch(e){}const r=await c0.apply(this,arguments);try{if(V114SP)V114SP.fired=1}catch(e){}return r}}
+{const c0=FXA.v109cosmic;FXA.v109cosmic=async function(){try{v114SpaceOn()}catch(e){}const r=await c0.apply(this,arguments);try{if(V114SP)V114SP.fired=1}catch(e){}V117CR=1;return r}}
+var V117CR=0;
+{const n0=note;note=function(s){try{if(V117CR&&typeof s==='string'&&/ダメージ/.test(s)){s=s.replace(/(\d+)のダメージ/,'200回ヒット！ 合計$1のダメージ');V117CR=0}}catch(e){}return n0.apply(this,arguments)}}
+{const f0=foes;foes=async function(){V117CR=0;return f0.apply(this,arguments)}}
 
 /* ---------- 図鑑：ボスの表記をエリート・レアと同じ見た目で、画像の下に ---------- */
 (()=>{const c=document.createElement('style');c.textContent='.v81tag.b{background:#d8282a;color:#fff}';document.head.append(c)})();
