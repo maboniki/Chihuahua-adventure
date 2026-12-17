@@ -17126,7 +17126,7 @@ function v117ImgBox(el){const im=(el&&el.tagName==='IMG')?el:(el&&el.querySelect
 const v117AR=()=>{try{return $('arena').getBoundingClientRect()}catch(e){return{left:0,top:0,width:innerWidth,height:innerHeight}}};
 
 /* ---------- チワワとミニキャラの位置・ミニキャラの大きさ ---------- */
-(()=>{const c=document.createElement('style');c.textContent='#hero{top:96px!important}#ally{right:19%!important;top:88px!important}#ally.v117big{width:96px!important}#ally.v117mid{width:80px!important}'+
+(()=>{const c=document.createElement('style');c.textContent='#hero{top:96px!important}#hbar{top:168px!important}#ally{right:23%!important;top:88px!important}#ally.v117big{width:96px!important}#ally.v117mid{width:80px!important}'+
  '.foe{z-index:1}.foe>.v117au{position:absolute;pointer-events:none;z-index:-1}.foe>.v117fr{position:absolute;pointer-events:none;z-index:2}';document.head.append(c)})();
 function v117AllySize(){try{if(!AL||!AL.el||!AL.A)return;const c=ECL[AL.A.i],o=FOES[AL.A.i][6]||{},big=c==='b'||o.ab,mid=!big&&(c==='e'||o.elite);const im=AL.el.querySelector('img');const s=big?92:mid?74:58;AL.el.classList.toggle('v117big',!!big);AL.el.classList.toggle('v117mid',!!mid);if(im&&+im.width!==s){im.width=s;im.height=s}}catch(e){}}
 
@@ -17228,11 +17228,11 @@ FXA.v109cosmic=async(a,b)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,Bx=v117ImgBox(a),ax=
   await anim(900,k=>{g.clearRect(0,0,W,H);const a2=.5+.5*Math.sin(k*40);const R=Bx.w*(.08+.12*k);const gr=g.createRadialGradient(ax,ay,0,ax,ay,R*3);gr.addColorStop(0,'rgba(255,235,255,'+(.9*a2+.1).toFixed(2)+')');gr.addColorStop(.3,'rgba(200,90,255,'+(.7*a2+.2).toFixed(2)+')');gr.addColorStop(1,'rgba(120,40,255,0)');g.fillStyle=gr;g.beginPath();g.arc(ax,ay,R*3,0,7);g.fill();
     for(let i=0;i<30;i++){const u=1-((k*1.6+i/30)%1),an=i*2.39;g.fillStyle='rgba(220,180,255,'+(1-u).toFixed(2)+')';g.beginPath();g.arc(ax+Math.cos(an)*u*Bx.w*1.2,ay+Math.sin(an)*u*Bx.w*.8,2,0,7);g.fill()}});
   if(e)e.v117chg=0;try{sfx('v109beam')}catch(x){}let sh=0;const t0=performance.now();const end=dir>0?W+40:-40,L=Math.abs(end-ax);
-  await anim(2600,k=>{g.clearRect(0,0,W,H);const s=(performance.now()-t0)/1000,pw=Math.min(1,k*5)*(k>.85?(1-k)/.15:1);g.save();g.globalCompositeOperation='lighter';
-    for(let layer=0;layer<3;layer++){const spread=(layer===0?.42:layer===1?.28:.13)*(1+Math.sin(s*24+layer)*.05),c=layer===0?'130,80,255':layer===1?'170,140,255':'255,245,255',al=(layer===0?.45:layer===1?.6:.95)*pw;g.fillStyle='rgba('+c+','+al.toFixed(2)+')';g.beginPath();g.moveTo(ax,ay-6);g.lineTo(end,ay-L*spread);g.lineTo(end,ay+L*spread);g.lineTo(ax,ay+6);g.closePath();g.fill()}
-    for(let i=0;i<34;i++){const u=Math.random(),x=ax+dir*u*L,sp=u*L*.36;g.fillStyle='rgba(255,255,255,'+(.6*pw*Math.random()).toFixed(2)+')';g.fillRect(x,ay+(Math.random()-.5)*sp*2,dir*(20+u*50),2)}
-    const cg=g.createRadialGradient(ax,ay,0,ax,ay,Bx.w*.35);cg.addColorStop(0,'rgba(255,255,255,'+pw.toFixed(2)+')');cg.addColorStop(.4,'rgba(210,140,255,'+(.8*pw).toFixed(2)+')');cg.addColorStop(1,'rgba(120,60,255,0)');g.fillStyle=cg;g.beginPath();g.arc(ax,ay,Bx.w*.35,0,7);g.fill();g.restore();
-    g.fillStyle='rgba(150,90,255,'+(.07*pw).toFixed(2)+')';g.fillRect(0,0,W,H);if(performance.now()-sh>200){sh=performance.now();try{v109Shake(6,140)}catch(x){}}});
+  await anim(2600,k=>{g.clearRect(0,0,W,H);const s=(performance.now()-t0)/1000,pw=Math.min(1,k*5)*(k>.85?(1-k)/.15:1),purple=s>1.5,c1=purple?'190,90,255':'90,160,255';g.save();g.globalCompositeOperation='lighter';
+    const N=48;for(let q=0;q<N;q++){const u0=q/N,u1=(q+1)/N,x0=ax+dir*u0*L,x1=ax+dir*u1*L,hw=(10+u1*L*.16)*(purple?1.2:1)*(1+Math.sin(s*30+q*.3)*.06)*pw;const lg=g.createLinearGradient(0,ay-hw,0,ay+hw);lg.addColorStop(0,'rgba('+c1+',0)');lg.addColorStop(.25,'rgba('+c1+',.7)');lg.addColorStop(.5,'rgba(255,255,255,.98)');lg.addColorStop(.75,'rgba('+c1+',.7)');lg.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=lg;g.fillRect(Math.min(x0,x1),ay-hw,Math.abs(x1-x0)+1,hw*2)}
+    for(let i=0;i<34;i++){const u=Math.random(),x=ax+dir*u*L,sp=(10+u*L*.16);g.fillStyle='rgba(255,255,255,'+(.6*pw*Math.random()).toFixed(2)+')';g.fillRect(x,ay+(Math.random()-.5)*sp*2,dir*(20+u*50),2)}
+    const cg=g.createRadialGradient(ax,ay,0,ax,ay,Bx.w*.3);cg.addColorStop(0,'rgba(255,255,255,'+pw.toFixed(2)+')');cg.addColorStop(.4,'rgba('+c1+','+(.8*pw).toFixed(2)+')');cg.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=cg;g.beginPath();g.arc(ax,ay,Bx.w*.3,0,7);g.fill();g.restore();
+    g.fillStyle='rgba('+c1+','+((.12+.08*Math.sin(s*20))*pw).toFixed(2)+')';g.fillRect(0,0,W,H);if(performance.now()-sh>200){sh=performance.now();try{v109Shake(6,140)}catch(x){}}});
   await anim(400,k=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,'+(.6*(1-k)).toFixed(2)+')';g.fillRect(0,0,W,H)});O.cv.remove()};
 
 /* ---------- 絶対温泉領域：背景を柑橘の浮かぶ大浴場に ---------- */
@@ -17287,9 +17287,10 @@ try{RUB.spirit=[600,'最大HP+600・防御力+14']}catch(e){}
 
 /* ---------- 脅威度：最大24（12をこえた分は左から赤い枠の星） ---------- */
 try{Object.entries({yg:13,yo:14,yl:15,ym:16,ysu:17,yi:18,yk:19,yc:20,yj:21,ye:22,yx:23,yf:24,ys:13}).forEach(([z,t])=>{if(ZI[z])ZI[z].t=t})}catch(e){}
-function v117Star(k,t,col,filledCol){const red=k<Math.max(0,t-12),on=k<Math.min(12,t);if(red)return'<span style="display:inline-block;border:1.5px solid #ff2a2a;border-radius:3px;line-height:1;padding:0 1px;margin:0 1px;color:'+(filledCol||col)+';box-shadow:0 0 4px rgba(255,40,40,.7)">★</span>';return'<span style="color:'+(on?(filledCol||col):'#5c7388')+'">'+(on?'★':'☆')+'</span>'}
+function v117RS(col,on){return'<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-0.12em;margin:0 .5px"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="'+col+'" stroke="#ff2a2a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/></svg>'}
+function v117Star(k,t,col){const red=k<Math.max(0,t-12),on=k<Math.min(12,t);if(red)return v117RS(col);return'<span style="color:'+(on?col:'#5c7388')+'">'+(on?'★':'☆')+'</span>'}
 function v117Stars(tt,col){let s='';for(let k=0;k<12;k++)s+=v117Star(k,tt,col);return s}
-function v117StarA(k,i){const red=k<Math.max(0,i.t-12),on=k<Math.min(12,i.t);return'<span style="opacity:0;display:inline-block;animation:stp .3s forwards;animation-delay:'+(.35+k*.16)+'s;color:'+(on?i.c:'#5c7388')+(red?';border:1.5px solid #ff2a2a;border-radius:3px;line-height:1;padding:0 1px;box-shadow:0 0 4px rgba(255,40,40,.7)':'')+'">'+(on?'★':'☆')+'</span>'}
+function v117StarA(k,i){const red=k<Math.max(0,i.t-12),on=k<Math.min(12,i.t);return'<span style="opacity:0;display:inline-block;animation:stp .3s forwards;animation-delay:'+(.35+k*.16)+'s;color:'+(on?i.c:'#5c7388')+'">'+(red?v117RS(i.c):(on?'★':'☆'))+'</span>'}
 
 /* ---------- ゲノム研究所：鍵を使ったメッセージと音 ---------- */
 var V117KEY=0;
