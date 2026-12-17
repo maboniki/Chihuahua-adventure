@@ -17412,6 +17412,58 @@ async function v117FlailFx(T){const O=ovl(),g=O.g,H=$('hero'),[hx,hy]=O.at(H);tr
 try{delete SKSFX.weaken;delete SKSFX.flail}catch(e){}
 
 /* すべての読み込みが終わった合図（これより前はセーブしない） */
+/* V114READY は v117e.js で立てる */
+
+/* ===================== 0.76f：Cosmic Ray の作りなおし・ミニキャラの攻撃の向き ===================== */
+/* ---------- ミニキャラの攻撃かどうか（Cosmic Ray と同じ判定） ---------- */
+function v117IsEnemyEl(x){try{return!!x&&(ens||[]).some(q=>!q.ally&&q.el&&(q.el===x||q.el.contains(x)))}catch(e){return false}}
+function v117AllyAtk(a,b){try{if(!a)return false;if(AL&&AL.el&&(AL.el===a||AL.el.contains(a)))return true;if(b&&v117IsEnemyEl(b)&&!v117IsEnemyEl(a)&&a!==$('hero'))return true}catch(e){}return false}
+/* 向きの逆転を防ぐ：ミニキャラが攻撃するあいだ、決め打ちの左右の動きを反転する（相手の位置から計算する動きはそのまま） */
+var V117AF=0,V117NOMIR=0;
+function v117MirKF(kf){const mir=s=>String(s).replace(/translateX\((-?[\d.]+)px\)/g,(m,v)=>'translateX('+(-v)+'px)').replace(/translate\((-?[\d.]+)px,/g,(m,v)=>'translate('+(-v)+'px,').replace(/rotate\((-?[\d.]+)deg\)/g,(m,v)=>'rotate('+(-v)+'deg)').replace(/skewX\((-?[\d.]+)deg\)/g,(m,v)=>'skewX('+(-v)+'deg)');
+  try{if(Array.isArray(kf))return kf.map(f=>f&&f.transform?Object.assign({},f,{transform:mir(f.transform)}):f);if(kf&&kf.transform)return Object.assign({},kf,{transform:Array.isArray(kf.transform)?kf.transform.map(mir):mir(kf.transform)})}catch(e){}return kf}
+function v117PatchAnim(el){if(!el||el._v117pa)return;el._v117pa=1;el.animate=function(kf,opt){if(!V117NOMIR)kf=v117MirKF(kf);return Element.prototype.animate.call(this,kf,opt)}}
+function v117UnpatchAnim(el){if(el&&el._v117pa){delete el.animate;delete el._v117pa}}
+{const l0=v109Lunge;v109Lunge=function(){V117NOMIR++;try{return l0.apply(this,arguments)}finally{V117NOMIR--}}}
+/* lunge は el.animate を使うので、上の反転で向きがそろう */
+function v117WrapFXA(){Object.keys(FXA).forEach(k=>{const f=FXA[k];if(typeof f!=='function'||f._v117w)return;const w=async function(a,b){if(!v117AllyAtk(a,b))return f.apply(this,arguments);const P=[a,b].concat(v117IsEnemyEl(b)?(ens||[]).filter(q=>!q.ally&&q.el).map(q=>q.el):[]);V117AF++;P.forEach(v117PatchAnim);try{return await f.apply(this,arguments)}finally{V117AF--;if(!V117AF)P.forEach(v117UnpatchAnim)}};w._v117w=1;w._v117o=f;FXA[k]=w})}
+
+/* ---------- 宇宙の背景：撃ち終わったらフェードアウトで元に戻す ---------- */
+v114SpaceOff=function(){try{if(V114SP===null)return;const b=$('btl'),cur=b.style.background;b.style.isolation='isolate';const o=document.createElement('div');o.style.cssText='position:absolute;inset:0;z-index:-1;pointer-events:none;background:'+cur;b.prepend(o);b.style.background=V114SP.bg;V114SP=null;o.animate([{opacity:1},{opacity:0}],{duration:1400,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>o.remove()}catch(e){}};
+
+/* ---------- Cosmic Ray：長いチャージ → 青い光線 → 紫になって一気に強くなる（ヒット音なし） ---------- */
+async function v117Cosmic(a,b){const O=ovl(),g=O.g,W=O.W,H=O.H,Bx=v117ImgBox(a),ax=Bx.x+Bx.w*.5,ay=Bx.y+Bx.h*.36,isA=v117AllyAtk(a,b),dir=isA?-1:1,e=(ens||[]).find(q=>q.el===a);
+  if(e)e.v117chg=1;try{sfx('v109suck')}catch(x){}
+  /* チャージ（1.6秒）：星と光が胸のコアへ吸いこまれ、輪が縮み、コアがふくらむ */
+  const ST=[];for(let i=0;i<90;i++){const an=Math.random()*6.283,d=.6+Math.random()*1.2;ST.push({an,d,s:.4+Math.random(),c:i%3})}
+  await anim(1600,k=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(20,0,40,'+(.25*k).toFixed(2)+')';g.fillRect(0,0,W,H);g.save();g.globalCompositeOperation='lighter';
+    ST.forEach(q=>{const u=1-((k*1.3*q.s+q.d)%1),r=u*Math.max(W,H)*.45,x=ax+Math.cos(q.an+k*2)*r,y=ay+Math.sin(q.an+k*2)*r*.7,col=q.c===0?'255,220,255':q.c===1?'170,200,255':'210,140,255';g.strokeStyle='rgba('+col+','+((1-u)*.9).toFixed(2)+')';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x+(ax-x)*.08,y+(ay-y)*.08);g.stroke()});
+    for(let r=0;r<3;r++){const u=((k*1.8+r/3)%1),R=Bx.w*(1.2-u*1.1);g.strokeStyle='rgba(200,140,255,'+(u*.7).toFixed(2)+')';g.lineWidth=2;g.beginPath();g.ellipse(ax,ay,R,R*.6,0,0,7);g.stroke()}
+    const bl=.5+.5*Math.sin(k*k*60),R=Bx.w*(.06+.16*k);const gr=g.createRadialGradient(ax,ay,0,ax,ay,R*3);gr.addColorStop(0,'rgba(255,240,255,'+(.6+.4*bl).toFixed(2)+')');gr.addColorStop(.3,'rgba(200,90,255,'+(.5+.4*bl).toFixed(2)+')');gr.addColorStop(1,'rgba(120,40,255,0)');g.fillStyle=gr;g.beginPath();g.arc(ax,ay,R*3,0,7);g.fill();g.restore();
+    if(k>.7){try{if(Math.random()<.15)v109Shake(3,80)}catch(x){}}});
+  if(e)e.v117chg=0;try{sfx('v109beam')}catch(x){}let sh=0,boom=0;const t0=performance.now(),endX=dir>0?W+40:-40,L=Math.abs(endX-ax);
+  const TG=isA?(ens||[]).filter(q=>!q.ally&&q.hp>0).map(q=>q.el):[$('hero')].concat(allyUp()?[AL.el]:[]);
+  /* 光線（3.4秒）：前半は青、後半は紫に変わって太く・重ねがけ */
+  await anim(3400,k=>{g.clearRect(0,0,W,H);const s=(performance.now()-t0)/1000,pw=Math.min(1,k*8)*(k>.93?(1-k)/.07:1),purple=s>1.4,pp=purple?Math.min(1,(s-1.4)/.35):0,c1=purple?'190,90,255':'90,160,255';
+    if(purple&&!boom){boom=1;try{sfx('explode');sfx('v109beam')}catch(x){}}
+    g.save();g.globalCompositeOperation='lighter';const N=52;
+    for(let q=0;q<N;q++){const u0=q/N,u1=(q+1)/N,x0=ax+dir*u0*L,x1=ax+dir*u1*L,hw=(10+u1*L*.16)*(1+pp*.35)*(1+Math.sin(s*30+q*.3)*.06)*pw;const lg=g.createLinearGradient(0,ay-hw,0,ay+hw);lg.addColorStop(0,'rgba('+c1+',0)');lg.addColorStop(.25,'rgba('+c1+',.7)');lg.addColorStop(.5,'rgba(255,255,255,.98)');lg.addColorStop(.75,'rgba('+c1+',.7)');lg.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=lg;g.fillRect(Math.min(x0,x1),ay-hw,Math.abs(x1-x0)+1,hw*2)}
+    if(purple){/* 外側をらせん状に回るエネルギー */for(let sp=0;sp<2;sp++){g.strokeStyle='rgba(230,170,255,'+(.55*pp*pw).toFixed(2)+')';g.lineWidth=2.4;g.beginPath();for(let q=0;q<=80;q++){const u=q/80,x=ax+dir*u*L,hw=(10+u*L*.16)*(1+pp*.35)*1.15,y=ay+Math.sin(u*28-s*18+sp*Math.PI)*hw;q?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+      /* 稲妻 */for(let z=0;z<3;z++){g.strokeStyle='rgba(255,235,255,'+(.8*pp*pw*Math.random()).toFixed(2)+')';g.lineWidth=1.6;g.beginPath();let x=ax,y=ay;g.moveTo(x,y);for(let q=0;q<14;q++){x+=dir*L/14;const hw=(10+Math.abs(x-ax)*.16)*1.3;y=ay+(Math.random()-.5)*hw*1.6;g.lineTo(x,y)}g.stroke()}
+      /* 光線にそって流れる衝撃の輪 */for(let r=0;r<5;r++){const u=((s*1.4+r/5)%1),x=ax+dir*u*L,hw=(10+u*L*.16)*(1+pp*.35);g.strokeStyle='rgba(240,200,255,'+((1-u)*.6*pp*pw).toFixed(2)+')';g.lineWidth=3;g.beginPath();g.ellipse(x,ay,hw*.18,hw*1.05,0,0,7);g.stroke()}}
+    for(let i=0;i<40;i++){const u=Math.random(),x=ax+dir*u*L,sp=(10+u*L*.16)*(1+pp*.35);g.fillStyle='rgba(255,255,255,'+(.6*pw*Math.random()).toFixed(2)+')';g.fillRect(x,ay+(Math.random()-.5)*sp*2,dir*(20+u*50),2)}
+    const CR=Bx.w*(.3+.25*pp)*(1+Math.sin(s*24)*.06);const cg=g.createRadialGradient(ax,ay,0,ax,ay,CR);cg.addColorStop(0,'rgba(255,255,255,'+pw.toFixed(2)+')');cg.addColorStop(.4,'rgba('+c1+','+(.85*pw).toFixed(2)+')');cg.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=cg;g.beginPath();g.arc(ax,ay,CR,0,7);g.fill();
+    if(purple){for(let i=0;i<10;i++){const an=i/10*6.283+s*2;g.strokeStyle='rgba(255,220,255,'+(.5*pp*pw).toFixed(2)+')';g.lineWidth=2;g.beginPath();g.moveTo(ax+Math.cos(an)*CR*.4,ay+Math.sin(an)*CR*.4);g.lineTo(ax+Math.cos(an)*CR*1.5,ay+Math.sin(an)*CR*1.5);g.stroke()}}
+    g.restore();g.fillStyle='rgba('+c1+','+((.12+.08*Math.sin(s*20)+.08*pp)*pw).toFixed(2)+')';g.fillRect(0,0,W,H);
+    if(performance.now()-sh>200){sh=performance.now();try{v109Shake(purple?9:6,140)}catch(x){}}
+    const hits=Math.min(200,Math.floor(Math.max(0,(k-.03)/.9)*200));TG.forEach(t=>{try{const[tx,ty]=O.at(t);for(let j=0;j<3;j++){g.fillStyle='rgba(255,255,255,.95)';g.fillRect(tx+(Math.random()-.5)*60,ty+(Math.random()-.5)*60,4,4)}g.font='bold 22px sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(30,0,60,.9)';g.fillStyle=hits>=200?'#ffe680':'#ffffff';g.strokeText(hits+' HIT',tx,ty-50);g.fillText(hits+' HIT',tx,ty-50)}catch(x){}})});
+  await anim(300,k=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,'+(.6*(1-k)).toFixed(2)+')';g.fillRect(0,0,W,H)});O.cv.remove()}
+FXA.v109cosmic=async function(a,b){try{v114SpaceOn()}catch(e){}const r=await v117Cosmic(a,b);try{if(V114SP)V114SP.fired=1}catch(e){}V117CR=1;return r};
+
+/* いちばん最後に、すべての演出をミニキャラの向き判定でつつむ */
+v117WrapFXA();
+
+/* すべての読み込みが終わった合図（これより前はセーブしない） */
 var V114READY=true;
 
 </script>
