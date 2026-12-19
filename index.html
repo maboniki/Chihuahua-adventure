@@ -19720,6 +19720,21 @@ const V123GC={x2:'rgba(255,70,50,.17)',slow:'rgba(70,140,255,.18)',rev:'rgba(190
 {const d0=drawBig;drawBig=function(gx,gy,ph){try{if(v121InDg()){const G0=V102D.dg,t=performance.now()/1000;(G0.rooms||[]).forEach(r=>{if(r.x+r.w<gx-1||r.x>gx+VW+1||r.y+r.h<gy-1||r.y>gy+VH+1)return;const c=V123GC[r.g];if(c){cx.fillStyle=c;cx.fillRect(r.x*T,r.y*T,r.w*T,r.h*T);cx.strokeStyle=c.replace(/[\d.]+\)$/,'.55)');cx.lineWidth=3;cx.strokeRect(r.x*T+2,r.y*T+2,r.w*T-4,r.h*T-4)}
   (r.v123b||[]).forEach(([x,y])=>{const X=x*T,Y=y*T;cx.fillStyle='#3a8a3a';cx.fillRect(X+2,Y+2,T-4,T-4);cx.fillStyle='#5ac85a';for(let i=0;i<3;i++)cx.fillRect(X+3,Y+4+i*9,T-6,6);cx.fillStyle='rgba(30,60,20,.6)';cx.fillRect(X+5,Y+6,2,2);cx.fillRect(X+T-7,Y+6,2,2);if(performance.now()<V123RV){cx.strokeStyle='rgba(160,255,160,'+(.5+.4*Math.sin(t*8)).toFixed(2)+')';cx.lineWidth=2;cx.strokeRect(X+1,Y+1,T-2,T-2)}})})}}catch(e){}return d0.apply(this,arguments)}}
 
+/* ===================== 0.82 追加：ダンジョンのエリート ===================== */
+/* 昼でもダンジョン内のエリートは隠さない */
+{const h0=v109Hid;v109Hid=function(e){try{if(e&&(e.v121dg||e.v121guard))return false;if(v121InDg())return false}catch(x){}return h0.apply(this,arguments)}}
+/* 通常の魔物の候補からエリート扱いの魔物をのぞく */
+{const p0=v121Pools;v121Pools=function(){const P=p0.apply(this,arguments);if(!P.v123){P.N=P.N.filter(i=>{const o=(FOES[i]&&FOES[i][6])||{};return!(o.elite||o.boss||ECL[i]==='e'||ECL[i]==='b')});P.v123=1}return P}}
+/* エリート・ボスはエリート部屋／ボス部屋の中だけ */
+function v123DgClean(){try{const G0=V102D.dg;if(!G0||!G0.rooms||!Array.isArray(EN))return;const inDg=e=>e.x>=G0.x0&&e.x<=G0.x1&&e.y>=G0.y0&&e.y<=G0.y1;const far=G0.v121far;
+  const strong=e=>{const f=FOES[e.i]||[],o=f[6]||{};return e.elite||e.boss2||o.elite||o.boss||ECL[e.i]==='e'||ECL[e.i]==='b'};let ch=false;
+  EN=EN.filter(e=>{if(!inDg(e))return true;if(!e.v121dg){ch=true;return false}if(e.v121guard)return true;if(strong(e)){ch=true;return false}return true});
+  const g=V121D.guard;if(g&&g.alive&&far&&!(g.x>=far.x&&g.x<far.x+far.w&&g.y>=far.y&&g.y<far.y+far.h)){g.x=far.cx-(g.boss2?1:0);g.y=far.cy-(g.boss2?1:0);ch=true}
+  if(ch){G0.v123snap=EN.filter(e=>e.v121dg);try{V71CH.clear()}catch(x){}}}catch(x){}}
+{const p0=v109PutAll;v109PutAll=function(){const r=p0.apply(this,arguments);if(v121InDg())v123DgClean();return r}}
+{const g0=v102GenFloor;v102GenFloor=function(){const r=g0.apply(this,arguments);v123DgClean();return r}}
+setInterval(()=>{if(!busy&&v121InDg())v123DgClean()},700);
+
 var V114READY=true;
 
 </script>
