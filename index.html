@@ -2086,7 +2086,7 @@ function ringSVG(r){let band,gem,two=false;if(r.k==='u'){band=['#ffe9a0','#8a6a1
   if(two)s+=gm(24,gem)+gm(40,gem);else if(gem)s+=gm(32,gem);
   if(r.k==='u'){const sym={greed:"<text x='32' y='25' font-size='10' text-anchor='middle' fill='#fff'>G</text>",sage:"<path d='M28 18 h8 M32 14 v8' stroke='#fff' stroke-width='2'/>",trav:"<path d='M32 14 l2 5 l-2 5 l-2 -5Z' fill='#fff'/>",strong:"<path d='M28 15 l8 8 M36 15 l-8 8' stroke='#fff' stroke-width='2'/>",guard:"<path d='M28 15 h8 v4 q0 4 -4 6 q-4 -2 -4 -6Z' fill='#fff'/>",thrift:"<circle cx='32' cy='19' r='3.5' fill='none' stroke='#fff' stroke-width='1.6'/>"}[r.t];s+=sym}
   if(r.au)s+="<path d='M8 12 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5Z M54 46 l1.2 3 l3 1.2 l-3 1.2 l-1.2 3 l-1.2 -3 l-3 -1.2 l3 -1.2Z' fill='#fff7c0'/>";return svgU(s)}
-const icoW=v=>ICO['w'+(v/100|0)]||(ICO['w'+(v/100|0)]=weapSVG(v/100|0)),icoA=v=>{const k='a'+itS(v)+'_'+itT(v)+(v>=1e7?'m':'');return ICO[k]||(ICO[k]=(v>=1e7?v121Aura(armSVG(itS(v),itT(v))):armSVG(itS(v),itT(v))))},icoR=r=>ICO['r'+r.id]||(ICO['r'+r.id]=ringSVG(r));
+const icoW=v=>ICO['w'+(v/100|0)]||(ICO['w'+(v/100|0)]=weapSVG(v/100|0)),icoA=v=>{if(typeof v125IcoA==='function'){const q=v125IcoA(v);if(q)return q}const k='a'+itS(v)+'_'+itT(v)+(v>=1e7?'m':'');return ICO[k]||(ICO[k]=(v>=1e7?v121Aura(armSVG(itS(v),itT(v))):armSVG(itS(v),itT(v))))},icoR=r=>ICO['r'+r.id]||(ICO['r'+r.id]=ringSVG(r));
 /* --- リング --- */
 const RFX={atk:'攻撃力アップ',def:'防御力アップ',hp:'体力アップ',rpoi:'毒耐性',rfire:'火耐性',rthun:'雷耐性',rwat:'水耐性',rice:'氷耐性',rphys:'物理耐性',mp:'最大MPアップ',mpreg:'MP回復速度アップ',phys:'物理攻撃力アップ',apoi:'毒攻撃力アップ',afire:'火属性攻撃力アップ',athun:'雷属性攻撃力アップ',awat:'水属性攻撃力アップ',aice:'氷属性攻撃力アップ',mpcut:'消費MP減少'};
 const RNK=Object.keys(RFX);
@@ -8815,8 +8815,8 @@ async function v65DivFx(t,holy){const O=ovl(),g=O.g,W=O.W,H=O.H,[x,y]=O.at(t.el)
   O.cv.remove();try{burst(t.el,holy?'#fff6c0':'#ffb060',30);ring(t.el,holy?'#ffffff':'#ff8a3a');quake()}catch(e){}}
 async function castDivine(){const s=SKP.divine,H=$('hero');let t=(typeof en!=='undefined'&&en&&en.hp>0)?en:alive()[0];if(!t)return;LASTK='divine';showSB(s.n,'#fff6c0');try{lunge(H,-20,-12)}catch(x){}
   if(v65IsIgn(t)){await v65DivFx(t,true);pop(t.el,'効かない','#ddd');note(G(t.n+'には「'+s.n+'」が効かない！'));await sleep(500);return}
-  const holy=v65DivHoly(t),s2=Object.assign({},s,{el:holy?'holy':'fire'});let[d,tag]=magDmg(t,s2,'divine');if(holy)d=Math.round(d*1.55);const cr=Math.random()<critP(0,false);if(cr)d=Math.round(d*(1.55+R('critm')));
-  await v65DivFx(t,holy);t.hp-=d;hit(t.el);pop(t.el,(cr?'会心 ':'')+'-'+d,holy?'#fff6c0':'#ffb060');note((cr?'会心の一撃！ ':'')+s.n+'！ '+t.n+'に'+(holy?'〔聖属性〕':'〔炎属性〕')+d+'のダメージ！'+(holy?'（聖なる裁き 1.55倍）':'')+tag);bar();await sleep(500);try{hydraChk(t)}catch(x){}if(t.hp<=0)await kill(t);try{await checkSummon()}catch(x){}await sleep(200)}
+  const holy=v65DivHoly(t),s2=Object.assign({},s,{el:holy?'holy':'fire'});let[d,tag]=magDmg(t,s2,'divine');if(holy)d=Math.round(d*1.2);const cr=Math.random()<critP(0,false);if(cr)d=Math.round(d*(1.55+R('critm')));
+  await v65DivFx(t,holy);t.hp-=d;hit(t.el);pop(t.el,(cr?'会心 ':'')+'-'+d,holy?'#fff6c0':'#ffb060');note((cr?'会心の一撃！ ':'')+s.n+'！ '+t.n+'に'+(holy?'〔聖属性〕':'〔炎属性〕')+d+'のダメージ！'+(holy?'（聖なる裁き 1.2倍）':'')+tag);bar();await sleep(500);try{hydraChk(t)}catch(x){}if(t.hp<=0)await kill(t);try{await checkSummon()}catch(x){}await sleep(200)}
 {const a0=attack;attack=async function(k){if(k==='divine')return castDivine();return a0.apply(this,arguments)}}
 
 /* ---------- 建物の看板・人の名札の書体（0.44）：どの端末でも同じ Web フォントに。地底・地獄は荒々しい書体 ---------- */
@@ -12668,7 +12668,7 @@ async function v100ArrowFx(TT){const O=ovl(),g=O.g,W=O.W,H=O.H,P=TT.map(t=>O.at(
   await anim(600,k=>{g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';P.forEach(([x,y])=>{const w=40*(1-k)+8;const lg=g.createLinearGradient(x-w,0,x+w,0);lg.addColorStop(0,'rgba(255,240,180,0)');lg.addColorStop(.5,'rgba(255,255,240,'+(1-k).toFixed(2)+')');lg.addColorStop(1,'rgba(255,240,180,0)');g.fillStyle=lg;g.fillRect(x-w,0,w*2,y+30)});g.globalCompositeOperation='source-over'});O.cv.remove()}
 async function v100CastArrow(){const s=SKP.v100arrow,H=$('hero'),TT=alive();if(!TT.length)return;LASTK='v100arrow';showSB(s.n,'#fff6c0');try{lunge(H,-20,-12)}catch(x){}
   await v100ArrowFx(TT);const base=Object.assign({},SKP.pale,{el:'holy',n:s.n});
-  for(const t of TT){if(t.hp<=0)continue;const holy=v65DivHoly(t);let[d,tag]=magDmg(t,base,'pale');if(holy)d=Math.round(d*1.4);const cr=Math.random()<critP(0,false);if(cr)d=Math.round(d*(1.55+R('critm')));t.hp-=d;hit(t.el);pop(t.el,(cr?'会心 ':'')+'-'+d,'#fff6c0');note((cr?'会心の一撃！ ':'')+s.n+'！ '+t.n+'に〔聖属性〕'+d+'のダメージ！'+(holy?'（聖なる裁き 1.4倍）':'')+tag);try{burst(t.el,'#fff6c0',24);ring(t.el,'#ffffff')}catch(x){}await sleep(260)}
+  for(const t of TT){if(t.hp<=0)continue;const holy=v65DivHoly(t);let[d,tag]=magDmg(t,base,'pale');if(holy)d=Math.round(d*1.2);const cr=Math.random()<critP(0,false);if(cr)d=Math.round(d*(1.55+R('critm')));t.hp-=d;hit(t.el);pop(t.el,(cr?'会心 ':'')+'-'+d,'#fff6c0');note((cr?'会心の一撃！ ':'')+s.n+'！ '+t.n+'に〔聖属性〕'+d+'のダメージ！'+(holy?'（聖なる裁き 1.2倍）':'')+tag);try{burst(t.el,'#fff6c0',24);ring(t.el,'#ffffff')}catch(x){}await sleep(260)}
   bar();for(const t of TT){if(t.hp<=0){try{hydraChk(t)}catch(x){}await kill(t)}}try{await checkSummon()}catch(x){}await sleep(200)}
 {const a0=attack;attack=async function(k){if(k==='v100arrow')return v100CastArrow();return a0.apply(this,arguments)}}
 
@@ -15296,8 +15296,9 @@ FXA.v109core=async(a)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,[ax,ay]=O.at(a);try{sfx(
   try{a.getAnimations().forEach(q=>q.cancel())}catch(e){}try{sfx('royal')}catch(e){}await anim(500,k=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,'+(1-k).toFixed(2)+')';g.fillRect(0,0,W,H)});O.cv.remove()};
 function v109Space(mode){try{const ar=$('arena');if(!mode){if(ar._v109bg!==undefined){ar.style.background=ar._v109bg;delete ar._v109bg}return}if(ar._v109bg===undefined)ar._v109bg=ar.style.background;ar.style.background=mode==='galaxy'?'radial-gradient(ellipse at 30% 40%,rgba(255,200,255,.55),transparent 40%),radial-gradient(ellipse at 70% 60%,rgba(120,180,255,.5),transparent 45%),conic-gradient(from 30deg at 45% 50%,#1a0a3a,#4a1a6a,#0a1a4a,#2a0a4a,#1a0a3a),#05010f':'radial-gradient(circle at 20% 30%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 20%,#fff 1px,transparent 2px),radial-gradient(circle at 40% 70%,#cfe 1px,transparent 2px),radial-gradient(circle at 85% 80%,#fff 1px,transparent 2px),linear-gradient(#02010a,#0a0624)';ar.style.backgroundSize=mode==='galaxy'?'':'120px 90px,160px 130px,90px 110px,140px 120px,100% 100%'}catch(e){}}
 FXA.v109gather=async(a)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,[ax,ay]=O.at(a);v109Space('space');try{sfx('v109suck')}catch(e){}await anim(2600,k=>{g.clearRect(0,0,W,H);for(let i=0;i<160;i++){const u=1-((k*1.2+i/160)%1),an=i*2.39+k;const c=i%4===0?'255,200,255':i%4===1?'160,200,255':i%4===2?'255,255,255':'200,160,255';g.fillStyle='rgba('+c+','+(.9*(1-u)).toFixed(2)+')';g.beginPath();g.arc(ax+Math.cos(an)*u*W*.8,ay+Math.sin(an)*u*H*.7,1+3*(1-u),0,7);g.fill()}for(let j=0;j<5;j++){const u=1-((k+j/5)%1);g.fillStyle='rgba(180,120,255,'+(.15*(1-u)).toFixed(2)+')';g.beginPath();g.ellipse(ax+Math.cos(j*1.3)*u*300,ay+Math.sin(j*2.1)*u*200,60*u+10,30*u+6,j,0,7);g.fill()}const rg=g.createRadialGradient(ax,ay,2,ax,ay,30+k*40);rg.addColorStop(0,'rgba(220,240,255,.95)');rg.addColorStop(1,'rgba(80,120,255,0)');g.fillStyle=rg;g.beginPath();g.arc(ax,ay,30+k*40,0,7);g.fill()});v109Space('galaxy');O.cv.remove()};
-FXA.v109cosmic=async(a,b)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,[ax,ay]=O.at(a);try{sfx('v109beam')}catch(e){}const t0=performance.now();let sh=0;
-  await anim(5000,k=>{g.clearRect(0,0,W,H);const s=(performance.now()-t0)/1000,purple=s>3,w=(purple?140:80)*(1+Math.sin(s*30)*.08)*Math.min(1,k*8);g.save();g.globalCompositeOperation='lighter';const c1=purple?'190,90,255':'90,160,255';const lg=g.createLinearGradient(0,ay-w,0,ay+w);lg.addColorStop(0,'rgba('+c1+',0)');lg.addColorStop(.25,'rgba('+c1+',.7)');lg.addColorStop(.5,'rgba(255,255,255,.98)');lg.addColorStop(.75,'rgba('+c1+',.7)');lg.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=lg;g.fillRect(ax,ay-w,W-ax+20,w*2);for(let i=0;i<40;i++){const u=Math.random();g.fillStyle='rgba(255,255,255,'+(.7*u).toFixed(2)+')';g.fillRect(ax+Math.random()*(W-ax),ay+(Math.random()-.5)*w*2,30+u*60,2)}g.restore();g.fillStyle='rgba('+c1+','+(.12+.08*Math.sin(s*20)).toFixed(2)+')';g.fillRect(0,0,W,H);if(performance.now()-sh>110){sh=performance.now();v109Shake(purple?40:22,120)}});
+function v109Muzzle(O,el){try{const im=el.querySelector&&el.querySelector('img');if(im){const r=im.getBoundingClientRect();if(r.width>4){const src=im.getAttribute('src')||'';const F=FOES.find(f=>f[0]==='Earth Seeker origin');const fl=/scaleX\(-1\)/.test(im.style.transform||'')||/matrix\(-1/.test(getComputedStyle(im).transform||'');if(F&&src===F[1])return[r.left+r.width*(fl?.37:.63),r.top+r.height*.05];return[r.left+r.width*(fl?.2:.8),r.top+r.height*.4]}}}catch(e){}return O.at(el)}
+FXA.v109cosmic=async(a,b)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,[ax,ay]=v109Muzzle(O,a);let ang=0;try{const r=a.getBoundingClientRect();ang=(r.left+r.width/2>innerWidth*.5)?Math.PI:0;if(b&&b.getBoundingClientRect){const[bx,by]=O.at(b);ang=Math.atan2(by-ay,bx-ax)}}catch(e){}const L=Math.hypot(W,H)*1.3;try{sfx('v109beam')}catch(e){}const t0=performance.now();let sh=0;
+  await anim(5000,k=>{g.clearRect(0,0,W,H);const s=(performance.now()-t0)/1000,purple=s>3,w=(purple?140:80)*(1+Math.sin(s*30)*.08)*Math.min(1,k*8);g.save();g.globalCompositeOperation='lighter';const c1=purple?'190,90,255':'90,160,255';const lg=g.createLinearGradient(0,ay-w,0,ay+w);lg.addColorStop(0,'rgba('+c1+',0)');lg.addColorStop(.25,'rgba('+c1+',.7)');lg.addColorStop(.5,'rgba(255,255,255,.98)');lg.addColorStop(.75,'rgba('+c1+',.7)');lg.addColorStop(1,'rgba('+c1+',0)');g.translate(ax,ay);g.rotate(ang);const lg2=g.createLinearGradient(0,-w,0,w);lg2.addColorStop(0,'rgba('+c1+',0)');lg2.addColorStop(.25,'rgba('+c1+',.7)');lg2.addColorStop(.5,'rgba(255,255,255,.98)');lg2.addColorStop(.75,'rgba('+c1+',.7)');lg2.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=lg2;g.fillRect(0,-w,L,w*2);const mg=g.createRadialGradient(0,0,2,0,0,w*1.1);mg.addColorStop(0,'rgba(255,255,255,.95)');mg.addColorStop(1,'rgba('+c1+',0)');g.fillStyle=mg;g.beginPath();g.arc(0,0,w*1.1,0,7);g.fill();for(let i=0;i<40;i++){const u=Math.random();g.fillStyle='rgba(255,255,255,'+(.7*u).toFixed(2)+')';g.fillRect(Math.random()*L,(Math.random()-.5)*w*2,30+u*60,2)}g.restore();g.fillStyle='rgba('+c1+','+(.12+.08*Math.sin(s*20)).toFixed(2)+')';g.fillRect(0,0,W,H);if(performance.now()-sh>110){sh=performance.now();v109Shake(purple?40:22,120)}});
   await anim(500,k=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,'+(1-k).toFixed(2)+')';g.fillRect(0,0,W,H)});v109Space('galaxy');O.cv.remove()};
 FXA.v109kingroar=async(a)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,[ax,ay]=O.at(a);try{sfx('v109roar')}catch(e){}v109Shake(26,1400);await anim(1500,k=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(60,0,0,'+(.3*Math.sin(k*Math.PI)).toFixed(2)+')';g.fillRect(0,0,W,H);for(let i=0;i<5;i++){const u=(k*1.8+i*.2)%1;g.strokeStyle='rgba(255,90,40,'+(1-u).toFixed(2)+')';g.lineWidth=10*(1-u)+2;g.beginPath();g.arc(ax,ay,20+u*Math.max(W,H)*.6,0,7);g.stroke()}v109Cracks(g,ax,ay+80,260,Math.min(1,k*1.5))});O.cv.remove()};
 FXA.v109smoke=async(a)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,[ax,ay]=O.at(a);try{sfx('v109roar')}catch(e){}v109Shake(18,1000);await anim(1600,k=>{g.clearRect(0,0,W,H);for(let i=0;i<50;i++){const u=(k*1.4+i/50)%1;g.fillStyle='rgba(220,210,50,'+(.45*(1-u)).toFixed(2)+')';g.beginPath();g.arc(ax+Math.sin(i*2.1)*80*u,ay+40-u*200,14+u*30,0,7);g.fill()}});O.cv.remove()};
@@ -18273,7 +18274,7 @@ var V119GH=null;
   const r=await k0.apply(this,arguments);
   try{if(snap){Object.keys(p).forEach(k=>{if(/^v1\d\d[a-z]*d$/.test(k)&&p[k]!==snap[k]){if(snap[k]===undefined)delete p[k];else p[k]=snap[k]}})}
     if(e&&!e.ally&&!e._v119s&&e.hp<=0&&!gh){e._v119s=1;const z=e.z||EZ[e.i]||'';const boss=v118Boss(e)||isBossE(e);if(V119UZ.test(z)||(boss&&BOSSZ&&V119UZ.test(BOSSZ[e.i]||''))){let n=0;if(boss)n=3+Math.floor(Math.random()*3);else if(v119IsElite(e))n=Math.random()<.5?1:0;
-      if(n>0){p.v119sh=v119Sh()+n;note(G('<b style="color:#9ae4ff">空色の「シャード」を'+n+'個手に入れた！（'+p.v119sh+'個）</b>'));v119ShHud(true);save(1)}}}}catch(x){console.warn('v119 shard',x)}return r}}
+      if(n>0){p.v119sh=v119Sh()+n;note(G('<b style="color:#9ae4ff">「空色のシャード」を'+n+'個手に入れた！（'+p.v119sh+'個）</b>'));v119ShHud(true);save(1)}}}}catch(x){console.warn('v119 shard',x)}return r}}
 
 /* ---------- 大山脈の山頂：召喚フィールド ---------- */
 var V119SF=null;
@@ -19163,7 +19164,7 @@ try{GUIDE.push(['アップデート0.80の内容',['【修正】廃病院の壁�
   '【地下道】廃病院1Fのマンホールから地下道へ。ビヘッドリザードは5マス以内に近づくと飛びかかってくる。','【刑務所】地下・1階・2階があり、各階のエリート以外の魔物をすべて倒すと上の階へ進める。地下にはキャンプがある。1階の牢屋の前で挑発すると、暴動を起こした囚人と戦える。','【鬼看守の柴次郎】2階の警察長の部屋にいる。倒すと「鬼教官のショットガン」がもらえ、30%で「教官のリング」を落とす。正面入口も開く。',
   '【時計】高級時計店に「追跡の時計」「富豪の時計」（各200,000G）を追加。','【ミニマップ】右上の虫めがねをタップすると拡大・縮小できる。','【戦闘】左上にターン数を表示。敵の通常攻撃のダメージのぶれをなくした（防御は効く）。']])}catch(e){}
 
-/* ===================== 0.80（パッチノート0.57）その4：ダンジョン・魔化装備・装飾品 ===================== */
+/* ===================== 0.80（パッチノート0.57）その4：ダンジョン・魔化装備・イヤリング ===================== */
 var V121D={seal:[],eyes:[],guard:null,eyeT:0,spk:0,pend:null,BF:{}};
 const V121DT={seal:'ꈹ',rec:'ꈺ',spike:'ꈻ',fall:'ꈼ'};
 try{V102Z[V121DT.seal]='yn';V102Z[V121DT.rec]='yn';V102Z[V121DT.spike]='yn';V102Z[V121DT.fall]='yn';Object.assign(ZX,V102Z);const gc=V103GC['ꃴ']||[[78,72,84],[98,90,104]];[V121DT.seal,V121DT.rec,V121DT.spike,V121DT.fall].forEach(c=>{V103GC[c]=gc;V102GC[c]=gc;NP[c]=NP['ꃴ']||['#4e4854','#625a68']})}catch(e){}
@@ -19218,7 +19219,7 @@ var V121LT=null;setInterval(()=>{try{if(!v121InDg()||busy)return;const c=MAP[p.y
   if(c===V121DT.spike){const d=80+n*25;p.hp=Math.max(1,p.hp-d);hud();try{sfx('prick')}catch(e){}try{$('cv').animate([{filter:'none'},{filter:'brightness(1.5) sepia(1) hue-rotate(-40deg) saturate(4)'},{filter:'none'}],{duration:400})}catch(e){}say('トゲの床だ！ '+d+'のダメージ！')}
   if(c===V121DT.fall){busy=true;try{sfx('whoosh')}catch(e){}say('床が崩れた……！');setTimeout(()=>{v102Fade('#000',()=>{const m=n+1;v102GenFloor(m);p.v102dfl=m;const far=V102D.dg.v121far;let pt=[V102D.dg.start[0],V102D.dg.start[1]];if(far){for(let y=far.y;y<far.y+far.h;y++)for(let x=far.x;x<far.x+far.w;x++){const q=MAP[y][x];if((q==='ꃴ'||q==='ꅰ')&&!EN.some(e=>e.alive&&(e.x===x||e.x+1===x)&&(e.y===y||e.y+1===y))){pt=[x,y];break}}}v102Put(pt[0],pt[1]);busy=false;draw();save(1)},'地下'+(n+1)+'層の'+(((n+1)%5===0)?'ボス':'エリート')+'の部屋に落ちてしまった！')},500)}}catch(e){}},120);
 setInterval(()=>{try{if(!v121InDg()||busy||!V121D.eyes.length){V121D.eyeT=0;return}const E=V121D.eyes.find(q=>p.x>=q.r.x&&p.x<q.r.x+q.r.w&&p.y>=q.r.y&&p.y<q.r.y+q.r.h);if(!E){V121D.eyeT=0;return}V121D.eyeT+=.25;
-  if(V121D.eyeT>=8){V121D.eyeT=0;const rs=V102D.dg.rooms.filter(r=>r!==E.r&&r!==V102D.dg.v121far);const r=rs[Math.floor(Math.random()*rs.length)];if(!r)return;busy=true;try{sfx('v73aura')}catch(e){}v102Fade('#2a0a3a',()=>{let pt=[r.cx,r.cy+1];for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++){const q=MAP[y][x];if((q==='ꃴ'||q==='ꅰ')&&!EN.some(e=>e.alive&&e.x===x&&e.y===y)){pt=[x,y];y=1e9;break}}v102Put(pt[0],pt[1]);busy=false;draw()},'呪いの目に見つめられて……別の部屋に飛ばされた！')}}catch(e){}},250);
+  if(V121D.eyeT>=4){V121D.eyeT=0;const rs=V102D.dg.rooms.filter(r=>r!==E.r&&r!==V102D.dg.v121far);const r=rs[Math.floor(Math.random()*rs.length)];if(!r)return;busy=true;try{sfx('v73aura')}catch(e){}v102Fade('#2a0a3a',()=>{let pt=[r.cx,r.cy+1];for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++){const q=MAP[y][x];if((q==='ꃴ'||q==='ꅰ')&&!EN.some(e=>e.alive&&e.x===x&&e.y===y)){pt=[x,y];y=1e9;break}}v102Put(pt[0],pt[1]);busy=false;draw()},'呪いの目に見つめられて……別の部屋に飛ばされた！')}}catch(e){}},250);
 
 /* ---------- 移動：記録・宝箱・階段・逆さまの部屋 ---------- */
 {const m0=move;move=function(dx,dy){try{if(!busy&&p&&v121InDg()){const G0=V102D.dg,nx=p.x+dx,ny=p.y+dy,c=MAP[ny]&&MAP[ny][nx];const once=f=>{if(pLock)return;pLock=true;setTimeout(()=>pLock=false,500);f()};
@@ -19243,7 +19244,7 @@ function v121Reward(tier,big){const L=[],m=big?2:1,ench=()=>Math.random()<.1;con
   if(tier>=1){const k=5*m;p.v119sh=(p.v119sh||0)+k;L.push('欠片×'+k);try{v119ShHud(1)}catch(e){}}
   if(tier>=2)L.push(v121GiveFood(3*m));if(tier>=3)L.push(v121GiveMat(4*m));if(tier>=4)for(let i=0;i<m;i++)L.push(v121GiveRing(ench()));
   if(tier>=5){for(let i=0;i<m;i++){L.push(v121GiveWeapon(ench()));L.push(v121GiveArmor(ench()))}}
-  if(tier>=6||big){for(let i=0;i<m;i++){const j=v121MkJewel(ench()||big&&Math.random()<.3);v121Jw().push(j);L.push('装飾品「'+v121JName(j)+'」')}}
+  if(tier>=6||big){for(let i=0;i<m;i++){const j=v121MkJewel(ench()||big&&Math.random()<.3);v121Jw().push(j);L.push('イヤリング「'+v121JName(j)+'」')}}
   hud();save(1);return L.filter(Boolean)}
 function v121Chest(x,y){const G0=V102D.dg,k=y*W0+x;if(G0.v121open.has(k)){say('宝箱はもう空っぽだ。');return}const last=G0.fl>=30&&!G0.down&&G0.v123vault&&x===G0.v123vault[0]&&y===G0.v123vault[1];
   if(last){if(V121D.guard&&V121D.guard.alive){say('宝物庫の扉は、ボスを倒さなければ開かない。');return}G0.v121open.add(k);busy=true;try{sfx('royal')}catch(e){}const L=v121Reward(6,true);p.v121rec=0;p.flags=p.flags||{};p.flags.v121dc=(p.flags.v121dc||0)+1;save(1);
@@ -19277,7 +19278,7 @@ try{const a0=allyAct;allyAct=async function(){try{if(V121D.BF.g==='slow'&&allyUp
   /* 宝物部屋は白く明るい */(G0.rooms||[]).forEach(q=>{if(q.t!=='treasure')return;cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle='rgba(255,250,235,.22)';cx.fillRect(q.x*T,q.y*T,q.w*T,q.h*T);cx.restore();cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(q.x*T,q.y*T,q.w*T,q.h*T);for(let i=0;i<6;i++){const a=t*.6+i;cx.fillStyle='rgba(255,255,220,'+(.4+.3*Math.sin(t*3+i)).toFixed(2)+')';cx.beginPath();cx.arc((q.x+q.w/2)*T+Math.cos(a)*q.w*T*.35,(q.y+q.h/2)*T+Math.sin(a*1.3)*q.h*T*.35,2,0,7);cx.fill()}});
   /* ボス・エリートの部屋：赤い床 */const far=G0.v121far;if(far&&V121D.guard&&V121D.guard.alive){cx.fillStyle='rgba(160,20,30,'+(.1+.05*Math.sin(t*2)).toFixed(3)+')';cx.fillRect(far.x*T,far.y*T,far.w*T,far.h*T);}
   /* 呪いの目 */V121D.eyes.forEach(E=>{const X=E.x*T+16,Y=E.y*T+16;const open=V121D.eyeT>0&&p.x>=E.r.x&&p.x<E.r.x+E.r.w&&p.y>=E.r.y&&p.y<E.r.y+E.r.h;cx.fillStyle='#2a0a1a';cx.beginPath();cx.ellipse(X,Y,14,9,0,0,7);cx.fill();cx.fillStyle=open?'#ffe8e8':'#8a6a7a';cx.beginPath();cx.ellipse(X,Y,11,open?7:2,0,0,7);cx.fill();if(open){const a=Math.atan2(ry-E.y,rx-E.x);cx.fillStyle='#c01020';cx.beginPath();cx.arc(X+Math.cos(a)*4,Y+Math.sin(a)*2.6,4.4,0,7);cx.fill();cx.fillStyle='#000';cx.beginPath();cx.arc(X+Math.cos(a)*4,Y+Math.sin(a)*2.6,2,0,7);cx.fill();
-      const k=V121D.eyeT/8;cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(rx*T-14,ry*T-22,60,6);cx.fillStyle='#ff3a5a';cx.fillRect(rx*T-14,ry*T-22,60*k,6);cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle='rgba(255,30,60,'+(k*.25).toFixed(2)+')';cx.fillRect(gx*T,gy*T,VW*T,VH*T);cx.restore()}});
+      const k=V121D.eyeT/4;cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(rx*T-14,ry*T-22,60,6);cx.fillStyle='#ff3a5a';cx.fillRect(rx*T-14,ry*T-22,60*k,6);cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle='rgba(255,30,60,'+(k*.25).toFixed(2)+')';cx.fillRect(gx*T,gy*T,VW*T,VH*T);cx.restore()}});
   /* 階層の表示 */cx.font='bold 12px sans-serif';const lab=(G0.v121rf?'宝物の階　':'')+((p.v121rec||0)>1?'記録：地下'+p.v121rec+'層':'');if(!lab)return r;const w=cx.measureText(lab).width+14;cx.fillStyle='rgba(10,8,20,.75)';cx.fillRect(gx*T+8,gy*T+44,w,18);cx.fillStyle='#e8e0ff';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(lab,gx*T+15,gy*T+53)}catch(e){}return r}}
 
 /* ---------- 魔化装備：属性攻撃力・属性防御力＋10% ---------- */
@@ -19297,15 +19298,15 @@ setTimeout(()=>{try{if(p&&p.v121me){Object.keys(p.v121me.w||{}).forEach(i=>delet
 {const u0=RU;RU=function(k){let v=u0.apply(this,arguments);try{const r=ringEq();if(r&&r.v121m&&r.k==='u'&&r.t===k&&typeof v==='number')v=k==='trav'?(v||1)*1.25:v*1.25}catch(x){}return v}}
 {const s0=ringSVG;ringSVG=function(r){try{if(r&&r.v121m){const s=s0.call(this,Object.assign({},r,{au:true}));return String(s).split('#ffe070').join('#3a9aff')}}catch(e){}return s0.apply(this,arguments)}}
 /* 追撃：攻撃したターンの終わりに250 */
-{const a0=attack;attack=async function(k){const r=await a0.apply(this,arguments);try{const J=v121JEq();if(J&&J.x==='tsui'&&$('btl').classList.contains('on')&&p.hp>0){const L=(ens||[]).filter(e=>!e.ally&&e.hp>0);if(L.length){const t=L[Math.floor(Math.random()*L.length)];let d=250;try{d=eMod(t,d,true,null)}catch(x){}d=Math.max(0,Math.round(d));t.hp-=d;try{pop(t.el,'追撃 -'+d,'#9ad8ff');hit(t.el)}catch(x){}note(G('装飾品の追撃！ '+t.n+'に'+d+'のダメージ！'));bar();if(t.hp<=0)await kill(t)}}}catch(x){}return r}}
-/* ---------- 装飾品の画面（バッグの上に） ---------- */
-function v121JewelUI(){busy=true;$('bph').textContent='装飾品';const L=$('bplist');L.innerHTML='';const n=document.createElement('p');n.style.cssText='font-size:12px;color:#8fb0c0;margin:4px 0';n.textContent='装飾品はリングとは別に1つ装備できる。リングと同じ効果に加えて、特別な効果が1つつく。（ダンジョンのボス・宝物庫で手に入る）';L.append(n);
-  const J=v121Jw();if(!J.length){const e=document.createElement('p');e.style.opacity='.7';e.textContent='まだ装飾品を持っていない。';L.append(e)}
+{const a0=attack;attack=async function(k){const r=await a0.apply(this,arguments);try{const J=v121JEq();if(J&&J.x==='tsui'&&$('btl').classList.contains('on')&&p.hp>0){const L=(ens||[]).filter(e=>!e.ally&&e.hp>0);if(L.length){const t=L[Math.floor(Math.random()*L.length)];let d=250;try{d=eMod(t,d,true,null)}catch(x){}d=Math.max(0,Math.round(d));t.hp-=d;try{pop(t.el,'追撃 -'+d,'#9ad8ff');hit(t.el)}catch(x){}note(G('イヤリングの追撃！ '+t.n+'に'+d+'のダメージ！'));bar();if(t.hp<=0)await kill(t)}}}catch(x){}return r}}
+/* ---------- イヤリングの画面（バッグの上に） ---------- */
+function v121JewelUI(){busy=true;$('bph').textContent='イヤリング';const L=$('bplist');L.innerHTML='';const n=document.createElement('p');n.style.cssText='font-size:12px;color:#8fb0c0;margin:4px 0';n.textContent='イヤリングはリングとは別に1つ装備できる。リングと同じ効果に加えて、特別な効果が1つつく。（ダンジョンのボス・宝物庫で手に入る）';L.append(n);
+  const J=v121Jw();if(!J.length){const e=document.createElement('p');e.style.opacity='.7';e.textContent='まだイヤリングを持っていない。';L.append(e)}
   J.forEach(j=>{const d=document.createElement('div');d.className='it';const eq=p.v121jw===j.id;let fx='';try{fx=j.fx.map(([k,v])=>(RFX&&RFX[k]?RFX[k][0]:k)+' +'+(v<1?Math.round(v*(j.m?125:100))+'%':v)).join('・')}catch(e){}
     d.innerHTML='<span style="display:flex;align-items:center;gap:8px"><span style="font-size:22px;filter:'+(j.m?'drop-shadow(0 0 6px #3a9aff)':'none')+'">💎</span><span><b style="color:'+(j.m?'#7ac8ff':'#fff')+'">'+v121JName(j)+'</b>'+(eq?' <small style="color:#7dffa0">装備中</small>':'')+'<br><small style="opacity:.8">✦'+V121JX[j.x][0]+'：'+V121JX[j.x][1]+'</small><br><small style="opacity:.6">'+fx+'</small></span></span>';
     d.append(btn(eq?'はずす':'装備する',()=>{p.v121jw=eq?null:j.id;save(1);hud();v121JewelUI()}));L.append(d)});v88Back(L);$('bp').classList.add('on')}
-{const b0=bagUI;bagUI=function(){const r=b0.apply(this,arguments);try{const L=$('bplist');if(L&&!L.querySelector('.v121jb')){const J=v121JEq(),d=document.createElement('div');d.className='it v121jb';d.innerHTML='<span>💎 装飾品：'+(J?'<b>'+v121JName(J)+'</b>':'<span style="opacity:.6">なし</span>')+'（'+v121Jw().length+'個）</span>';d.append(btn('ひらく',()=>{$('bp').classList.remove('on');busy=false;v121JewelUI()}));L.prepend(d)}}catch(e){}return r}}
-try{GUIDE.push(['ダンジョン（0.80）',['各階層の奥にエリート（5層ごとにボス）の部屋があり、その奥に下り階段がある。部屋に入ると倒すまで出られない。','エリートを倒すとHP・MPが50%、ボスを倒すと全回復する（ミニキャラも）。ボスを倒すと報酬がもらえ、深くなるほど種類が増える。','階段の横の「記録のトーテム」にふれると、次の層から再開できる。地下30層のボスの奥の宝物庫を開けるとダンジョン制覇（記録はリセット）。','トゲの床・崩れる床・呪いの目・封鎖・強化部屋・鈍化の部屋・さかさまの部屋・あまのじゃくの部屋・宝物の階など、いろいろなしかけがある。ダンジョンでは逃げられない。','【魔化装備】青いオーラの装備・リング。魔化した武器・防具は属性攻撃力・属性防御力が10%ぶん上がり、魔化したリングは効果が25%上がる。','【装飾品】バッグの上の「装飾品」から装備できる。リングと別に1つ装備でき、加護・追撃・決め打ち・速攻・知略のどれかがつく。']])}catch(e){}
+{const b0=bagUI;bagUI=function(){const r=b0.apply(this,arguments);try{const L=$('bplist');if(L&&!L.querySelector('.v121jb')){const J=v121JEq(),d=document.createElement('div');d.className='it v121jb';d.innerHTML='<span>💎 イヤリング：'+(J?'<b>'+v121JName(J)+'</b>':'<span style="opacity:.6">なし</span>')+'（'+v121Jw().length+'個）</span>';d.append(btn('ひらく',()=>{$('bp').classList.remove('on');busy=false;v121JewelUI()}));L.prepend(d)}}catch(e){}return r}}
+try{GUIDE.push(['ダンジョン（0.80）',['各階層の奥にエリート（5層ごとにボス）の部屋があり、その奥に下り階段がある。部屋に入ると倒すまで出られない。','エリートを倒すとHP・MPが50%、ボスを倒すと全回復する（ミニキャラも）。ボスを倒すと報酬がもらえ、深くなるほど種類が増える。','階段の横の「記録のトーテム」にふれると、次の層から再開できる。地下30層のボスの奥の宝物庫を開けるとダンジョン制覇（記録はリセット）。','トゲの床・崩れる床・呪いの目・封鎖・強化部屋・鈍化の部屋・さかさまの部屋・あまのじゃくの部屋・宝物の階など、いろいろなしかけがある。ダンジョンでは逃げられない。','【魔化装備】青いオーラの装備・リング。魔化した武器・防具は属性攻撃力・属性防御力が10%ぶん上がり、魔化したリングは効果が25%上がる。','【イヤリング】バッグの上の「イヤリング」から装備できる。リングと別に1つ装備でき、加護・追撃・決め打ち・速攻・知略のどれかがつく。']])}catch(e){}
 
 /* ===================== 0.81（パッチノート0.58）その1：調整・装備・魔法・ミニキャラ ===================== */
 function v122S(k){try{sfx(k)}catch(e){}}
@@ -19806,8 +19807,8 @@ try{const i=FOES.findIndex(f=>f[0]==='反抗的な石ころ');if(i>=0&&typeof V1
 
 /* ---------- イグナイトフレア：下が切れないように ---------- */
 var V124NC=0;
-v77FF=function(dur,fn){return new Promise(res=>{const O=ovl(),a=$('arena').getBoundingClientRect(),dp=Math.min(2.5,Math.max(2,(window.devicePixelRatio||1)*1.25));O.cv.width=O.W*dp;O.cv.height=O.H*dp;const g=O.g,t0=performance.now(),nc=V124NC;
-  const st=()=>{const k=Math.min(1,(performance.now()-t0)/(dur*1000));g.setTransform(dp,0,0,dp,dp*a.left,dp*a.top);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(-a.left,-a.top,O.W,O.H);g.save();g.beginPath();if(nc)g.rect(-a.left,-a.top,O.W,O.H);else g.rect(0,0,a.width,a.height);g.clip();g.globalCompositeOperation='lighter';g.globalAlpha=Math.max(0,1-k);try{fn(g,k,a.width,a.height)}catch(e){}g.restore();if(k<1)requestAnimationFrame(st);else{O.cv.remove();res()}};requestAnimationFrame(st)})};
+v77FF=function(dur,fn){return new Promise(res=>{const O=ovl(),a=$('arena').getBoundingClientRect(),dp=Math.min(2.5,Math.max(2,(window.devicePixelRatio||1)*1.25));O.cv.width=O.W*dp;O.cv.height=O.H*dp;const g=O.g,t0=performance.now(),nc=V124NC,ms=window.V125MS;
+  const st=()=>{const k=Math.min(1,(performance.now()-t0)/(dur*1000));g.setTransform(dp,0,0,dp,dp*a.left,dp*a.top);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(-a.left,-a.top,O.W,O.H);g.save();g.beginPath();if(nc)g.rect(-a.left,-a.top,O.W,O.H);else g.rect(0,0,a.width,a.height);g.clip();if(ms){g.translate(ms.x,ms.y);g.scale(ms.s,ms.s);g.translate(-ms.x,-ms.y)}g.globalCompositeOperation='lighter';g.globalAlpha=Math.max(0,1-k);try{fn(g,k,a.width,a.height)}catch(e){}g.restore();if(k<1)requestAnimationFrame(st);else{O.cv.remove();res()}};requestAnimationFrame(st)})};
 {const i0=igniteFx;igniteFx=async function(){V124NC=1;try{return await i0.apply(this,arguments)}finally{V124NC=0}}}
 
 /* ---------- Earth Seeker：レーザーは胸から ---------- */
@@ -19819,10 +19820,10 @@ FXA.v109laser=async(a,b,c,o)=>{const O=ovl(),g=O.g,W=O.W,H=O.H,[ax,ay]=v124Chest
 /* ---------- Cosmic Ray：味方が撃つときは左向きに ---------- */
 var V124FL=0;
 {const o0=ovl;ovl=function(){const O=o0.apply(this,arguments);if(V124FL){V124FL=0;try{O.cv.style.transform='scaleX(-1)';const at0=O.at;O.at=el=>{const[x,y]=at0(el);return[O.W-x,y]}}catch(e){}}return O}}
-{const c0=FXA.v109cosmic;FXA.v109cosmic=async function(a){try{const r=a&&a.getBoundingClientRect&&a.getBoundingClientRect();if(r&&r.left+r.width/2>innerWidth*.5)V124FL=1}catch(e){}try{return await c0.apply(this,arguments)}finally{V124FL=0}}}
+/* Cosmic Ray の向きは v109d で直接きめる（0.84） */
 
 /* =================== 状態異常のアイコン =================== */
-const V124IK=[[/猛毒/,'venom','#c060ff'],[/毒/,'poison','#7ad84a'],[/燃焼|やけど/,'burn','#ff8a3a'],[/凍結|凍/,'freeze','#8ad8ff'],[/麻痺|しびれ|スタン/,'para','#ffe040'],[/滲血|出血|金創/,'bleed','#ff4a5a'],[/誘惑/,'charm','#ff7ad0'],[/鉄まとい|ガード|防御↑/,'guard','#c8d4e8'],[/与ダメ↓|攻撃↓/,'atkdn','#8a9ab8'],[/攻撃↑/,'atkup','#ffb050'],[/被ダメ|咆哮|ブレイク/,'vuln','#ff6a6a'],[/シールド/,'shield','#8ad8ff'],[/チャージ|超撃/,'charge','#ffd27a'],[/重い/,'heavy','#c8a070'],[/肺吸虫/,'worm','#ff3a3a'],[/潜水服/,'bubble','#7fd8ff'],[/砂嵐/,'sand','#e8c070'],[/磁気嵐/,'mag','#c8a0ff'],[/命中/,'blind','#ffb0b0'],[/結晶|菌糸/,'crystal','#bfe0ff'],[/高温/,'heat','#ff7a3a'],[/神聖/,'holy','#fff2a0']];
+const V124IK=[[/猛毒/,'venom','#c060ff'],[/毒/,'poison','#7ad84a'],[/燃焼|やけど/,'burn','#ff8a3a'],[/凍結|凍/,'freeze','#8ad8ff'],[/麻痺|しびれ|スタン/,'para','#ffe040'],[/滲血|出血|金創/,'bleed','#ff4a5a'],[/誘惑/,'charm','#ff7ad0'],[/鉄まとい|ガード|防御↑/,'guard','#c8d4e8'],[/与ダメ↓|攻撃↓/,'atkdn','#8a9ab8'],[/攻撃↑/,'atkup','#ffb050'],[/被ダメ|咆哮|ブレイク/,'vuln','#ff6a6a'],[/シールド/,'shield','#8ad8ff'],[/チャージ|超撃/,'charge','#ffd27a'],[/重い/,'heavy','#c8a070'],[/肺吸虫/,'worm','#ff3a3a'],[/潜水服/,'bubble','#7fd8ff'],[/砂嵐/,'sand','#e8c070'],[/磁気嵐/,'mag','#c8a0ff'],[/命中/,'blind','#ffb0b0'],[/結晶|菌糸/,'crystal','#bfe0ff'],[/高温/,'heat','#ff7a3a'],[/神聖/,'holy','#fff2a0'],[/睡眠|眠り/,'misc','#a0a0ff'],[/混乱/,'misc','#ffb0ff'],[/呪い/,'misc','#b070ff'],[/鈍足|鈍化/,'heavy','#a0b0c0'],[/リジェネ|再生/,'holy','#7aff9a'],[/弱体|弱点/,'vuln','#ffa07a']];
 function v124IcoSVG(k,c){const P={poison:"<path d='M12 4 Q18 12 18 15 A6 6 0 0 1 6 15 Q6 12 12 4Z' fill='"+c+"'/><circle cx='10' cy='14' r='1.6' fill='#fff' opacity='.7'/>",venom:"<path d='M12 4 Q18 12 18 15 A6 6 0 0 1 6 15 Q6 12 12 4Z' fill='"+c+"'/><circle cx='10' cy='14' r='1.4' fill='#1a0a20'/><circle cx='14' cy='14' r='1.4' fill='#1a0a20'/><path d='M10 18 h4' stroke='#1a0a20' stroke-width='1.2'/>",
   burn:"<path d='M12 3 Q17 9 16 13 Q19 11 18 8 Q22 14 18 19 Q15 22 12 21 Q7 21 6 16 Q5 12 9 9 Q9 12 11 12 Q9 7 12 3Z' fill='"+c+"'/><path d='M12 12 Q15 15 14 18 Q12 20 10 18 Q9 15 12 12Z' fill='#ffe080'/>",freeze:"<g stroke='"+c+"' stroke-width='2' stroke-linecap='round'><path d='M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9'/><path d='M9.5 4.5 12 6.5l2.5-2M9.5 19.5 12 17.5l2.5 2' fill='none'/></g>",
   para:"<path d='M13 2 L5 13 H11 L9 22 L19 9 H13 L15 2Z' fill='"+c+"' stroke='#5a4a00' stroke-width='.8'/>",bleed:"<path d='M12 3 Q18 11 18 15 A6 6 0 0 1 6 15 Q6 11 12 3Z' fill='"+c+"'/><path d='M17 18 q2 2 0 4' stroke='"+c+"' stroke-width='1.6' fill='none'/>",charm:"<path d='M12 20 L4 12 A4.5 4.5 0 0 1 12 6 A4.5 4.5 0 0 1 20 12Z' fill='"+c+"'/>",
@@ -19834,7 +19835,8 @@ function v124IcoSVG(k,c){const P={poison:"<path d='M12 4 Q18 12 18 15 A6 6 0 0 1
   crystal:"<path d='M12 3 L17 9 L12 21 L7 9Z' fill='"+c+"'/><path d='M7 9 H17 M12 3 V21' stroke='#fff' stroke-opacity='.5'/>",heat:"<rect x='10' y='3' width='4' height='13' rx='2' fill='none' stroke='"+c+"' stroke-width='1.6'/><circle cx='12' cy='18' r='3.5' fill='"+c+"'/><rect x='11' y='8' width='2' height='9' fill='"+c+"'/>",holy:"<ellipse cx='12' cy='6' rx='6' ry='2' fill='none' stroke='"+c+"' stroke-width='1.8'/><path d='M12 10 v10 M8 14 h8' stroke='"+c+"' stroke-width='2.2'/>",
   misc:"<circle cx='12' cy='12' r='7' fill='"+c+"'/><path d='M12 7v6' stroke='#1a1a1a' stroke-width='2.4'/><circle cx='12' cy='16.5' r='1.4' fill='#1a1a1a'/>"};
   return "<svg viewBox='0 0 24 24' width='100%' height='100%'>"+(P[k]||P.misc)+"</svg>"}
-function v124Tok(html){const d=document.createElement('div');d.innerHTML=html;const L=[];d.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).forEach(s=>{s=s.trim();if(s&&!/状態：正常/.test(s))L.push(s)})}else if(n.nodeType===1){const s=n.textContent.trim();if(s&&!/状態：正常/.test(s))L.push(s)}});return L}
+function v124Tok(html){const d=document.createElement('div');d.innerHTML=html;const L=[];d.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).forEach(s=>{s=s.trim();if(s&&v124Known(s))L.push(s)})}else if(n.nodeType===1){const s=n.textContent.trim();if(s&&v124Known(s))L.push(s)}});return L}
+function v124Known(s){if(/状態：|正常/.test(s))return false;return V124IK.some(([re])=>re.test(s))}
 function v124Chip(s,big){let k='misc',c='#ddd';for(const[re,kk,cc]of V124IK)if(re.test(s)){k=kk;c=cc;break}const m=s.match(/(\d+)\s*(%|T)?\s*$/)||s.match(/(\d+)/);const num=m?m[1]+(m[2]==='%'?'%':''):'';const sz=big?26:20;
   return '<span class="v124ic" title="'+s.replace(/"/g,'')+'" style="width:'+sz+'px;height:'+sz+'px;border-color:'+c+'">'+v124IcoSVG(k,c)+(num?'<i>'+num+'</i>':'')+'</span>'}
 (()=>{const s=document.createElement('style');s.textContent='.v124ic{position:relative;display:inline-block;box-sizing:border-box;border:1.5px solid;border-radius:50%;background:rgba(10,14,24,.85);padding:2px;margin:1px;vertical-align:middle;box-shadow:0 0 4px rgba(0,0,0,.6)}.v124ic i{position:absolute;right:-5px;bottom:-5px;font:bold 8px/1 sans-serif;font-style:normal;color:#fff;background:rgba(0,0,0,.85);border-radius:6px;padding:1px 2px}.v124row{display:flex;flex-wrap:wrap;align-items:center;gap:2px}.v124lb{font-size:9px;opacity:.8;margin-right:4px}#v124hs{position:absolute;display:flex;flex-direction:column;flex-wrap:wrap;gap:3px;max-height:110px;pointer-events:auto;z-index:5}.est.v124e{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;min-height:0}';document.head.append(s)})();
@@ -19845,9 +19847,9 @@ var V124ST='';
   if(p.v124cg)toks.push('超撃チャージ中');const key=toks.join('|');
   if(pty){let row=pty.querySelector('.v124row');if(!row){row=document.createElement('div');row.className='v124row';row.style.marginTop='4px';pty.append(row)}const h=toks.length?toks.map(t=>v124Chip(t,false)).join(''):'<span style="opacity:.6;font-size:12px">状態：正常</span>';if(row._v124!==h){row._v124=h;row.innerHTML=h}}
   const H=$('hero'),A=$('arena');if(H&&A){let hs=$('v124hs');if(!hs){hs=document.createElement('div');hs.id='v124hs';A.append(hs)}const L=H.offsetLeft+H.offsetWidth+4,T0=H.offsetTop;hs.style.left=L+'px';hs.style.top=T0+'px';hs.style.maxHeight=Math.max(60,H.offsetHeight+6)+'px';if(hs._v124!==key){hs._v124=key;hs.innerHTML=toks.map(t=>v124Chip(t,true)).join('')}}
-  /* 敵 */(ens||[]).forEach(e=>{if(!e.el)return;const st=e.el.querySelector('.est');if(!st)return;if(st.querySelector('.v124ic'))return;const t=(st.textContent||'').trim();if(!t)return;const L=t.split(/\s+/);st.classList.add('v124e');const h=L.map(x=>v124Chip(x,false)).join('');const ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');ih.set.call(st,h);st._v124t=t})}catch(e){console.warn('v124 st',e)}return r}}
+  /* 敵 */(ens||[]).forEach(e=>{if(!e.el)return;const st=e.el.querySelector('.est');if(!st)return;if(st.querySelector('.v124ic'))return;const t=(st.textContent||'').trim();if(!t)return;const L=t.split(/\s+/).filter(v124Known);st.classList.add('v124e');const h=L.map(x=>v124Chip(x,false)).join('');const ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');ih.set.call(st,h);st._v124t=t})}catch(e){console.warn('v124 st',e)}return r}}
 /* 敵の状態は textContent で書かれるので、書かれるたびにアイコンに戻す */
-setInterval(()=>{try{if(!$('btl')||!$('btl').classList.contains('on'))return;(ens||[]).forEach(e=>{const st=e.el&&e.el.querySelector('.est');if(!st)return;if(!st.querySelector('.v124ic')&&(st.textContent||'').trim()){const t=st.textContent.trim();st.innerHTML=t.split(/\s+/).map(x=>v124Chip(x,false)).join('');st._v124t=t}})}catch(e){}},250);
+setInterval(()=>{try{if(!$('btl')||!$('btl').classList.contains('on'))return;(ens||[]).forEach(e=>{const st=e.el&&e.el.querySelector('.est');if(!st)return;if(!st.querySelector('.v124ic')&&(st.textContent||'').trim()){const t=st.textContent.trim();st.innerHTML=t.split(/\s+/).filter(v124Known).map(x=>v124Chip(x,false)).join('')||'<span></span>';st._v124t=t}})}catch(e){}},250);
 {const e0=end;end=function(){try{const hs=$('v124hs');if(hs)hs.remove()}catch(e){}return e0.apply(this,arguments)}}
 
 /* =================== 右フックの固有技「超撃」 =================== */
@@ -19923,7 +19925,7 @@ ringSVG=function(r){try{const fx=r.fx||[],uq=r.k==='u';const T0=Math.max(1,Math.
   s+="<circle cx='28' cy='12' r='2.2' fill='#fff' opacity='.8'/>";if(r.v121m)s+="<path d='M8 42 l4 -2 M56 42 l-4 -2 M32 62 v-4' stroke='#9ad8ff' stroke-width='2'/>";return svgU(s)}catch(e){return svgU("<circle cx='32' cy='38' r='18' fill='none' stroke='#ffd040' stroke-width='6'/>")}};
 try{Object.keys(ICO).forEach(k=>{if(/^r/.test(k))delete ICO[k]})}catch(e){}
 
-/* =================== 装飾品：インベントリのリングの下に装備欄 =================== */
+/* =================== イヤリング：インベントリのリングの下に装備欄 =================== */
 function v124JewelSVG(j){const K=j&&j.x,c=j&&j.m?'#6ab8ff':'#ffd040',gc=(V124RC[j&&j.fx&&j.fx[0]&&j.fx[0][0]])||'#ff6a8a';let s="<defs><radialGradient id='g' cx='.35' cy='.3'><stop offset='0' stop-color='#fff'/><stop offset='.5' stop-color='"+gc+"'/><stop offset='1' stop-color='#1a0a14'/></radialGradient><linearGradient id='m' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fff'/><stop offset='.4' stop-color='"+c+"'/><stop offset='1' stop-color='#5a4000'/></linearGradient></defs>";
   if(j&&j.m)s+="<circle cx='32' cy='32' r='30' fill='#3a9aff' opacity='.25'/>";
   if(K==='kago')s+="<path d='M32 10 L50 28 L32 54 L14 28Z' fill='url(#m)' stroke='#3a2a00' stroke-width='1.4'/><circle cx='32' cy='30' r='10' fill='url(#g)'/>";
@@ -19933,7 +19935,7 @@ function v124JewelSVG(j){const K=j&&j.x,c=j&&j.m?'#6ab8ff':'#ffd040',gc=(V124RC[
   else s+="<path d='M8 44 L14 20 L24 32 L32 10 L40 32 L50 20 L56 44Z' fill='url(#m)' stroke='#3a2a00' stroke-width='1.4'/><circle cx='32' cy='30' r='6' fill='url(#g)'/><circle cx='18' cy='38' r='3' fill='url(#g)'/><circle cx='46' cy='38' r='3' fill='url(#g)'/>";
   return svgU(s)}
 {const i0=invUI;invUI=function(){const r=i0.apply(this,arguments);try{const R=document.querySelector('.invR');if(R&&!R.querySelector('.slot[data-k="j"]')){const rs=R.querySelector('.slot[data-k="r"]');const j=v121JEq();const d=document.createElement('div');d.className='slot';d.dataset.k='j';d.style.cursor='pointer';
-    d.innerHTML='<div class="si">'+(j?'<img src="'+v124JewelSVG(j)+'" width="40" height="40" alt="">':'<span>装飾品</span>')+'</div><div class="st"><small>装飾品</small><b>'+(j?v121JName(j):'なし')+'</b>'+(j?'<br><small style="opacity:.75">'+V121JX[j.x][1]+'</small>':'')+'</div>';
+    d.innerHTML='<div class="si">'+(j?'<img src="'+v124JewelSVG(j)+'" width="40" height="40" alt="">':'<span>イヤリング</span>')+'</div><div class="st"><small>イヤリング</small><b>'+(j?v121JName(j):'なし')+'</b>'+(j?'<br><small style="opacity:.75">'+V121JX[j.x][1]+'</small>':'')+'</div>';
     d.onclick=()=>{try{v121JewelUI()}catch(e){}};if(rs&&rs.nextSibling)R.insertBefore(d,rs.nextSibling);else R.append(d)}}catch(e){console.warn('v124 jewel',e)}return r}}
 
 /* ===================== 0.83：ダンジョン（床・宝箱・宝物庫・部屋の表示） ===================== */
@@ -20037,6 +20039,225 @@ var V124CR=null;
 function v124Banner(n,sub,col){const b=$('zb');if(!b)return;b.style.color=col;b.innerHTML=n+'<small>'+sub+'</small>';b.getAnimations().forEach(a=>a.cancel());b.animate([{opacity:0,transform:'translateY(-14px) scale(.92)'},{opacity:1,transform:'none',offset:.15},{opacity:1,transform:'none',offset:.8},{opacity:0,transform:'translateY(-8px)'}],{duration:3000})}
 setInterval(()=>{try{if(!p||!v121InDg()){V124CR=null;return}const G0=V102D.dg,r=v124RoomAt(G0,p.x,p.y);if(r===V124CR)return;V124CR=r;if(!r)return;const k=G0.v124vr===r?'vault':r.g&&V124RN[r.g]?r.g:r.t==='treasure'?'treasure':null;if(!k)return;const q=V124RN[k];v124Banner(q[0],q[1],q[2])}catch(e){}},200);
 {const g0=v102GenFloor;v102GenFloor=function(){V124CR=null;return g0.apply(this,arguments)}}
+
+/* ===================== 0.84（パッチノート0.61）その1 ===================== */
+function v125S(k){try{sfx(k)}catch(e){}}
+
+/* ---------- アンデッドには毒が効かない ---------- */
+const V125UD=/ゾンビ|スケルトン|ガイコツ|ミイラ|ゴースト|デュラハン|ヴァンパイア|骸骨|死霊|亡霊|レイス|リッチ|ダブルヘッド|歩く者|ボーン|死神|リーパー/;
+function v125Und(e){try{return isUndead(e)||V125UD.test(e.n||'')}catch(x){return V125UD.test(e.n||'')}}
+function v125ImmP(e){if(!e||e._v125u||e.ally||!v125Und(e))return;e._v125u=1;['ps','pd'].forEach(k=>{try{const d=Object.getOwnPropertyDescriptor(e,k);if(d&&d.get)return;Object.defineProperty(e,k,{get(){return 0},set(v){if(v>0&&k==='ps'&&!e._v125pp){e._v125pp=1;setTimeout(()=>{e._v125pp=0},600);try{pop(e.el,'無効','#ddd');note(e.n+'はアンデッドなので毒が効かない！')}catch(x){}}},configurable:true})}catch(x){}})}
+{const b0=bar;bar=function(){try{(ens||[]).forEach(v125ImmP)}catch(e){}try{if(AL&&AL.el&&/Earth Seeker/.test((AL.F&&AL.F[0])||'')){const im=AL.el.querySelector('img');if(im&&im.style.transform!=='scaleX(-1)')im.style.transform='scaleX(-1)'}}catch(e){}return b0.apply(this,arguments)}}
+try{['divine','v100arrow'].forEach(k=>{if(MGDESC[k])MGDESC[k]=MGDESC[k].replace(/1\.55倍|1\.4倍/g,'1.2倍')})}catch(e){}
+
+/* ---------- 選択肢の画面が重ならないように ---------- */
+var V125ASK=null;
+{const a0=v101Ask;v101Ask=function(){if(V125ASK&&document.body.contains(V125ASK))return;const n0=document.body.lastElementChild;const r=a0.apply(this,arguments);const n1=document.body.lastElementChild;if(n1&&n1!==n0)V125ASK=n1;return r}}
+{const d0=v102Dungeon;v102Dungeon=function(){try{if(V125ASK&&V125ASK.parentNode)V125ASK.remove();V125ASK=null}catch(e){}return d0.apply(this,arguments)}}
+
+/* ---------- メテオ：画面の大きさに合わせて大きく ---------- */
+{const m0=meteorFx;meteorFx=function(el){try{const a=$('arena').getBoundingClientRect();const s=Math.max(1,Math.min(2.4,Math.min(a.width/520,a.height/300)));if(s>1.04){const[x,y]=ctr(el);window.V125MS={s,x,y};V124NC=1;setTimeout(()=>{window.V125MS=null;V124NC=0},60)}}catch(e){}return m0.apply(this,arguments)}}
+
+/* ---------- 新エリア解放！（水色の大きな文字） ---------- */
+function v125AreaBan(name){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:30%;z-index:10060;text-align:center;pointer-events:none;font-family:sans-serif';
+  d.innerHTML='<div style="color:#bff4ff;font-size:clamp(14px,3vw,20px);letter-spacing:.35em;text-shadow:0 0 10px #3ad0ff">NEW AREA</div><div style="color:#7ae8ff;font-weight:bold;font-size:clamp(26px,6vw,46px);letter-spacing:.12em;text-shadow:0 0 16px #2ab0ff,0 0 36px #1a7aff,0 2px 0 #0a3a6a">新エリア解放！</div><div style="color:#e8fbff;font-size:clamp(16px,3.6vw,24px);margin-top:6px;text-shadow:0 0 10px #2a90ff">「'+name+'」</div>';
+  document.body.append(d);v125S('royal');d.animate([{opacity:0,transform:'scale(1.15)'},{opacity:1,transform:'none',offset:.12},{opacity:1,offset:.8},{opacity:0,transform:'translateY(-10px)'}],{duration:4600}).onfinish=()=>d.remove()}
+setInterval(()=>{try{if(!p||busy||$('btl').classList.contains('on')||typeof LOCKZ==='undefined')return;p.flags=p.flags||{};const un=Object.keys(LOCKZ).filter(z=>{try{return!zLocked(z)}catch(e){return false}});
+  if(!p.flags.v125ul){p.flags.v125ul=un;return}const old=new Set(p.flags.v125ul);const nw=un.filter(z=>!old.has(z));if(!nw.length)return;p.flags.v125ul=un;save(1);const names=[...new Set(nw.filter(z=>ZN[z]).map(z=>ZN[z]))];if(!names.length||names.length>4)return;v125AreaBan(names.join('・'));say('新エリア「'+names.join('」「')+'」が解放された！')}catch(e){}},1000);
+
+/* =================== ダンジョン =================== */
+/* エリート・ボスは戦って倒す以外で消えない */
+function v125Guard(){try{const g=V121D.guard;if(!g||g._v125p)return;g._v125p=1;let al=g.alive;Object.defineProperty(g,'alive',{get(){return al},set(v){if(!v&&cur!==g)return;al=v},configurable:true})}catch(e){}}
+setInterval(()=>{try{if(!v121InDg())return;v125Guard();const g=V121D.guard;if(g&&g.alive&&Array.isArray(EN)&&!EN.includes(g))EN.push(g)}catch(e){}},500);
+/* 鈍化の部屋：移動がおそくなる */
+var V125LM=0,V125SK=false,V125IN=false,V125SLT=null;
+{const m0=move;move=function(dx,dy){if(V125IN)return m0.apply(this,arguments);try{if(!busy&&p&&v121InDg()){const G0=V102D.dg;const r=(G0.rooms||[]).find(r=>r.g==='slow'&&p.x>=r.x&&p.x<r.x+r.w&&p.y>=r.y&&p.y<r.y+r.h);if(r){if(V125SLT!==r){V125SLT=r;say('鈍化の部屋……体が重く、ゆっくりしか動けない。')}const now=performance.now(),held=now-V125LM<450;V125LM=now;if(held){V125SK=!V125SK;if(V125SK)return}else V125SK=false}else V125SLT=null}}catch(e){}V125IN=true;try{return m0.apply(this,arguments)}finally{V125IN=false}}}
+/* 強制戦闘の部屋：青い灯籠 */
+function v125FbPost(n){const G0=V102D.dg;if(!G0||!G0.rooms)return;let k=0;G0.rooms.forEach(r=>{if(k>=2||r.t!=='enemy'||r.g||r===G0.v123st||r===G0.v121far||n>=30)return;if(Math.random()<.14){r.g='fb';k++;const x=r.cx,y=r.cy;setT(x,y,V122T.prop);G0.v122p=G0.v122p||[];const q={x,y,k:'lantern',r};G0.v122p.push(q);r.fbQ=q;EN=EN.filter(e=>!(e.v121dg&&!e.v121guard&&e.x>=r.x-1&&e.x<=r.x+r.w&&e.y>=r.y-1&&e.y<=r.y+r.h))}});G0.v123snap=EN.filter(e=>e.v121dg);try{V71CH.clear()}catch(e){}}
+{const g0=v102GenFloor;v102GenFloor=function(n){const r=g0.apply(this,arguments);try{v125FbPost(n);v125Guard()}catch(e){console.warn('v125 fb',e)}return r}}
+try{V124GC.fb=[60,130,255];V124RN.fb=['強制戦闘の部屋','部屋に入ると魔物が現れる。倒すまで出られない','#7ab8ff']}catch(e){}
+setInterval(()=>{try{if(!p||busy||!v121InDg()||$('btl').classList.contains('on'))return;const G0=V102D.dg;
+  (G0.rooms||[]).forEach(r=>{if(r.g!=='fb')return;
+    if(r.fbOn&&!r.fbDone&&r.fbE&&!r.fbE.alive){r.fbDone=true;(r.fbBars||[]).forEach(([x,y,c])=>{if(MAP[y][x]===V121DT.seal)setT(x,y,c)});if(r.fbQ)r.fbQ.k='lanternOff';try{V71CH.clear()}catch(e){}v125S('v121clank');say('青い灯籠の火が消えた……。先へ進めるようになった！');return}
+    if(r.fbOn||r.fbDone)return;if(!(p.x>r.x&&p.x<r.x+r.w-1&&p.y>r.y&&p.y<r.y+r.h-1))return;
+    r.fbOn=true;r.fbBars=[];for(let y=r.y-1;y<=r.y+r.h;y++)for(let x=r.x-1;x<=r.x+r.w;x++){const out=x<r.x||x>=r.x+r.w||y<r.y||y>=r.y+r.h;if(!out)continue;const c=MAP[y]&&MAP[y][x];if(c==='ꃴ'||c==='ꅰ'||c===V121DT.spike||c===V121DT.fall){r.fbBars.push([x,y,c]);setT(x,y,V121DT.seal)}}
+    const P=v121Pools(),i=v121Band(P.N,G0.fl||1);let sp=null;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const x=p.x+a,y=p.y+b;if((MAP[y][x]==='ꃴ'||MAP[y][x]==='ꅰ')&&!EN.some(e=>e.alive&&e.x===x&&e.y===y)){sp=[x,y];break}}if(!sp)sp=[p.x,p.y];
+    const e={x:sp[0],y:sp[1],i,alive:true,cd:1e9,z:'yn',v121dg:1,v125fb:1,fixed:true,v121g:''};EN.push(e);r.fbE=e;try{V71CH.clear()}catch(x){}v125S('v121clank');busy=true;try{v124Banner('強制戦闘の部屋','青い灯籠が燃え上がり、魔物が現れた！','#7ab8ff')}catch(x){}
+    setTimeout(()=>{busy=false;cur=e;fight(FOES[e.i],false)},700)})}catch(e){console.warn('v125 fb',e)}},150);
+{const s0=v122DgSpr;v122DgSpr=function(k){if(k!=='lantern'&&k!=='lanternOff')return s0.apply(this,arguments);const on=k==='lantern';return v69Spr('v125'+k,T,T+52,4,g=>{const w=T,by=T+50;g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(w/2,by-3,12,4,0,0,7);g.fill();
+  if(on){const gl=g.createRadialGradient(w/2,by-34,2,w/2,by-34,26);gl.addColorStop(0,'rgba(120,200,255,.75)');gl.addColorStop(1,'rgba(60,120,255,0)');g.fillStyle=gl;g.fillRect(0,0,w,by)}
+  g.fillStyle='#5a5e66';g.fillRect(w/2-9,by-8,18,6);g.fillStyle='#4a4e56';g.fillRect(w/2-3,by-22,6,14);g.fillStyle='#6a6e78';g.beginPath();g.moveTo(w/2-12,by-22);g.lineTo(w/2+12,by-22);g.lineTo(w/2+9,by-26);g.lineTo(w/2-9,by-26);g.fill();
+  g.fillStyle=on?'rgba(150,210,255,.35)':'rgba(40,44,52,.6)';g.fillRect(w/2-9,by-44,18,18);g.strokeStyle='#3a3e46';g.lineWidth=2;g.strokeRect(w/2-9,by-44,18,18);g.beginPath();g.moveTo(w/2,by-44);g.lineTo(w/2,by-26);g.stroke();
+  g.fillStyle='#5a5e66';g.beginPath();g.moveTo(w/2-13,by-44);g.lineTo(w/2,by-52);g.lineTo(w/2+13,by-44);g.fill();
+  if(on){g.fillStyle='#3a8aff';g.beginPath();g.moveTo(w/2,by-42);g.quadraticCurveTo(w/2+6,by-34,w/2,by-28);g.quadraticCurveTo(w/2-6,by-34,w/2,by-42);g.fill();g.fillStyle='#d8f0ff';g.beginPath();g.ellipse(w/2,by-31,2,3.4,0,0,7);g.fill()}
+  else{g.fillStyle='rgba(160,170,180,.5)';g.beginPath();g.arc(w/2,by-49,2,0,7);g.arc(w/2+2,by-54,1.5,0,7);g.fill()}})}}
+
+/* =================== イヤリング =================== */
+try{Object.keys(V121JX).forEach(k=>V121JX[k][2]='イヤリング')}catch(e){}
+v124JewelSVG=function(j){const K=j&&j.x,m=j&&j.m,met=m?'#8ac8ff':'#ffd040',gc=(V124RC[j&&j.fx&&j.fx[0]&&j.fx[0][0]])||'#ff6a8a';
+  let s="<defs><radialGradient id='g' cx='.35' cy='.3'><stop offset='0' stop-color='#fff'/><stop offset='.5' stop-color='"+gc+"'/><stop offset='1' stop-color='#1a0a14'/></radialGradient><linearGradient id='m' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fff'/><stop offset='.4' stop-color='"+met+"'/><stop offset='1' stop-color='#5a4000'/></linearGradient></defs>";
+  const ear=(x,fl)=>{let t="<g transform='translate("+x+" 0)"+(fl?" scale(-1 1)":"")+"'><path d='M0 6 q-6 0 -6 6 q0 5 6 7' fill='none' stroke='url(#m)' stroke-width='2.4' stroke-linecap='round'/><circle cx='0' cy='19' r='2.4' fill='url(#m)'/><path d='M0 21 v5' stroke='url(#m)' stroke-width='1.6'/>";
+    if(K==='kago')t+="<path d='M0 26 l8 4 v8 q0 9 -8 14 q-8 -5 -8 -14 v-8z' fill='url(#g)' stroke='url(#m)' stroke-width='1.8'/><path d='M0 30 v18 M-5 36 h10' stroke='#fff' stroke-opacity='.5'/>";
+    else if(K==='tsui')t+="<circle cx='0' cy='38' r='11' fill='none' stroke='url(#m)' stroke-width='3'/><path d='M0 46 L4 60 L0 56 L-4 60Z' fill='url(#g)'/><circle cx='0' cy='27' r='3' fill='url(#g)'/>";
+    else if(K==='kime')t+="<path d='M0 26 L5 32 L2 56 L0 60 L-2 56 L-5 32Z' fill='url(#g)' stroke='url(#m)' stroke-width='1.4'/><path d='M-7 32 h14' stroke='url(#m)' stroke-width='2.4'/>";
+    else if(K==='sokko')t+="<path d='M0 26 Q14 30 18 46 Q8 40 2 44 Q8 50 4 58 Q-4 48 0 26Z' fill='url(#g)' stroke='url(#m)' stroke-width='1.2'/><path d='M-6 30 L-2 40 L-8 40 L-3 52' stroke='#ffe040' stroke-width='1.8' fill='none'/>";
+    else t+="<path d='M0 26 a14 14 0 1 0 10 24 a10 10 0 1 1 -10 -24z' fill='url(#g)' stroke='url(#m)' stroke-width='1.4'/><circle cx='4' cy='38' r='2.2' fill='#fff' opacity='.8'/>";
+    return t+"</g>"};
+  if(m)s+="<circle cx='32' cy='34' r='30' fill='#3a9aff' opacity='.22'/>";s+=ear(20,false)+ear(44,true);return svgU(s)};
+function v125JDetail(j){let fx='';try{fx=j.fx.map(([k,v])=>(RFX&&RFX[k]?RFX[k][0]:k)+' +'+(v<1?Math.round(v*(j.m?125:100))+'%':v)).join('・')}catch(e){}return '<b style="color:'+(j.m?'#7ac8ff':'#fff')+'">'+v121JName(j)+'</b><br>✦'+V121JX[j.x][0]+'：'+V121JX[j.x][1]+(fx?'<br><small style="opacity:.8">'+fx+'</small>':'')}
+function v125JTab(G){G.innerHTML='';const J=v121Jw();if(!J.length){const e=document.createElement('p');e.className='invE';e.textContent='まだイヤリングを持っていない。（ダンジョンのボス・宝箱で手に入る）';G.append(e);return}
+  J.forEach(j=>{const eq=p.v121jw===j.id;const d=document.createElement('div');d.className='ii';d.style.cssText='touch-action:none;position:relative'+(eq?';outline:2px solid #7dffa0;outline-offset:-2px':'');const im=document.createElement('img');im.src=v124JewelSVG(j);im.alt=v121JName(j);im.draggable=false;d.append(im);
+    im.onclick=()=>{busy=true;const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:10085;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center';const b=document.createElement('div');b.style.cssText='background:#1a2030;border:2px solid #9ad8ff;border-radius:12px;padding:14px 16px;color:#fff;max-width:320px;text-align:center';b.innerHTML='<img src="'+v124JewelSVG(j)+'" width="72" height="72"><br>'+v125JDetail(j);const c=btn('とじる',()=>{o.remove()});c.style.marginTop='10px';b.append(document.createElement('br'),c);o.append(b);document.body.append(o)};
+    const q=document.createElement('button');q.className='v112q';q.textContent=eq?'はずす':'装備';q.style.cssText='position:absolute;left:2px;right:2px;bottom:2px;font-size:10px;padding:2px 0;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:'+(eq?'rgba(120,60,60,.9)':'rgba(40,90,160,.9)')+';color:#fff;z-index:3';
+    q.onclick=ev=>{ev.stopPropagation();p.v121jw=eq?null:j.id;save(1);hud();invUI();setTimeout(()=>{try{const b=[...document.querySelectorAll('.invTabs button')].find(x=>x.textContent==='イヤリング');b&&b.click()}catch(e){}},0)};d.append(q);G.append(d)})}
+{const i0=invUI;invUI=function(){const r=i0.apply(this,arguments);try{const tabs=document.querySelector('.invTabs');if(tabs&&![...tabs.children].some(b=>b.textContent==='イヤリング')){const b=document.createElement('button');b.textContent='イヤリング';tabs.append(b);
+    [...tabs.children].forEach(x=>{if(x!==b)x.addEventListener('click',()=>b.classList.remove('on'))});b.onclick=()=>{[...tabs.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');const G=document.querySelector('.invG');if(G)v125JTab(G)}}
+    /* 右の欄：防具の耐性・エンハンスメント */document.querySelectorAll('.invR .slot').forEach(sl=>{const k=sl.dataset.k;if(!['0','1','2'].includes(k))return;const v=p.eq[+k];if(!(v>=0))return;const L=v125ArmorLines(v);if(!L.length||sl.querySelector('.v125al'))return;const st=sl.querySelector('.st');if(!st)return;const sm=document.createElement('small');sm.className='v125al';sm.style.cssText='display:block;color:#9ad8ff;font-size:10px;line-height:1.3';sm.innerHTML=L.join('<br>');st.append(sm)})}catch(e){console.warn('v125 inv',e)}return r}}
+
+/* =================== 防具：魔化の耐性・エンハンスメント =================== */
+const V125RT=[['rfire','火耐性',1],['rwat','水耐性',1],['rice','氷耐性',1],['rthun','雷耐性',1],['rpoi','毒耐性',1],['rphys','物理耐性',1],['allel','全属性耐性',.3],['all','全ダメージ耐性',.3]];
+function v125ER(v){if(!(v>=1e8))return null;const k=Math.floor(v/1e8);const t=Math.floor((k-1)/11),m=(k-1)%11+5;return V125RT[t]?{t,m,key:V125RT[t][0],n:V125RT[t][1]}:null}
+function v125RollRes(){let tot=V125RT.reduce((a,b)=>a+b[2],0),r=Math.random()*tot;let t=0;for(;t<V125RT.length;t++){r-=V125RT[t][2];if(r<=0)break}return Math.min(t,V125RT.length-1)}
+function v125Norm(){try{if(!p)return;const fix=v=>{if(v>=1e7&&v<1e8){const t=v125RollRes(),m=5+Math.floor(Math.random()*11);return v+(t*11+(m-5)+1)*1e8}return v};let ch=false;
+  if(Array.isArray(p.abag))p.abag=p.abag.map(v=>{const n=fix(v);if(n!==v)ch=true;return n});if(Array.isArray(p.eq))p.eq=p.eq.map(v=>{const n=fix(v);if(n!==v)ch=true;return n});if(ch){save(1);try{ringApply()}catch(e){}}}catch(e){}}
+setInterval(v125Norm,800);
+const V125AE={rfire:['火耐性','r'],rwat:['水耐性','r'],rice:['氷耐性','r'],rthun:['雷耐性','r'],rpoi:['毒耐性','r'],rphys:['物理耐性','r'],allel:['全属性耐性','r'],all:['全ダメージ耐性','r'],hpf:['体力最大値','h'],shd:['シールド追加','s'],mpp:['追加MP','m'],refl:['反射のオーラ','f'],abs_fire:['吸収のオーラ（火）','a'],abs_water:['吸収のオーラ（水）','a'],abs_ice:['吸収のオーラ（氷）','a'],abs_thunder:['吸収のオーラ（雷）','a'],abs_poison:['吸収のオーラ（毒）','a']};
+function v125AEDesc(k,v){const d=V125AE[k];if(!d)return k;if(d[1]==='r')return d[0]+' +'+Math.round(v*100)+'%';if(d[1]==='h')return d[0]+' +'+v;if(d[1]==='s')return d[0]+'（戦闘開始時に最大HPの25%のシールド）';if(d[1]==='m')return d[0]+'（最大MP +'+Math.round(v*100)+'%）';if(d[1]==='f')return d[0]+'（物理攻撃を受けると10%を反射）';return d[0]+'（その属性の被ダメージの20%を回復）'}
+function v125RollAE(){const ks=Object.keys(V125AE).filter(k=>!k.startsWith('abs_')).concat(['abs']);const out=[];while(out.length<3){let k=ks[Math.floor(Math.random()*ks.length)];if(k==='abs')k=['abs_fire','abs_water','abs_ice','abs_thunder','abs_poison'][Math.floor(Math.random()*5)];if(out.some(o=>o[0]===k||(o[0].startsWith('abs_')&&k.startsWith('abs_'))))continue;const t=V125AE[k][1];
+  const v=t==='r'||t==='m'?(5+Math.floor(Math.random()*11))/100:t==='h'?200*(1+Math.floor(Math.random()*5)):t==='s'?.25:t==='f'?.1:.2;out.push([k,v])}return out}
+function v125AEOf(v){return(p&&p.v125ae&&p.v125ae[v])||[]}
+function v125ArmorLines(v){const L=[];const r=v125ER(v);if(r)L.push('魔化：'+r.n+' +'+r.m+'%');v125AEOf(v).forEach(([k,x])=>L.push('✦'+v125AEDesc(k,x)));return L}
+function v125Sum(key){let s=0;try{(p.eq||[]).forEach(v=>{if(!(v>=0))return;const r=v125ER(v);if(r){if(r.key===key)s+=r.m/100;else if(r.key==='allel'&&['rfire','rwat','rice','rthun','rpoi'].includes(key))s+=r.m/100;else if(r.key==='all'&&['rfire','rwat','rice','rthun','rpoi','rphys'].includes(key))s+=r.m/100}
+  v125AEOf(v).forEach(([k,x])=>{if(k===key)s+=x;else if(k==='allel'&&['rfire','rwat','rice','rthun','rpoi'].includes(key))s+=x;else if(k==='all'&&['rfire','rwat','rice','rthun','rpoi','rphys'].includes(key))s+=x})})}catch(e){}return s}
+{const r0=R;R=function(k){let v=r0.apply(this,arguments);try{if(/^r(fire|wat|ice|thun|poi|phys)$/.test(k))v+=v125Sum(k)}catch(e){}return v}}
+/* 体力最大値・追加MP */
+{const a0=ringApply;ringApply=function(){try{p.mhp-=p.v125bH||0;p.mmp-=p.v125bM||0;p.v125bH=0;p.v125bM=0}catch(e){}const r=a0.apply(this,arguments);try{const eH=Math.round(v125Sum('hpf')),eM=Math.round((p.mmp-(p.rbM||0))*v125Sum('mpp'));p.mhp+=eH;p.mmp+=eM;p.v125bH=eH;p.v125bM=eM;p.hp=Math.min(p.hp,p.mhp);p.mp=Math.min(p.mp,p.mmp)}catch(e){}return r}}
+{const q0=qStat;qStat=function(){try{p.v125bH=0;p.v125bM=0}catch(e){}return q0.apply(this,arguments)}}
+var V125SIG='';setInterval(()=>{try{if(!p)return;const s=JSON.stringify(p.eq)+JSON.stringify((p.eq||[]).map(v125AEOf));if(s!==V125SIG){const first=!V125SIG;V125SIG=s;if(!first||p.v125bH===undefined){ringApply();hud()}}}catch(e){}},700);
+/* シールド */
+{const f0=fight;fight=function(){const r=f0.apply(this,arguments);try{if(v125Sum('shd')>0)setTimeout(()=>{try{const a=Math.round(p.mhp*.25);p.shd=(p.shd||0)+a;note(G('防具のエンハンスメント！ シールド'+a+'をまとった！'));bar()}catch(e){}},120)}catch(e){}return r}}
+/* 反射・吸収 */
+async function v125After(e,o,h0){try{const dmg=h0-p.hp;if(!(dmg>0)||!e||e.ally)return;const el=o&&o.el;const phys=!el||el==='phys';
+  if(phys&&v125Sum('refl')>0&&e.hp>0){const rd=Math.max(1,Math.round(dmg*.1));e.hp-=rd;try{pop(e.el,'反射 -'+rd,'#c8d4e8')}catch(x){}note(G('反射のオーラ！ '+e.n+'に'+rd+'のダメージを返した！'));if(e.hp<=0){try{await kill(e)}catch(x){}}}
+  if(el&&v125Sum('abs_'+el)>0&&p.hp>0){const hv=Math.round(dmg*.2);p.hp=Math.min(p.mhp,p.hp+hv);try{pop($('hero'),'+'+hv,'#7dffa0')}catch(x){}note(G('吸収のオーラ！ HPを'+hv+'回復した！'))}bar()}catch(x){}}
+{const h0=eHit;eHit=async function(e,mul,o){const hp=p.hp;const r=await h0.apply(this,arguments);await v125After(e,o,hp);return r}}
+{const a0=eAoe;eAoe=async function(e,mul,o){const hp=p.hp;const r=await a0.apply(this,arguments);await v125After(e,o,hp);return r}}
+
+/* ---------- 宮廷魔導士：エンハンスメントをほどこす装備をえらぶ ---------- */
+var V125TG=null;
+v118MageUI=function(keep){busy=true;if(!keep)V118SEL={l:new Set(),b:new Set()};$('bph').textContent='宮廷魔導士';const L=$('bplist');L.innerHTML='';
+  L.append(fitm('<span>宮廷魔導士「武器や防具に魔力を宿す『エンハンスメント』をほどこそう。」<br><small style="opacity:.75">費用：250,000G＋通常の魔物のレジェンド素材2種類＋ボスのエピック素材2種類。えらんだ装備に、ランダムに3つの強化がつく（やり直すと上書き）。</small></span>'));L.append(fitm('所持金',p.gold.toLocaleString()+'G'));
+  const W=[...new Set([p.w].concat(p.bag||[]).filter(v=>v>=0))],A=[...new Set((p.eq||[]).concat(p.abag||[]).filter(v=>v>=0))];
+  if(!V125TG||(V125TG.k==='w'&&!W.includes(V125TG.v))||(V125TG.k==='a'&&!A.includes(V125TG.v)))V125TG=p.w>=0?{k:'w',v:p.w}:A.length?{k:'a',v:A[0]}:null;
+  const h=document.createElement('p');h.style.cssText='margin:8px 0 4px;color:#ffe9a0';h.textContent='エンハンスメントをほどこす装備';L.append(h);const box=document.createElement('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px';
+  const chip=(k,v,src,nm,eq)=>{const b=document.createElement('button');const on=V125TG&&V125TG.k===k&&V125TG.v===v;b.style.cssText='display:flex;flex-direction:column;align-items:center;width:64px;padding:4px 2px;font-size:9px;line-height:1.2;border-radius:8px;border:2px solid '+(on?'#ffd040':'rgba(255,255,255,.2)')+';background:'+(on?'rgba(120,90,20,.6)':'rgba(20,30,40,.8)')+';color:#fff';b.innerHTML='<img src="'+src+'" width="34" height="34">'+nm+(eq?'<br><span style="color:#7dffa0">装備中</span>':'');b.onclick=()=>{V125TG={k,v};v118MageUI(true)};box.append(b)};
+  W.forEach(v=>{try{chip('w',v,icoW(v),wn(v),v===p.w)}catch(e){}});A.forEach(v=>{try{chip('a',v,icoA(v),dn(v),(p.eq||[]).includes(v))}catch(e){}});L.append(box);
+  if(!V125TG){L.append(fitm('<b style="color:#ff9a7a">エンハンスメントできる装備がない</b>'));try{v88Back(L)}catch(e){}$('bp').classList.add('on');return}
+  const T0=V125TG;let E;if(T0.k==='w'){const ti=T0.v/100|0;E=((p.v118enh||{})[ti]||[]);L.append(fitm('<img src="'+icoW(T0.v)+'" width="32" height="32" style="vertical-align:middle"> <b>'+wn(T0.v)+'</b><br><small>'+(E.length?E.map(k=>'✦'+V118EN[k][0]+'：'+V118EN[k][1]).join('<br>'):'まだ強化されていない')+'</small>'))}
+  else{E=v125AEOf(T0.v);L.append(fitm('<img src="'+icoA(T0.v)+'" width="32" height="32" style="vertical-align:middle"> <b>'+dn(T0.v)+'</b><br><small>'+(E.length?E.map(([k,x])=>'✦'+v125AEDesc(k,x)).join('<br>'):'まだ強化されていない')+'</small>'))}
+  const M=v85Mats();const lk=Object.keys(M).filter(k=>M[k]>0&&k.endsWith(':3')&&!v118IsBossI(+k.split(':')[0])),bk=Object.keys(M).filter(k=>M[k]>0&&k.endsWith(':2')&&v118IsBossI(+k.split(':')[0]));
+  v118MatPick(L,'通常の魔物のレジェンド素材',lk,2,V118SEL.l);v118MatPick(L,'ボスのエピック素材',bk,2,V118SEL.b);const can=p.gold>=250000&&V118SEL.l.size===2&&V118SEL.b.size===2;
+  const go=btn(E.length?'もう一度エンハンスする（上書き）':'エンハンスする',()=>{if(!(p.gold>=250000&&V118SEL.l.size===2&&V118SEL.b.size===2))return;if(E.length&&!confirm('今の強化は消えて、新しい3つの強化に上書きされます。よろしいですか？'))return;
+    p.gold-=250000;[...V118SEL.l,...V118SEL.b].forEach(k=>{const[i,r]=k.split(':').map(Number);v85Add(i,r,-1)});
+    if(T0.k==='w'){const ks=Object.keys(V118EN),pick=[];while(pick.length<3){const k=ks[Math.floor(Math.random()*ks.length)];if(!pick.includes(k))pick.push(k)}p.v118enh=p.v118enh||{};p.v118enh[T0.v/100|0]=pick;try{Object.keys(ICO).forEach(k=>{if(/^w/.test(k))delete ICO[k]})}catch(e){}save(1);hud();v118EnhFx(pick)}
+    else{const pick=v125RollAE();p.v125ae=p.v125ae||{};p.v125ae[T0.v]=pick;try{Object.keys(ICO).forEach(k=>{if(/^a/.test(k))delete ICO[k]})}catch(e){}save(1);try{ringApply()}catch(e){}hud();v118S('royal');busy=true;v101Talk('宮廷魔導士',['「'+dn(T0.v)+'」に魔力を宿した！','<span style="color:#c8a0ff">'+pick.map(([k,x])=>'✦'+v125AEDesc(k,x)).join('<br>')+'</span>'],()=>{v118MageUI(true)})}},!can);
+  go.style.cssText='margin:12px 0;padding:10px;font-size:15px;width:100%';L.append(go);if(!can)L.append(fitm('<small style="opacity:.7">'+(p.gold<250000?'お金が足りない。':'素材をえらんでください。')+'</small>'));
+  try{v88Back(L)}catch(e){L.append(btn('もどる',()=>{busy=false;$('bp').classList.remove('on')}))}$('bp').classList.add('on')};
+
+/* =================== ゆらゆらうごめくオーラ =================== */
+function v125Inj(src,mk){if(typeof src==='string'&&src.startsWith('<svg'))src=svgU(src);const s=v124Dec(src);if(!s)return null;const m=s.match(/<svg[^>]*>/);if(!m)return null;const vb=(m[0].match(/viewBox=['"]([^'"]+)['"]/)||[])[1]||'0 0 64 64';const[vx,vy,vw,vh]=vb.split(/[\s,]+/).map(Number);const inner=s.slice(m.index+m[0].length,s.lastIndexOf('</svg>'));
+  return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(m[0]+mk(vx+vw/2,vy+vh/2,Math.min(vw,vh)/2)+'<g>'+inner+'</g></svg>')}
+function v125AuraSVG(id,c1,c2,cx,cy,R,dur){const f=n=>n.toFixed(1);let s="<defs><radialGradient id='"+id+"g'><stop offset='.3' stop-color='"+c1+"' stop-opacity='.85'/><stop offset='.75' stop-color='"+c2+"' stop-opacity='.35'/><stop offset='1' stop-color='"+c2+"' stop-opacity='0'/></radialGradient><filter id='"+id+"b' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='"+f(R*.07)+"'/></filter></defs>";
+  s+="<circle cx='"+f(cx)+"' cy='"+f(cy)+"' r='"+f(R*.9)+"' fill='url(#"+id+"g)'><animate attributeName='r' values='"+f(R*.78)+";"+f(R*.98)+";"+f(R*.84)+";"+f(R*.78)+"' dur='"+dur+"s' repeatCount='indefinite'/><animate attributeName='opacity' values='.75;1;.8;.75' dur='"+(dur*1.3).toFixed(1)+"s' repeatCount='indefinite'/></circle>";
+  s+="<g filter='url(#"+id+"b)' opacity='.75'><animateTransform attributeName='transform' type='rotate' from='0 "+f(cx)+" "+f(cy)+"' to='360 "+f(cx)+" "+f(cy)+"' dur='"+(dur*2.2).toFixed(1)+"s' repeatCount='indefinite'/>";
+  for(let i=0;i<5;i++){const a=i/5*6.283,x=cx+Math.cos(a)*R*.66,y=cy+Math.sin(a)*R*.66;s+="<ellipse cx='"+f(x)+"' cy='"+f(y)+"' rx='"+f(R*.2)+"' ry='"+f(R*.32)+"' fill='"+(i%2?c1:c2)+"' transform='rotate("+f(a*57.3+90)+" "+f(x)+" "+f(y)+")'><animate attributeName='ry' values='"+f(R*.22)+";"+f(R*.4)+";"+f(R*.22)+"' dur='"+(dur*.6+i*.13).toFixed(2)+"s' repeatCount='indefinite'/></ellipse>"}
+  return s+"</g>"}
+{const a0=v121Aura;v121Aura=function(src){const r=v125Inj(src,(cx,cy,R)=>v125AuraSVG('v125m','#3a9aff','#7ad8ff',cx,cy,R,2.2));return r||a0.apply(this,arguments)}}
+{const g0=v122Glow;v122Glow=function(src){const r=v125Inj(src,(cx,cy,R)=>v125AuraSVG('v125e','#a070ff','#ff6ad8',cx,cy,R,1.8));return r||g0.apply(this,arguments)}}
+function v125IcoA(v){try{const enh=v125AEOf(v).length>0;if(!(v>=1e7)&&!enh)return null;const k='a'+v+(enh?'e':'');if(ICO[k])return ICO[k];let s=armSVG(itS(v),itT(v));if(v>=1e7)s=v121Aura(s);if(enh)s=v122Glow(s);return ICO[k]=s}catch(e){return null}}
+try{Object.keys(ICO).forEach(k=>{if(/^[war]/.test(k))delete ICO[k]})}catch(e){}
+
+/* ===================== 0.84（パッチノート0.61）その2：エリア説明・ストーリー ===================== */
+/* ---------- 初めて入ったエリアの説明 ---------- */
+const V125ZD={g:'おだやかな草原。スライムやイノシシなど、弱い魔物が多い。冒険の第一歩にぴったりの場所。',
+ d:'極高温の厳しい環境。時々砂嵐や磁気嵐が吹き荒れ、バフやデバフを受ける。サソリやワームなどの砂漠に適応したモンスターが見られる。奥地には古代の王の墓があるらしい……',
+ w:'ぬかるんだ沼地が広がる湿った土地。ヒルやアナコンダなど、水辺の魔物が潜む。沼の奥には三つ首のヒドラがいるという……',
+ s:'吹雪が吹きつける極寒の山。ユキヒョウや白熊、イエティが住む。山の上には、古い祠を守るガーゴイルがいるらしい……',
+ r:'溶岩が流れる灼熱の山。火に強い魔物が多く、水属性の攻撃がよく効く。サラマンダーや恐竜が闊歩している。',
+ u:'死者が眠る暗黒の墓地。骸骨やデュラハンなどのアンデッドがさまよう。アンデッドには聖なる力がよく効き、毒は効かない。',
+ j:'木々が生い茂る熱帯の森。ゴリラやパンダなど、力の強い動物が多い。森の奥には「暴虐の大樹」が根を張っている。',
+ m:'光るキノコに照らされた幻想的な森。変わった虫や鳥が暮らしている。神聖な白い鳥が見られることも。',
+ c:'光の届かない暗い洞窟。岩にまぎれた擬態鉱石やミミックに注意。最奥にはゴブリンロードがいる。',
+ e:'果てしなく広がる海。カニやイカなど海の魔物が泳いでいる。',z:'光の届かない深い海の底。潜水服がないと長くはいられない。見たこともない生き物が潜んでいる。',
+ kr:'大地が裂け、谷が口を開ける荒れ地。峡谷の奥は、さらに深い地底へとつながっているらしい……',
+ ho:'かつてベルーガをまつった古城の跡。聖なる騎士や審査官が今もさまよっている。祭壇は空の上にある……',al:'天にそびえる神聖な祭壇。堕天使ベルーガが待ち受ける、バース大陸の頂。',
+ py:'砂漠の奥にそびえる古代の王の墓。ミイラや遺跡の守り人が侵入者を拒む。最奥には王が眠っている。',tp:'ジャングルの奥に眠る古い寺院。仮面の呪術師が祭壇を守っている。',ta:'呪術の儀式が行われていた祭壇。黒い稲妻に気をつけて。',
+ hu:'草原のはずれにある廃屋。野犬たちのねぐらになっている。',sv:'乾いた草原が広がるサバンナ。足の速い獣や、群れで狩りをする魔物がいる。',
+ ug:'地上より古い時代が残る地下の世界。発光する植物が道を照らしている。',ul:'地底に広がる静かな湖。電気ウナギなど水の魔物が潜んでいる。',un:'終焉の龍リーパードラゴンの巣。近づく者は生きて帰れないという……',
+ um:'マントルの熱が伝わる地底の中層。マントルタートルや恐竜の生き残りがいる。',ud:'地底のもっとも深い場所。大滝と、浄化の馬・麒麟の伝説が残っている。',uc:'地底に残された古い教会。誰がここで祈っていたのだろうか。',
+ hl:'赤い大地と溶岩の川が広がる異世界。鬼や悪魔がうごめいている。溶岩に入ると大ダメージを受ける。',ua:'地獄の門を開いた儀式の跡。不気味な紋章が床に刻まれている……',
+ dj:'武術の修行に励む犬たちの道場。師匠に鍛えてもらえるかもしれない。',dw:'滝に打たれて心身をきたえる修行場。',
+ kg:'王国へと続くおだやかな平原。',kd:'バース大陸でいちばん栄えた城下町。港からはダイアド大陸への船が出ている。',kh:'ダイアド大陸へ向かう船が出る港。',
+ mf:'魔力があふれる神秘の森。ウィッチやパンサー、トレントなど、魔法に通じた魔物が多い。',df:'大精霊の力がゆがみ、枯れ果てた森。腐食した生き物や彷徨い人がさまよっている。',sc:'大精霊が眠る聖域。清らかな空気に満ちている。',
+ yp:'ダイアド大陸の玄関口となる大きな港町。旅の準備はここで整えよう。',yg:'どこまでも続く大草原。草原の町を拠点に、多くの犬たちが暮らしている。',yv:'大草原にある、のどかな町。町長の犬が旅人を歓迎してくれる。',
+ yo:'湯けむりが立ちのぼる温泉地帯。温泉スライムやカピバラがのんびり暮らしている。',yt:'温泉宿が立ち並ぶにぎやかな街。温泉に入ると、ふしぎな効果が得られる。',
+ yl:'龍が流した涙からできたという湖。湖の主が潜んでいるらしい。雨の日に釣り糸をたらしてみよう。',ym:'巨大な隕石が落ちた跡にできたクレーター。草食獣と、それを狙う肉食獣の狩り場になっている。',
+ yi:'すべてが凍りついた極寒の大地。体が凍えて動けなくなることもある。神話の氷結狼が眠るという。',yw:'雪に埋もれた小さな村。吹雪の中でも、犬たちはたくましく暮らしている。',
+ yk:'宝石や鉱石が眠る鉱山。つるはしで壁を掘ると、お宝が見つかることがある。',yr:'黒い原油を精製する工場。油まみれの魔物がうごめいている。',yc:'結晶がきらめく洞窟。クリスタルの魔物が住みついている。',yq:'鉱夫たちが暮らす活気ある町。掘った宝石は買取所で売れる。',
+ yd:'入るたびに形を変える地下迷宮。深くなるほど魔物は強くなる。最下層の宝物庫には財宝が眠るという……',y1:'雲に届くほど高い高原。空気が薄く、山頂へはケーブルカーで登れる。',
+ ye:'古代の遺物や化石が眠る発掘地。太古の機械や骨の怪物が掘り起こされている。',yh:'考古学者たちが集まる町。化石は買取所で高く売れる。',
+ yx:'魔物の遺伝子を研究する謎の施設。実験で生まれた異形の魔物が徘徊している……',yz:'空間がゆがみ、別の次元へとつながる門。誰が、何のために作ったのか……',yy:'次元のはざまに浮かぶ、何もない世界。宇宙の生き物が現れることがある。',
+ yf:'研究所から漏れ出した薬品で、生き物の姿が変わってしまった森。酸を吐く植物や変異した狼に注意。',ysu:'硫黄のにおいが立ちこめる危険な温泉地。毒をもつ魔物が多い。',yj:'打ち捨てられた工場の跡。タールや瓦礫が魔物になって動きだしている。',
+ yH:'研究所とつながっていたといわれる廃病院。看護師や医療器具が魔物になってさまよう。院長室には恐ろしい医者がいるらしい……',yW:'病院の地下に広がる下水道。ビヘッドリザードが潜み、先は刑務所へとつながっている。',
+ yPo:'凶悪な囚人が収容される刑務所。汚職した看守や暴走ロボットがいて、中は無法地帯になっている。警察長の部屋には鬼看守がいる……'};
+const V125ZA={yn:'yd',y2:'y1',y3:'y1',yH1:'yH',yH2:'yH',yH3:'yH',yHw:'yH',yPB:'yPo',yP1:'yPo',yP2:'yPo',yPc:'yPo',ys:'e',di:'dj',ds:'dj'};
+var V125ZQ=null;
+function v125ZonePop(z){const key=V125ZA[z]||z,txt=V125ZD[key];if(!txt)return;p.flags=p.flags||{};p.flags.v125zv=p.flags.v125zv||{};if(p.flags.v125zv[key])return;p.flags.v125zv[key]=1;save(1);
+  const nm=ZN[key]||ZN[z]||'',col=(ZI[z]&&ZI[z].c)||(ZI[key]&&ZI[key].c)||'#ffe9a0';const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:10075;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center';
+  const b=document.createElement('div');b.style.cssText='background:linear-gradient(180deg,rgba(26,34,48,.97),rgba(14,20,30,.97));border:2px solid '+col+';border-radius:14px;padding:16px 18px;color:#f4f8ff;max-width:min(440px,90vw);box-shadow:0 0 24px rgba(0,0,0,.6)';
+  b.innerHTML='<div style="font-size:11px;letter-spacing:.3em;opacity:.7">NEW AREA</div><div style="font-size:22px;font-weight:bold;color:'+col+';margin:2px 0 8px">'+nm+'</div><div style="font-size:14px;line-height:1.7">'+txt+'</div>';const c=btn('とじる',()=>{o.remove();busy=false});c.style.cssText='margin-top:12px;width:100%;padding:8px';b.append(c);o.append(b);o.onclick=ev=>{if(ev.target===o){o.remove();busy=false}};busy=true;document.body.append(o);
+  b.animate([{opacity:0,transform:'translateY(10px) scale(.96)'},{opacity:1,transform:'none'}],{duration:350})}
+{const z0=zoneChk;zoneChk=function(x,y){const before=curZ;const r=z0.apply(this,arguments);try{if(curZ!==before&&curZ&&curZ!=='i'&&curZ!=='x'){const z=curZ;clearTimeout(V125ZQ);V125ZQ=setTimeout(()=>{const t=()=>{if(busy||$('btl').classList.contains('on')){V125ZQ=setTimeout(t,800);return}if(curZ===z)v125ZonePop(z)};t()},1600)}}catch(e){}return r}}
+
+/* ---------- ストーリーの犬たち ---------- */
+const V125ST=[
+ {id:'elder',inn:0,nm:'長老の犬',bi:3,acc:'band',st:[[0,['おお……目を覚ましたか。お主、空から落ちてきたんじゃよ。','ここはバース大陸。わしら犬たちが暮らす世界じゃ。','お主の世界では「チワワ」と呼ばれておったのか。小さな体に、不思議な力を感じるのう。','まずは草原の魔物で、この世界に体を慣らすとよい。困っておる犬がいたら、話を聞いてやってくれ。']],
+   [2,['草原の魔物を退けたか！ 見かけによらず頼もしいのう。','南の砂漠、東の湿地帯……各地の犬たちが魔物に悩まされておる。','昔はこんなことはなかった。ベルーガ様が大陸を見守っておられた頃は……']],
+   [11,['ベルーガ様の話をしておこう。','かつてベルーガ様は、犬たちの祈りを受ける神聖な神じゃった。','じゃが、祈りの力を集めるうちに、心に野心が芽生えた。もっと力を、もっと崇拝を……とな。','今ではあの方は「堕天使」と呼ばれておる。魔物が荒れ狂うのも、そのせいかもしれん。']],
+   [33,['ベルーガを鎮めてくれたのか……！ 大陸の犬たちを代表して礼を言うぞ。','じゃが、ひとつ気になることがある。神が自ら堕ちるとは思えんのじゃ。','誰かがベルーガ様に「力」をささやいた……そんな言い伝えが、古い書物に残っておる。']],
+   [58,['海の向こうのダイアド大陸へ行くそうじゃな。','もっと強くなって、もっと多くの犬を助けたい……お主らしいのう。','気をつけて行くんじゃぞ。お主はもう、この大陸の英雄じゃ。']]]},
+ {id:'desert',inn:2,nm:'隊商の犬',bi:5,acc:'apron',st:[[2,['砂漠は昼も夜も過酷だ。暑さだけじゃない、砂嵐や磁気嵐で体の調子がおかしくなる。','最近、巨大なデスワームが隊商を襲うんだ。あいつがいる限り、商売にならない……']],[4,['デスワームを倒してくれたって!? これで砂漠を渡れる！','お礼に教えてやろう。砂漠の奥にはピラミッドがあって、古代の王が眠っているらしい。']]]},
+ {id:'swamp',inn:3,nm:'釣り人の犬',bi:6,acc:'band',st:[[4,['湿地帯は足元がぬかるんで歩きにくいだろう。ヒルやアナコンダには気をつけな。','沼の奥には三つ首のヒドラがいる。あいつのせいで魚が全然釣れないんだ。']],[7,['ヒドラがいなくなって、沼がずいぶん静かになったよ。','あんた、空から落ちてきたんだってな。……この世界も、案外悪くないだろ？']]]},
+ {id:'jungle',inn:6,nm:'探検家の犬',bi:2,acc:'band',st:[[7,['ジャングルへようこそ！ ゴリラにパンダ、ここは動物の楽園……と言いたいところだが。','森の奥に「暴虐の大樹」が根を張ってから、動物たちが凶暴になったんだ。']],[11,['大樹を倒したのか！ 森の空気が軽くなった気がするよ。','北の洞窟はもっと暗くて危険だ。ミミックに気をつけな。']]]},
+ {id:'snow',inn:1,nm:'山小屋の犬',bi:4,acc:'band',st:[[11,['寒いだろう、火にあたっていきな。','雪山には、イエティやガーゴイルが出る。','ガーゴイルは何かを守っているようだ……昔の神殿の名残かもしれないな。']],[19,['雪山の守護者を倒したんだってな。','ガーゴイルが守っていたのは、ベルーガ様をまつる古い祠だったらしい。……今は誰も祈らないけどな。']]]},
+ {id:'volcano',inn:4,nm:'鍛冶屋の犬',bi:1,acc:'apron',st:[[19,['ここは火山。熱で鉄を打つにはもってこいの場所さ。','でもサラマンダーやティラノサウルスが暴れて、鉱石を取りに行けないんだ。']],[22,['助かったよ！ これでまた鍛冶ができる。','あんたの武器、いい腕の犬が作ったな。大事にしな。']]]},
+ {id:'grave',inn:5,nm:'墓守の犬',bi:7,acc:'band',st:[[22,['ここは死者が眠る墓地……のはずが、最近は骸骨やデュラハンが歩き回っている。','アンデッドには聖なる力がよく効く。魔法「ホーリー」を覚えるといい。毒はまったく効かないから気をつけな。']],[26,['モータルエッジまで倒すとは……！ 墓地もようやく静かになった。','死者たちが言っていたよ。「天の祭壇の主が、我らの眠りを乱している」と。']]]},
+ {id:'mush',inn:7,nm:'学者の犬',bi:0,acc:'band',st:[[26,['発光キノコの森は、不思議な生き物の宝庫だ。研究のしがいがある！','シャインバードの羽は、神聖な力をおびているという。ベルーガ様の使いだった鳥らしい。']],[30,['ありがとう、研究が進んだよ。','……この大陸の魔物は、どれも「聖なる力」がゆがんだような気配がする。源は、空の祭壇かもしれない。']]]},
+ {id:'church',inn:10,nm:'神官の犬',bi:3,acc:'apron',st:[[30,['ここは古城跡の教会。かつてはベルーガ様をまつる、大陸でいちばんの聖地でした。','ベルーガ様は犬たちの祈りを受けて輝く、慈悲深い神でした。','けれど力をつけるうちに、その心は野心に染まり……天を追われた堕天使となってしまったのです。','どうか、あの方を止めてください。祭壇の先で待っています。']],[33,['ベルーガ様を……鎮めてくださったのですね。','最後に、あの方はこうつぶやいたそうです。「次元の……声が……わたしを……」と。','次元の声……いったい何のことなのでしょう。']]]},
+ {id:'under',inn:12,nm:'調査隊の犬',bi:5,acc:'band',st:[[33,['地底へようこそ。ここは地上よりずっと古い世界だ。','リーパードラゴンという終焉の龍が、地底の奥に巣くっている。']],[41,['リーパードラゴンを倒したのか……。','巣の奥の岩壁に、奇妙な紋章が刻まれていた。円の中に三本の線……どこかで見たような。']]]},
+ {id:'hell',inn:17,nm:'迷い込んだ犬',bi:6,acc:'band',st:[[41,['た、助けて……気づいたらここにいたんだ。','黒いローブの者たちが、赤い祭壇で何かの儀式をしていた。地獄の門を開いたのは、あいつらだ……！']],[46,['イグニスを倒してくれたんだね！','あのローブの者たち、胸に「円に三本の線」の紋章をつけていた。……「次元教団」って名乗っていたよ。']]]},
+ {id:'magic',inn:20,nm:'魔女の犬',bi:7,acc:'apron',st:[[46,['魔法の森へようこそ。ここは魔力があふれる場所よ。','でも森の奥で、大精霊様の様子がおかしいの。忌み子のトロールまで暴れだして……']],[58,['大精霊様を救ってくれてありがとう。','大精霊様は、だれかに魔力をゆがめられていたの。森に残っていた魔法陣……あれは次元の扉を開くためのものだったわ。','海の向こうのダイアド大陸にも、同じ魔法陣があるといううわさよ。']]]},
+ {id:'sailor',inn:19,alt:21,nm:'船乗りの犬',bi:2,acc:'band',st:[[46,['王国の港から、海の向こうのダイアド大陸へ船が出ているぜ。','あんたほどの腕なら、むこうの犬たちもきっと頼りにするだろうさ。']],[58,['もっと強くなって、もっと多くの犬を助けたい……か。いい目をしてるな。','ダイアド大陸は広いぞ。行ってこい、英雄！']]]},
+ {id:'port',inn:23,nm:'港の案内犬',bi:1,acc:'band',st:[[58,['ようこそ、ダイアド大陸へ！ ここはダイアド大港だ。','この大陸には、バース大陸よりも強い魔物がいる。でも、困っている犬もたくさんいるんだ。','まずは北の大草原の町に行ってみるといい。']],[70,['あんた、あちこちで犬助けをしてるんだってな。うわさになってるぞ！']]]},
+ {id:'mayor',inn:25,nm:'町長の犬',bi:3,acc:'band',st:[[59,['大草原の町へようこそ。町長として歓迎するよ。','バース大陸の英雄だって？ 頼もしいな。この町のまわりの魔物に手を焼いていてね。']],[67,['おかげで町は平和になったよ。','南の隕石の跡地には、百獣の王と呼ばれるライオンがいる。気をつけて。']]]},
+ {id:'onsen',inn:24,nm:'温泉宿の犬',bi:0,acc:'apron',st:[[61,['温泉街へようこそ！ 疲れたら温泉に入っていって。','ただ、温泉スライムやカピバラ親分が湯船を占領して困っているの。']],[67,['温泉が取り戻せたわ！ ありがとう。','最近、白い服の犬たちが源泉を調べに来ていたの。……なんだか、いやな感じだったわ。']]]},
+ {id:'ice',inn:26,nm:'氷結の村の長',bi:4,acc:'band',st:[[74,['氷結の村へようこそ。ここは一年中凍っている。','神話の氷結狼フェンリルが目覚めてから、吹雪がやまないのだ。']],[79,['フェンリルを鎮めてくれたか……。吹雪がやんだ。','フェンリルの首輪に、あの紋章があった。円に三本の線……何者かが、神話の獣まで操っているのか。']]]},
+ {id:'mine',inn:27,nm:'鉱夫の犬',bi:1,acc:'band',st:[[79,['鉱山の町へようこそ！ つるはしが欲しけりゃ言ってくれ。','鉱山の奥には、ヘカトンケイルって化け物が住みついちまった。']],[84,['ヘカトンケイルを倒すとは、たいしたもんだ！','掘り出した宝石を、高く買っていく白衣の連中がいるんだ。研究所がどうとか言ってたな。']]]},
+ {id:'dig',inn:30,nm:'考古学者の犬',bi:5,acc:'apron',st:[[86,['発掘地の町へようこそ。ここでは古代の化石や遺物が見つかる。','太古の機械や、骨の混合獣……古代には、今よりずっと進んだ文明があったらしい。']],[92,['発掘で見つかった石板に、こう刻まれていた。','「次元の扉を開く者、世界を束ねる」……。','東のゲノム研究所と、虚空の地の次元ポータル。どちらも、この言葉とつながっている気がする。']]]},
+ {id:'rumor',inn:28,nm:'うわさ好きの犬',bi:6,acc:'band',st:[[92,['ゲノム研究所で、魔物の遺伝子をいじっている連中がいるらしい。','そいつら、胸に円と三本の線の紋章をつけてるんだってさ。……「次元教団」っていうらしい。']],[102,['研究所の次は廃病院だ。Dr.バニッシュって医者が、患者で実験をしていたんだと。','あいつも教団から金をもらっていたってうわさだ。']],[113,['刑務所の地下にも、教団の息がかかった看守がいるらしいぜ。','……この世界の裏で、何かが動いてる。あんたも気をつけな。']]]}];
+var V125NK=new Map();
+(()=>{try{const used=new Set();const place=n=>{const I=INNS[n.inn];if(!I)return;const[ix,iy]=I;let best=null,bd=1e9;for(let y=iy-7;y<=iy+7;y++)for(let x=ix-7;x<=ix+7;x++){const c=MAP[y]&&MAP[y][x];if(!c||BLK.includes(c))continue;const d=Math.hypot(x-ix,y-iy);if(d<2.5||d>7.5)continue;
+    try{if(AREA(x,y)!=='out')continue}catch(e){}const k=y*W0+x;if(V90ACT[k]||(V110.sqk&&V110.sqk.has(k))||used.has(k))continue;let ok=true;for(let b=-1;b<=1&&ok;b++)for(let a=-1;a<=1;a++){const q=MAP[y+b]&&MAP[y+b][x+a];if(!q||BLK.includes(q)){ok=false;break}if(V110.sqk&&V110.sqk.has((y+b)*W0+x+a)){ok=false;break}}if(!ok)continue;if(d<bd){bd=d;best=[x,y]}}
+    if(best){n.x=best[0];n.y=best[1];used.add(best[1]*W0+best[0]);V125NK.set(best[1]*W0+best[0],n);return true}return false};V125ST.forEach(n=>{if(!place(n)&&n.alt!==undefined){n.inn=n.alt;place(n)}})}catch(e){console.warn('v125 npc',e)}})();
+function v125Stage(n){const q=qn();let s=-1;n.st.forEach(([m],i)=>{if(q>=m)s=i});return s}
+function v125New(n){const s=v125Stage(n);const h=((p.flags||{}).v125nh||{})[n.id];return s>=0&&(h===undefined||h<s)}
+function v125Talk(n){const s=v125Stage(n);busy=true;if(s<0){v101Talk(n.nm,['やあ、旅の犬かい？ ……今はまだ、話すことはないかな。'],()=>{busy=false});return}p.flags=p.flags||{};p.flags.v125nh=p.flags.v125nh||{};p.flags.v125nh[n.id]=s;save(1);v101Talk(n.nm,n.st[s][1],()=>{busy=false})}
+{const m0=move;move=function(dx,dy){try{if(!busy&&p&&V125NK.size){const k=(p.y+dy)*W0+p.x+dx;const n=V125NK.get(k);if(n){try{if(AREA(p.x,p.y)!=='out')return m0.apply(this,arguments)}catch(e){}fdir=dx>0?1:dx<0?-1:fdir;v125Talk(n);return}}}catch(e){}return m0.apply(this,arguments)}}
+{const d0=drawBig;drawBig=function(gx,gy,ph){const r=d0.apply(this,arguments);try{if(!V125NK.size||AREA(p.x,p.y)!=='out')return r;const t=performance.now()/1000;V125NK.forEach(n=>{if(n.x<gx-2||n.x>gx+VW+2||n.y<gy-2||n.y>gy+VH+3)return;const X=n.x*T,Y=n.y*T;try{dogNPC(X,Y,n.bi,ph||t,n.acc)}catch(e){}
+  cx.font='bold 10px sans-serif';const w=cx.measureText(n.nm).width+10;cx.fillStyle='rgba(40,30,10,.85)';cx.fillRect(X+16-w/2,Y-34,w,14);cx.fillStyle='#ffe9a0';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n.nm,X+16,Y-27);
+  if(v125New(n)){const yy=Y-52+Math.sin(t*4)*3;cx.fillStyle='#ffd040';cx.beginPath();cx.arc(X+16,yy,9,0,7);cx.fill();cx.strokeStyle='#7a5a00';cx.lineWidth=1.5;cx.stroke();cx.fillStyle='#3a2a00';cx.font='bold 13px sans-serif';cx.fillText('!',X+16,yy+1)}})}catch(e){}return r}}
+/* 話の続きがあるときは知らせる */
+var V125LQ=-1;setInterval(()=>{try{if(!p||busy)return;const q=qn();if(V125LQ<0){V125LQ=q;return}if(q===V125LQ)return;V125LQ=q;const L=V125ST.filter(n=>n.x!==undefined&&v125New(n)&&n.st.some(([m])=>m===q));if(L.length)setTimeout(()=>{try{say('（'+L.map(n=>(NAMES[n.inn]||'')+'の'+n.nm).join('、')+'が、何か話したそうにしている）')}catch(e){}},4600)}catch(e){}},1000);
 
 var V114READY=true;
 
