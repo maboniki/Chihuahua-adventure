@@ -25172,6 +25172,15 @@ const v147sFa=()=>v139Sc((g,W,H,t,i,k,u)=>{if(i>=2){V147S[i===2?'loom':'walk'](g
 setInterval(()=>{try{if(!p||busy||!p.flags)return;const q=qn();for(let n=q;n<=q+1;n++)for(const k in V147T){if(+k.split('.')[0]!==n)continue;const D=V147T[k],O=D[3]||{};D[1].concat(O.n||[],O.c||[]).forEach(m=>{const f=FOES.find(f=>f&&f[0]===m[0]);if(f)img(f[1])});for(const z of[D[0],O.nz,O.cz])if(z&&!V141BI[z]){v141Img(z);return}}const X=[[52,56,'df'],[59,62,'yt'],[73,81,'yw'],[78,86,'yq'],[80,86,'yk'],[83,90,'yj'],[69,72,'ysu'],[69,72,'yg']];for(const[a,b,z]of X)if(q>=a&&q<=b&&!V141BI[z]){v141Img(z);return}if(q>=52&&q<=54)[0,1,2].forEach(s=>{try{img(icoA(v101AV(s)))}catch(e){}})}catch(e){}},1100);
 try{GUIDE.push(['アップデート1.05の内容',['【ストーリー】クエスト2〜84の、ひとりごとだけだった場面にムービーがついた。すべてのムービーが、最大60コマ/秒でなめらかに動き、場面もなめらかに切りかわる。','【歩き】脚の動きをつくりなおした。動くとチワワのまわりが黒くふちどられることがあるのを直した。','【見た目】背の高い姿でも、壁・カウンター・建物に頭がかくれない。戦闘では、大きな敵より手前に立つ。','【バーサーカー】攻撃力の上昇を+10%に、防具の防御力の減少を1つにつき-2に。「月華血絶残」は1ヒットごとに当たるかどうかが決まる。','【エルドリッチ】異端化中の必殺技を2ページに分けた。','【音】敵のほえ声を、本物の獣に近い、荒々しい声にした。ほえるときに出ていた「ガオォォ」などの文字は消した。','【画面】ミニマップが広い範囲をうつすようになった（虫めがねで3段階）。町の犬との会話の文字を大きくした。','【修正】死の森の門までの道、ビーチハウスの床下、装備中の王国の武器がインベントリに出ない問題、長老の会話の「そ：れ」。']])}catch(e){}
 
+/* ---- 1.15：演出中にもとの絵をかくすしくみ。技が重なっても、最後の1つが終わったら必ず元にもどす ---- */
+var V155S=new Set();
+function v155On(el,ms){const k={u:performance.now()+ms*1.6+2500};(el._v155||(el._v155=[])).push(k);V155S.add(el);el.style.visibility='hidden';return k}
+function v155Top(el,k){const L=el._v155;return!L||!L.length||L[L.length-1]===k}
+function v155Off(el,k){const L=el._v155;if(!k||!L)return;const i=L.indexOf(k);if(i>=0)L.splice(i,1);if(!L.length){el.style.visibility='';V155S.delete(el)}}
+function v155Clr(){V155S.forEach(el=>{el._v155=[];el.style.visibility=''});V155S.clear();const h=$('hero');if(h){h._v155=[];h.style.visibility=''}}
+/* みはり：止まってしまった演出のせいで、消えたままにならないように */
+setInterval(()=>{try{const n=performance.now();V155S.forEach(el=>{(el._v155||[]).slice().forEach(k=>{if(k.u<n)v155Off(el,k)})});const h=$('hero');if(h&&h.style.visibility==='hidden'&&!(h._v155&&h._v155.length))h.style.visibility='';const im=$('heroimg'),o=$('v143nw');if(im&&im.style.visibility==='hidden'&&(!o||o.style.display==='none'||!o.complete||!o.naturalWidth))im.style.visibility=''}catch(e){}},250);
+{const f0=fight;fight=function(){try{v155Clr()}catch(e){}return f0.apply(this,arguments)}}
 /* ===================== 1.06 ①：ボスの技の演出（部品） ===================== */
 var G8=null,U8=1,W8=0,H8=0,T8=0;const V148={},V148SP=new Map(),R8=v142R,E8=v142E,S8=v142W,C8=v142C,s8=Math.sin,c8=Math.cos,PI8=Math.PI;
 const P8=Object.assign({},V140C,{sand:['#a8702a','#f0c878','#fff2d0'],rock:['#6a4a2a','#c8a070','#ffe8c8'],pink:['#d03a90','#ff9ad8','#fff0fa'],void:['#5a1ae0','#c080ff','#ffffff'],bone:['#8a7a5a','#efe4c8','#ffffff'],honey:['#b06a00','#ffb82a','#fff0a8'],sulfur:['#8a8a00','#e8e03a','#ffffc0'],venom:['#5a1a9a','#c060ff','#d8ff90'],gold:['#c08010','#ffd84a','#fffbe0'],citrus:['#e07a00','#ffc02a','#fff6b0'],cyan:['#0a80d0','#5ae0ff','#ffffff'],acid:['#3a8a10','#a0ff3a','#f0ffd0'],night:['#140a34','#5a3ab0','#c8b8ff'],white:['#8a9ab0','#e8f0ff','#ffffff']});
@@ -25248,13 +25257,13 @@ async function v148Run(F,a,b,c,o){o=o||{};const O=ovl(),W=O.W,H=O.H,TT=o.all?(v1
  S.f=S.y+34*U;S.d=v151Al(a)?-1:1;S.fl=S.d<0;
  /* 口・手のあたり */S.mx=S.ax+S.d*S.aw*(F.m?F.m[0]:.32);S.my=S.ay+S.ah*(F.m?F.m[1]:-.16);
  const T=F.T,tm=[];(F.s||[]).forEach(([t,k])=>tm.push(setTimeout(()=>v142S(k),t*1000)));(F.q||[]).forEach(t=>tm.push(setTimeout(()=>{try{quake()}catch(e){}},t*1000)));
- const vis=a.style.visibility;let bad=0,lt=0,av=16,fn=0,low=0;const me={};V148ON=me;try{if(S.im&&!F.nb)a.style.visibility='hidden';
+ let VT=null;let bad=0,lt=0,av=16,fn=0,low=0;const me={};V148ON=me;try{if(S.im&&!F.nb)VT=v155On(a,T*1000);
   await anim(T*1000,k=>{const t=k*T;const g=O.g;/* 重い機械では、細かさを下げてなめらかさを保つ */{const n=performance.now();if(lt){av+=(n-lt-av)*.15;fn++}lt=n;if(!low&&fn>9&&av>27){low=1;O.cv.width=W;O.cv.height=H}}G8=g;W8=W;H8=H;U8=U;T8=t;g.clearRect(0,0,W,H);if(bad)return;const ou=1-S8(T-.28,T,t),fd=S8(0,.22,t);g.save();O.cv.style.opacity=ou;
    let am=0;(F.q||[]).forEach(q=>{const z=(t-q)/.42;if(z>0&&z<1)am=Math.max(am,(1-z)*(F.qa||9))});if(am){g.translate((Math.random()-.5)*am*U,(Math.random()-.5)*am*U)}
    try{const B=F.bg||[S.C[0],'#04020a',.72],D=B[2],M=Math.max(W,H),l=g.createRadialGradient(S.x,S.y,18*U,S.x,S.y,M*.95);l.addColorStop(0,'rgba('+v148Rgb(B[0])+','+(.2*fd).toFixed(2)+')');l.addColorStop(.1,'rgba('+v148Rgb(B[1])+','+(.42*D*fd).toFixed(2)+')');l.addColorStop(.34,'rgba('+v148Rgb(B[1])+','+(Math.min(.93,.98*D)*fd).toFixed(2)+')');l.addColorStop(1,'rgba('+v148Rgb(B[1])+','+(Math.min(.98,1.22*D)*fd).toFixed(2)+')');g.fillStyle=l;g.fillRect(-60,-60,W+120,H+120);
     /* 場の色の光と、ただよう光のつぶ */GL_8(S.x,S.f,M*.42,S.C[0],.34*fd*ou,.7);GL_8(S.ax,S.af,M*.24,B[0],.3*fd*ou,.8);LT8(g=>{for(let i=0;i<64;i++){const q=(t*(.16+.3*R8(i))+R8(i*3))%1,z=(1+2.4*R8(i*5))*U;g.globalAlpha=C8(fd*s8(q*PI8)*.8);g.fillStyle=S.C[1+i%2];g.fillRect(R8(i*7)*W+s8(t*2+i)*16,H*(1.05-q*1.1),z,z)}});
-    if(F.b)F.b(S,t);if(!F.nb)BO_8(S,F.p?F.p(S,t):PO_8(S,t,F.h));F.d(S,t)}catch(e){bad=1;console.warn('v148 '+(F.k||''),e)}
-   g.restore()})}finally{a.style.visibility=vis;O.cv.remove();if(F.z)try{F.z(a)}catch(e){}if(V148ON===me)V148ON=null}}
+    if(F.b)F.b(S,t);if(!F.nb&&(!VT||v155Top(a,VT)))BO_8(S,F.p?F.p(S,t):PO_8(S,t,F.h));F.d(S,t)}catch(e){bad=1;console.warn('v148 '+(F.k||''),e)}
+   g.restore()})}finally{v155Off(a,VT);O.cv.remove();if(F.z)try{F.z(a)}catch(e){}if(V148ON===me)V148ON=null}}
 /* 登録：キーは「ボス名|技名」 */
 const D8=(k,o)=>{(Array.isArray(k)?k:[k]).forEach(q=>{V148[q]=o});o.k=Array.isArray(k)?k[0]:k};
 function v148Find(a,o,fx){try{if(!a||!a.closest)return null;let e=(ens||[]).find(q=>q&&q.el&&(q.el===a||q.el.contains(a)));let n=e&&e.n;if(!n&&AL&&AL.el&&(AL.el===a||AL.el.contains(a)))n=AL.F?AL.F[0]:(AL.A&&AL.A.n);if(!n)return null;const m=o&&o.name;return(m&&V148[n+'|'+m])||(m&&/^氷拳/.test(m)&&V148[n+'|氷拳'])||(!m&&V148[n+'|#'+fx])||null}catch(e){return null}}
@@ -25669,10 +25678,10 @@ function BD9(S,m,o){o=o||{};if(m[2]>70&&m[2]<260){m=m.slice();m[2]=70+(m[2]-70)*
 async function RUN9(k,T,c,xt){const F=T9[k],A=$('arena'),HR=$('hero'),HI=$('heroimg');V143HF=0;const aw=A.clientWidth,ah=A.clientHeight,P0=14,W=aw+P0*2,H=ah+P0,cv=document.createElement('canvas'),dp=Math.min(2,devicePixelRatio||1)*(V150LO?.6:1);cv.width=W*dp;cv.height=H*dp;cv.className='v150c';cv.style.cssText='position:absolute;left:-'+P0+'px;top:-'+P0+'px;width:'+W+'px;height:'+H+'px;max-width:none;z-index:5;pointer-events:none';A.append(cv);const g=cv.getContext('2d');
   const bare=v143Bare(),hh=HI.offsetHeight||100,S={T,P:c.P.map((q,i)=>({x:q[0],y:q[1],f:c.F[i]+2,s:c.S[i]})),x:c.m[0],y:c.m[1],f:Math.max(...c.F)+2,hx:c.h[0],hy:c.h[1],hh,hf:c.hf,dx:c.dx,W:c.W,im:bare&&bare.naturalWidth?bare:HI,C:F.C,p:[0,0],w:[0,0],b:[0,0]};S.gy=S.f+2;S.x0=Math.min(...S.P.map(q=>q.x));S.x1=Math.max(...S.P.map(q=>q.x));S.r=(S.x1-S.x0)/2;S.xt=xt||{};if(F.pre)F.pre(S);
   const TT=F.T,tm=[],Q=F.q||[F.h];(F.s||[]).forEach(([t,...K])=>tm.push(setTimeout(()=>K.forEach(v142S),t*1000)));Q.forEach(t=>tm.push(setTimeout(()=>{try{quake()}catch(e){}},t*1000)));(F.re||[[F.h,F.up?46:0]]).forEach(([t,u])=>tm.push(setTimeout(()=>{T.forEach(e=>{try{const im=e.el.querySelector('img')||e.el;im.animate(u?[{translate:'0 0',rotate:'0deg'},{translate:'0 -'+u+'px',rotate:'-9deg',offset:.4,easing:'ease-in'},{translate:'0 0',rotate:'0deg',offset:.86},{translate:'0 0'}]:[{translate:'0 0',scale:'1 1'},{translate:'-7px 3px',scale:'1.1 .8',offset:.16},{translate:'5px 0',scale:'.97 1.05',offset:.45},{translate:'0 0',scale:'1 1'}],{duration:u?760:430,easing:'ease-out'})}catch(x){}})},t*1000)));
-  V142WT=Math.max(V142WT,performance.now()+TT*1000-90);const vis=HR.style.visibility;HR.style.visibility='hidden';V150ON++;let bad=0,lt=0,av=16,n=0;
+  V142WT=Math.max(V142WT,performance.now()+TT*1000-90);const VT=v155On(HR,TT*1000);V150ON++;let bad=0,lt=0,av=16,n=0;
   const run=anim(TT*1000,k0=>{if(!cv.isConnected)return;const t=k0*TT,nw=performance.now();if(lt){av+=(nw-lt-av)*.12;n++}lt=nw;if(!V150LO&&n>12&&av>29){V150LO=1;cv.width=W*.6*Math.min(2,devicePixelRatio||1);cv.height=H*.6*Math.min(2,devicePixelRatio||1)}const z=cv.width/W;const sv=[G8,W8,H8,U8,T8];G8=g;W8=aw;H8=ah;U8=1;T8=t;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(z,0,0,z,P0*z,P0*z);if(bad)return;const ou=1-S8(TT-.4,TT-.06,t),fd=S8(0,.25,t);g.save();let am=0;Q.forEach(q=>{const u=(t-q)/.4;if(u>0&&u<1)am=Math.max(am,(1-u)*(F.qa||6))});if(am)g.translate((Math.random()-.5)*am,(Math.random()-.5)*am);
    try{if(F.bg){const[a0,b0,D]=F.bg,l=g.createRadialGradient(S.x,S.f-30,10,S.x,S.f-30,aw*.85),f=fd*ou;l.addColorStop(0,'rgba('+v148Rgb(a0)+','+(.22*f).toFixed(3)+')');l.addColorStop(.16,'rgba('+v148Rgb(b0)+','+(.4*D*f).toFixed(3)+')');l.addColorStop(1,'rgba('+v148Rgb(b0)+','+(D*f).toFixed(3)+')');g.fillStyle=l;g.fillRect(-P0,-P0,W,H)}
-    const m=(F.mc||(F.mc=F.m(F.h,TT)))&&KF9(t,F.mc);S.m=m;g.globalAlpha=1;if(F.b){g.save();F.b(S,t,m,ou);g.restore()}if(!F.nb||!F.nb(t))BD9(S,m,F.o?F.o(S,t,m):{wg:F.C[1]});F.d(S,t,m,ou)}catch(e){bad=1;console.warn('v150 '+k,e)}g.restore();if(ou<1){g.save();g.setTransform(1,0,0,1,0,0);g.restore()}[G8,W8,H8,U8,T8]=sv}).finally(()=>{HR.style.visibility=vis;cv.remove();V150ON--});
+    const m=(F.mc||(F.mc=F.m(F.h,TT)))&&KF9(t,F.mc);S.m=m;g.globalAlpha=1;if(F.b){g.save();F.b(S,t,m,ou);g.restore()}if(v155Top(HR,VT)&&(!F.nb||!F.nb(t)))BD9(S,m,F.o?F.o(S,t,m):{wg:F.C[1]});F.d(S,t,m,ou)}catch(e){bad=1;console.warn('v150 '+k,e)}g.restore();if(ou<1){g.save();g.setTransform(1,0,0,1,0,0);g.restore()}[G8,W8,H8,U8,T8]=sv}).finally(()=>{v155Off(HR,VT);cv.remove();V150ON--});
   if(F.now)return;await sleep(F.h*1000+20)}
 var V150LO=0;
 const D9=(k,o)=>{(Array.isArray(k)?k:[k]).forEach(q=>{T9[q]=o})};
@@ -26494,7 +26503,9 @@ tempestFx=W('tempest',tempestFx);v65DivFx=W('divine',v65DivFx);v100ArrowFx=W('v1
 function v154Wd(t){if(p&&p.job==='wizard'&&FX4('wind')){RN4('w_wind',[t]);return 1180}return 160}
 {const h0=wrayHitFx;wrayHitFx=function(H,t,i){if(p&&p.job==='wizard'&&FX4('wray')){if(!i)RN4('w_wray',[t]);return}return h0.apply(this,arguments)}}
 /* 自分に使う魔法：演出のあとに、いつもの効果 */
-{const x0=exec,K=['heal','heal2','unpoison','armor','shield','v110conv','v110wave'];let on=0;exec=async function(k){if(on||turn!=='p'||!K.includes(k)||!p||p.job!=='wizard'||!FX4(k))return x0.apply(this,arguments);try{const c=mpc(k);if(c>p.mp||k==='v110conv'&&p.hp<=Math.round(p.mhp*.1))return x0.apply(this,arguments)}catch(e){}on=1;try{lockUI()}catch(e){}try{showSB(SKP[k].n,'#c8f0ff')}catch(e){}try{const L=alive();if(L.length)await RN4('w_'+k,L)}catch(e){console.warn('v154 self',e)}finally{on=0}return x0.apply(this,arguments)}}
+/* だれに使うかを選ぶ画面が先。選ぶ前には演出も行動もしない */
+const v155Pick=k=>!V143DM&&!HSEL&&allyUp()&&(k==='heal'||k==='heal2'||k==='unpoison'&&!V116UP);
+{const x0=exec,K=['heal','heal2','unpoison','armor','shield','v110conv','v110wave'];let on=0;exec=async function(k){if(on||turn!=='p'||!K.includes(k)||!p||p.job!=='wizard'||!FX4(k))return x0.apply(this,arguments);try{if(v155Pick(k)||p.frz>0||sealed(k)||p.v101slT>0)return x0.apply(this,arguments);const c=mpc(k);if(c>p.mp||k==='v110conv'&&p.hp<=Math.round(p.mhp*.1))return x0.apply(this,arguments)}catch(e){}on=1;try{lockUI()}catch(e){}try{showSB(SKP[k].n,'#c8f0ff')}catch(e){}try{const L=alive();if(L.length)await RN4('w_'+k,L)}catch(e){console.warn('v154 self',e)}finally{on=0}return x0.apply(this,arguments)}}
 
 /* ================= ナイト：描きなおし ================= */
 const KW4=(h,T,L,o)=>[[0,0,0,0,.3,1.25],...L,...BK9(T,(o&&o.u)||1,(o&&o.an)||-1.4)];
@@ -26877,6 +26888,14 @@ try{[[127,'宿屋のベッドで仮眠をとろう！'],[131,'宿屋のベッド
 /* クエスト・ベッドの案内 */
 {const h0=qHud;qHud=function(){const r=h0.apply(this,arguments);try{const c=!v135Lock()&&v136Cur(),e=$('qhud');if(c&&e&&c[2][0]==='bed'&&c[2][3]){const s='<b>ストーリー</b><br>テルティウス大陸の宿屋の<b>2階のベッド</b>で休もう';if(e.innerHTML!==s)e.innerHTML=s}}catch(e){}return r}}
 try{GUIDE.push(['アップデート1.14の内容',['【ストーリー】クエスト127〜138の物語を作りなおした。テルティウス大陸には朝に着く。思い出の本で、はじめから見られる。','【新しい魔物】フロスガーデンに、花のふりをする「キリングフラワー」があらわれる。30%の確率で、ナイトの剣技「連続斬り」を覚えられる。','【必殺技】クリスタルセンチピードを倒すと「スペクトル・パラディン」を覚える。ジョブごとに名前と姿が変わる。バーサーカーは「虹血・狂騎士葬」、エルドリッチは怪物のときの「虚虹・堕ちた守護者」。','【ウィザード】すべての魔法の演出を描きなおした。','【ナイト】氷嵐剣・聖域剣・絶対零刃の演出を描きなおした。','【ボス】リアリル・Earth Seeker・カピバラ親分をのぞくすべてのボスが、宿屋に入るか、宿屋のベッドで眠るたびに、また出るようになった。']])}catch(e){}
+
+try{GUIDE.push(['アップデート1.15の内容',['【不具合の修正】技の演出がつづけて重なると、戦闘中にチワワが消えたままになることがあったのを直した。']])}catch(e){}
+/* ---------- 1.16：仲間に使う回復魔法。選んだあとに、仲間のところで光る ---------- */
+['heal','heal2','unpoison'].forEach(k=>{const F=T9['w_'+k];if(!F)return;const d0=F.d;F.d=function(S,t){if(!(S.xt&&S.xt.al&&AL&&AL.el))return d0.apply(this,arguments);const o=[S.hx,S.hy,S.hf];try{const e=AL.el.querySelector('img')||AL.el,c=ctr(e);S.hx=c[0];S.hy=c[1];S.hf=c[1]+(e.offsetHeight||80)/2;return d0.apply(this,arguments)}finally{[S.hx,S.hy,S.hf]=o}}});
+let V155AH=0;async function v155Al4(k){if(V155AH||turn!=='p'||!allyUp()||!p||p.job!=='wizard'||V143DM||!FX4(k)||mpc(k)>p.mp)return;V155AH=1;try{lockUI();showSB(SKP[k].n,'#c8f0ff');const L=alive();if(L.length)await RN4('w_'+k,L,{al:1})}catch(e){console.warn('v155 ally',e)}finally{V155AH=0}}
+{const a0=allyHeal;allyHeal=async function(k){if(V155AH)return;await v155Al4(k);return a0.apply(this,arguments)}}
+{const a0=v116AllyCure;v116AllyCure=async function(k){if(V155AH)return;await v155Al4(k);return a0.apply(this,arguments)}}
+try{GUIDE.push(['アップデート1.16の内容',['【不具合の修正】ウィザードの回復魔法で、だれに使うかを選ぶ前に演出が始まっていたのを直した。選んだあとに、選んだ相手のところで光る。']])}catch(e){}
 
 var V114READY=true;
 
